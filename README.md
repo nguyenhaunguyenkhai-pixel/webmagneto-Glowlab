@@ -25,7 +25,7 @@ bin/magento glowlab:images
 bin/magento cache:flush
 ```
 
-Biến thể sản phẩm, combo, giảm giá và các dữ liệu nhập trong trang quản trị chỉ có trong cơ sở dữ liệu, các lệnh trên không tạo lại.
+Biến thể sản phẩm, combo, giảm giá và các dữ liệu nhập trong trang quản trị nằm trong `docs/du-lieu/glowlab-du-lieu.sql.gz` (không có khách, đơn hàng, khóa). Cách nạp: `docs/huong-dan-khoi-phuc-du-lieu.md`.
 
 ## Lưu ý
 - Không có khóa API, mật khẩu hay tệp cấu hình máy trong kho mã. Khóa PayPal và Claude do người dùng tự nhập trong trang quản trị.
