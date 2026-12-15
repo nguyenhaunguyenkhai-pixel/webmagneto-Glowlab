@@ -1,0 +1,52 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$link = fn (string $path) => $escaper->escapeUrl($block->getUrl('', ['_direct' => $path]));
+$columns = [
+    [__('Categories'), [
+        'skincare.html' => __('Skincare'),
+        'makeup.html' => __('Makeup'),
+        'bodycare.html' => __('Bodycare'),
+        'perfume.html' => __('Perfume'),
+    ]],
+    [__('Support'), [
+        'privacy-policy-cookie-restriction-mode' => __('Privacy and Cookie Policy'),
+        'search/term/popular/' => __('Search Terms'),
+        'sales/guest/form/' => __('Orders and Returns'),
+        'contact/' => __('Contact Us'),
+    ]],
+];
+?>
+<div class="gl-footer">
+    <div>
+        <h3>GlowLab</h3>
+        <p><?= $escaper->escapeHtml(__('Cosmetics chosen step by step, by skin type.')) ?></p>
+        <address class="gl-footer__address">
+            <?= $escaper->escapeHtml(__('2nd floor, 18 Hoa Sen Street, Anh Duong Ward, Ho Chi Minh City')) ?><br>
+            1900 0000 · hello@glowlab.example<br>
+            <?= $escaper->escapeHtml(__('Every day, 8:00 to 20:00')) ?>
+        </address>
+        <ul>
+            <li><a href="<?= $link('glowlab/about') ?>"><?= $escaper->escapeHtml(__('About us')) ?></a></li>
+            <li><a href="<?= $link('glowlab/events') ?>"><?= $escaper->escapeHtml(__('Events')) ?></a></li>
+            <li><a href="<?= $link('beauty-tips') ?>"><?= $escaper->escapeHtml(__('Beauty tips')) ?></a></li>
+            <li><a href="<?= $link('authenticity') ?>"><?= $escaper->escapeHtml(__('Authenticity promise')) ?></a></li>
+        </ul>
+    </div>
+    <?php foreach ($columns as [$title, $links]): ?>
+        <nav aria-label="<?= $escaper->escapeHtmlAttr($title) ?>">
+            <h3><?= $escaper->escapeHtml($title) ?></h3>
+            <ul>
+                <?php foreach ($links as $path => $label): ?>
+                    <li><a href="<?= $link($path) ?>"><?= $escaper->escapeHtml($label) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </nav>
+    <?php endforeach; ?>
+    <div>
+        <h3><?= $escaper->escapeHtml(__('Newsletter')) ?></h3>
+        <?= $block->getChildHtml('subscribe') ?>
+    </div>
+</div>

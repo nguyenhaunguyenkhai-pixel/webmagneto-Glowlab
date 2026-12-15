@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="glowlab" translate="label" sortOrder="350">
+            <label>GlowLab</label>
+        </tab>
+        <section id="glowlab" translate="label" sortOrder="10" showInDefault="1">
+            <label>GlowLab Skin Assistant</label>
+            <tab>glowlab</tab>
+            <resource>GlowLab_Beauty::config</resource>
+            <group id="assistant" translate="label" sortOrder="10" showInDefault="1">
+                <label>AI assistant (Claude API)</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="api_key" translate="label comment" type="obscure" sortOrder="20" showInDefault="1">
+                    <label>Anthropic API key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Create it at console.anthropic.com and set a spend limit there. The assistant button appears only when a key is saved.</comment>
+                </field>
+                <field id="model" translate="label comment" type="text" sortOrder="30" showInDefault="1">
+                    <label>Model</label>
+                    <comment>For example claude-opus-5-5, claude-sonnet-5-5 or claude-haiku-5-5.</comment>
+                </field>
+                <field id="per_visitor_hour" translate="label" type="text" sortOrder="40" showInDefault="1">
+                    <label>Calls per visitor per hour</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="per_day" translate="label" type="text" sortOrder="50" showInDefault="1">
+                    <label>Calls for the whole site per 24 hours</label>
+                    <validate>validate-digits</validate>
+                </field>
+            </group>
+            <group id="tet" translate="label" sortOrder="20" showInDefault="1">
+                <label>Tet (Lunar New Year) mode</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Red and gold look, greeting bar, countdown and Tet gift boxes. After changing this, flush the cache.</comment>
+                </field>
+                <field id="start_date" translate="label comment" type="text" sortOrder="20" showInDefault="1">
+                    <label>First day</label>
+                    <comment>YYYY-MM-DD, Vietnam time.</comment>
+                </field>
+                <field id="end_date" translate="label comment" type="text" sortOrder="30" showInDefault="1">
+                    <label>Last day</label>
+                    <comment>YYYY-MM-DD. Tet mode switches itself off after this day.</comment>
+                </field>
+                <field id="tet_date" translate="label comment" type="text" sortOrder="40" showInDefault="1">
+                    <label>First day of Tet</label>
+                    <comment>Countdown target, YYYY-MM-DD.</comment>
+                </field>
+                <field id="last_order" translate="label comment" type="text" sortOrder="50" showInDefault="1">
+                    <label>Last order day to arrive before Tet</label>
+                    <comment>YYYY-MM-DD.</comment>
+                </field>
+                <field id="closed_from" translate="label comment" type="text" sortOrder="60" showInDefault="1">
+                    <label>Shop closes on</label>
+                    <comment>YYYY-MM-DD.</comment>
+                </field>
+                <field id="reopen" translate="label comment" type="text" sortOrder="70" showInDefault="1">
+                    <label>Shop reopens on</label>
+                    <comment>YYYY-MM-DD.</comment>
+                </field>
+                <field id="coupon" translate="label comment" type="text" sortOrder="80" showInDefault="1">
+                    <label>Lì xì coupon code shown in the bar</label>
+                    <comment>Create the coupon itself under Marketing > Cart Price Rules; glowlab:tet creates GLOWTET.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

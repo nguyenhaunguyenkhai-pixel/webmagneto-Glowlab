@@ -1,0 +1,28 @@
+## GlowLab đợt 14: cổng chỉ nhận kết nối từ chính máy này, và đường hầm công khai.
+services:
+  app:
+    ports: !override
+      - "127.0.0.1:80:8000"
+      - "[::1]:80:8000"
+      - "127.0.0.1:443:8443"
+      - "[::1]:443:8443"
+    volumes:
+      - ./glowlab/public.conf:/etc/nginx/conf.d/glowlab-public.conf:ro
+  db:
+    ports: !override ["127.0.0.1:3306:3306"]
+  redis:
+    ports: !override ["127.0.0.1:6379:6379"]
+  opensearch:
+    ports: !override ["127.0.0.1:9200:9200", "127.0.0.1:9300:9300"]
+  rabbitmq:
+    ports: !override ["127.0.0.1:15672:15672", "127.0.0.1:5672:5672"]
+  mailcatcher:
+    ports: !override ["127.0.0.1:1080:1080"]
+  phpmyadmin:
+    ports: !override ["127.0.0.1:8080:80"]
+
+  # Chỉ chạy khi bật web (profile "public"), nên khởi động lại máy không tự mở ra internet.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["public"]
+    command: tunnel --no-autoupdate --no-tls-verify --url https://app:8444

@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="glowlab_review_reply" resource="default" engine="innodb" comment="Replies under product reviews">
+        <column xsi:type="int" name="reply_id" unsigned="true" nullable="false" identity="true" comment="Reply ID"/>
+        <column xsi:type="bigint" name="review_id" unsigned="true" nullable="false" identity="false" comment="Review ID"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" identity="false" comment="Customer ID"/>
+        <column xsi:type="varchar" name="author_name" nullable="false" length="255" comment="Shown name"/>
+        <column xsi:type="text" name="content" nullable="false" comment="Reply text"/>
+        <column xsi:type="boolean" name="is_store" nullable="false" default="false" comment="Written by the store"/>
+        <column xsi:type="smallint" name="status" unsigned="true" nullable="false" default="0" comment="0 pending, 1 approved, 2 hidden"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Created"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="reply_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="GLOWLAB_REPLY_REVIEW_ID" table="glowlab_review_reply" column="review_id"
+                    referenceTable="review" referenceColumn="review_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="GLOWLAB_REPLY_CUSTOMER_ID" table="glowlab_review_reply" column="customer_id"
+                    referenceTable="customer_entity" referenceColumn="entity_id" onDelete="SET NULL"/>
+        <index referenceId="GLOWLAB_REPLY_REVIEW_STATUS" indexType="btree">
+            <column name="review_id"/>
+            <column name="status"/>
+        </index>
+    </table>
+    <table name="glowlab_assistant_usage" resource="default" engine="innodb" comment="Paid assistant calls, for rate limits">
+        <column xsi:type="int" name="usage_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="varchar" name="visitor" nullable="false" length="64" comment="Keyed hash of the address"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Called"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="usage_id"/>
+        </constraint>
+        <index referenceId="GLOWLAB_ASSISTANT_USAGE_VISITOR" indexType="btree">
+            <column name="visitor"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="glowlab_points" resource="default" engine="innodb" comment="Reward points ledger">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="false" identity="false" comment="Customer"/>
+        <column xsi:type="int" name="points" nullable="false" identity="false" comment="Earned (+) or spent (-)"/>
+        <column xsi:type="varchar" name="reason" nullable="false" length="64" comment="invoice:ID, credit:ID or redeem:CODE"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" identity="false" comment="Order"/>
+        <column xsi:type="varchar" name="note" nullable="true" length="255" comment="Shown in the history"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Created"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="GLOWLAB_POINTS_REASON">
+            <column name="reason"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="GLOWLAB_POINTS_CUSTOMER_ID" table="glowlab_points" column="customer_id"
+                    referenceTable="customer_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="GLOWLAB_POINTS_CUSTOMER" indexType="btree">
+            <column name="customer_id"/>
+        </index>
+    </table>
+    <table name="glowlab_review_extra" resource="default" engine="innodb" comment="Skin type, photo and purchase check of a review">
+        <column xsi:type="bigint" name="review_id" unsigned="true" nullable="false" identity="false" comment="Review ID"/>
+        <column xsi:type="varchar" name="skin_type" nullable="true" length="64" comment="Skin type label chosen by the author"/>
+        <column xsi:type="varchar" name="photo" nullable="true" length="255" comment="File under pub/media/glowlab/review"/>
+        <column xsi:type="boolean" name="verified" nullable="false" default="false" comment="Author bought the product"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="review_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="GLOWLAB_REVIEW_EXTRA_REVIEW_ID" table="glowlab_review_extra" column="review_id"
+                    referenceTable="review" referenceColumn="review_id" onDelete="CASCADE"/>
+    </table>
+    <table name="glowlab_reminder" resource="default" engine="innodb" comment="Reorder reminders">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" identity="false" comment="Order"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" identity="false" comment="Product"/>
+        <column xsi:type="varchar" name="email" nullable="false" length="255" comment="Customer email"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Customer name"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" identity="false" comment="Store view of the order"/>
+        <column xsi:type="timestamp" name="due_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Send from"/>
+        <column xsi:type="timestamp" name="sent_at" nullable="true" comment="Sent"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="GLOWLAB_REMINDER_ORDER_PRODUCT">
+            <column name="order_id"/>
+            <column name="product_id"/>
+        </constraint>
+        <index referenceId="GLOWLAB_REMINDER_DUE" indexType="btree">
+            <column name="sent_at"/>
+            <column name="due_at"/>
+        </index>
+    </table>
+    <table name="glowlab_cart_mail" resource="default" engine="innodb" comment="Abandoned cart emails already sent">
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="false" identity="false" comment="Quote"/>
+        <column xsi:type="timestamp" name="sent_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Sent"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="quote_id"/>
+        </constraint>
+    </table>
+</schema>

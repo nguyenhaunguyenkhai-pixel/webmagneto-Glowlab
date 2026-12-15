@@ -1,0 +1,18 @@
+{
+    "name": "glowlab/module-beauty",
+    "description": "GlowLab cosmetic store features",
+    "type": "magento2-module",
+    "version": "0.1.0",
+    "require": {
+        "anthropic-ai/sdk": "^1.16",
+        "magento/framework": "*",
+        "magento/module-catalog": "*",
+        "magento/module-checkout": "*",
+        "magento/module-configurable-product": "*",
+        "magento/module-eav": "*"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {"GlowLab\\Beauty\\": ""}
+    }
+}

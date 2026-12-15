@@ -1,0 +1,31 @@
+<?php
+/**
+ * Skin type and one photo, added to the review form.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$options = $block->getData('view_model')->skinOptions();
+?>
+<div class="field review-field-skin">
+    <label for="gl_skin_type" class="label"><span><?= $escaper->escapeHtml(__('Your skin type')) ?></span></label>
+    <div class="control">
+        <select name="skin_type" id="gl_skin_type">
+            <option value=""><?= $escaper->escapeHtml(__('Choose')) ?></option>
+            <?php foreach ($options as $id => $label): ?>
+                <option value="<?= (int)$id ?>"><?= $escaper->escapeHtml($label) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+</div>
+<div class="field review-field-photo">
+    <label for="gl_photo" class="label"><span><?= $escaper->escapeHtml(__('Add a photo (optional)')) ?></span></label>
+    <div class="control">
+        <input type="file" name="photo" id="gl_photo" accept="image/jpeg,image/png">
+        <p class="note"><?= $escaper->escapeHtml(__('JPG or PNG, up to 2 MB. It appears after approval.')) ?></p>
+    </div>
+</div>
+<script>
+    // The review form is sent as a normal form post; files need the multipart encoding.
+    document.getElementById('gl_photo').form.enctype = 'multipart/form-data';
+</script>

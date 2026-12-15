@@ -1,0 +1,15 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+if (!$block->getData('tet')->isActive()) {
+    return;
+}
+?>
+<div class="gl-tetlost">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/goat-scene.jpg')) ?>" width="240" height="240" alt="">
+    <h2><?= $escaper->escapeHtml(__('The goat has wandered off')) ?></h2>
+    <p><?= $escaper->escapeHtml(__('We could not find this page. Let the goat walk you home.')) ?></p>
+    <a class="gl-button" href="<?= $escaper->escapeUrl($block->getUrl('')) ?>"><?= $escaper->escapeHtml(__('Back to home')) ?></a>
+</div>

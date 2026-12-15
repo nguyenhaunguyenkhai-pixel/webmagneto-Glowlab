@@ -1,0 +1,18 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tet = $block->getData('tet');
+$config = ['end' => $tet->getEndTimestamp()];
+?>
+<div class="gl-tetbar" role="region" aria-label="<?= $escaper->escapeHtmlAttr(__('Lunar New Year')) ?>" hidden
+     data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode(['GlowLab_Beauty/js/tet' => $config])) ?>'>
+    <p>
+        <strong><?= $escaper->escapeHtml(__('Happy New Year 2027')) ?></strong>
+        <span><?= $escaper->escapeHtml(__('Order by %1 to get it before Tet.', $tet->getDate('last_order'))) ?></span>
+        <span class="gl-tetbar__code"><?= $escaper->escapeHtml(__('Lì xì code %1: 8% off', $tet->getCoupon())) ?></span>
+        <a href="<?= $escaper->escapeUrl($block->getUrl('', ['_direct' => $tet::SCHEDULE_PAGE])) ?>"><?= $escaper->escapeHtml(__('Delivery schedule')) ?></a>
+    </p>
+    <button type="button" class="gl-tetbar__close" aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&times;</button>
+</div>

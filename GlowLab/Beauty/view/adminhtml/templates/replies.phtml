@@ -1,0 +1,61 @@
+<?php
+/**
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$viewModel = $block->getData('view_model');
+$replies = $viewModel->getReplies();
+$reviews = $viewModel->getReviews();
+?>
+<h2><?= $escaper->escapeHtml(__('Customer replies')) ?></h2>
+<?php if (!$replies): ?>
+    <p><?= $escaper->escapeHtml(__('There are no replies yet.')) ?></p>
+<?php else: ?>
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <?php foreach ([__('Review'), __('Author'), __('Reply'), __('Status'), __('Action')] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($replies as $reply): ?>
+            <tr class="data-row">
+                <td><?= $escaper->escapeHtml($reply['title']) ?></td>
+                <td><?= $escaper->escapeHtml($reply['author_name']) ?></td>
+                <td><?= /* @noEscape */ nl2br($escaper->escapeHtml($reply['content'])) ?></td>
+                <td><?= $escaper->escapeHtml($viewModel->getStatusLabel((int)$reply['status'])) ?></td>
+                <td>
+                    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('*/*/status')) ?>">
+                        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                        <input type="hidden" name="reply_id" value="<?= (int)$reply['reply_id'] ?>">
+                        <?php if ((int)$reply['status'] !== 1): ?>
+                            <button type="submit" class="action-secondary" name="status" value="1"><?= $escaper->escapeHtml(__('Approve')) ?></button>
+                        <?php endif; ?>
+                        <?php if ((int)$reply['status'] !== 2): ?>
+                            <button type="submit" class="action-secondary" name="status" value="2"><?= $escaper->escapeHtml(__('Hide')) ?></button>
+                        <?php endif; ?>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
+
+<h2><?= $escaper->escapeHtml(__('Answer a review as the store')) ?></h2>
+<?php if (!$reviews): ?>
+    <p><?= $escaper->escapeHtml(__('Approve a review first (Marketing > All Reviews).')) ?></p>
+<?php endif; ?>
+<?php foreach ($reviews as $review): ?>
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('*/*/answer')) ?>">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+        <input type="hidden" name="review_id" value="<?= (int)$review['review_id'] ?>">
+        <p><strong><?= $escaper->escapeHtml($review['title']) ?></strong> (<?= $escaper->escapeHtml($review['nickname']) ?>)<br>
+            <?= $escaper->escapeHtml($review['detail']) ?></p>
+        <textarea class="admin__control-textarea" name="content" rows="2" cols="80" maxlength="1000" required
+                  aria-label="<?= $escaper->escapeHtmlAttr(__('Store reply')) ?>"></textarea>
+        <p><button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Publish store reply')) ?></button></p>
+    </form>
+<?php endforeach; ?>

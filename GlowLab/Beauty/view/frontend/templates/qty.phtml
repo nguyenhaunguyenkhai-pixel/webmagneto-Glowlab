@@ -1,0 +1,8 @@
+<?php
+/** @var \Magento\Framework\Escaper $escaper */
+$config = ['*' => ['GlowLab_Beauty/js/qty' => [
+    'less' => (string)__('Decrease quantity'),
+    'more' => (string)__('Increase quantity'),
+]]];
+?>
+<script type="text/x-magento-init"><?= /* @noEscape */ json_encode($config, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?></script>

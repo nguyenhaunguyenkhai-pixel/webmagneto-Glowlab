@@ -1,0 +1,14 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tet = $block->getData('tet');
+?>
+<div class="gl-tetfoot">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/goat-badge.png')) ?>" width="86" height="86" alt="">
+    <div>
+        <h3><?= $escaper->escapeHtml(__('Happy Year of the Goat, may everything be gentle')) ?></h3>
+        <p><?= $escaper->escapeHtml(__('Closed for Tet from %1 to %2, reopening on %3.', $tet->getDate('closed_from'), $tet->getDate('closed_until'), $tet->getDate('reopen'))) ?></p>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$values = [
+    [__('Gentle'), __('Simple routines and soft textures for everyday care.')],
+    [__('Clear information'), __('Ingredients, texture and how to use are written on every product page.')],
+    [__('Made to fit'), __('Choose by skin type and concern, not by trend.')],
+];
+?>
+<div class="gl-story">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/hero.jpg')) ?>" width="1000" height="900"
+         alt="<?= $escaper->escapeHtmlAttr(__('GlowLab product collection')) ?>">
+    <div>
+        <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Our story')) ?></p>
+        <h2><?= $escaper->escapeHtml(__('Skincare that is easy to choose')) ?></h2>
+        <p><?= $escaper->escapeHtml(__('GlowLab was founded in 2024 in Ho Chi Minh City.')) ?></p>
+        <p><?= $escaper->escapeHtml(__('GlowLab started from a simple question: which product comes first, and which one suits my skin?')) ?></p>
+        <p><?= $escaper->escapeHtml(__('So the store is built around a five-step routine and clear product information.')) ?></p>
+    </div>
+</div>
+<ul class="gl-features gl-features--three">
+    <?php foreach ($values as [$title, $text]): ?>
+        <li><strong><?= $escaper->escapeHtml($title) ?></strong><span><?= $escaper->escapeHtml($text) ?></span></li>
+    <?php endforeach; ?>
+</ul>
+<div class="gl-actions gl-actions--center">
+    <a class="gl-button" href="<?= $escaper->escapeUrl($block->getUrl('glowlab/routine')) ?>"><?= $escaper->escapeHtml(__('Find my routine')) ?></a>
+</div>

@@ -1,0 +1,238 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$viewModel = $block->getData('view_model');
+$products = $viewModel->getProducts();
+$stars = function (int $productId) use ($block, $escaper): string {
+    $rating = $block->getData('stars')->get($productId);
+    $label = $rating['count'] ? __('%1 out of 5 stars', $rating['stars']) : __('No reviews yet');
+    return '<span class="gl-card__rating"><span class="gl-stars" role="img" aria-label="'
+        . $escaper->escapeHtmlAttr($label) . '">' . str_repeat('★', $rating['stars'])
+        . str_repeat('☆', 5 - $rating['stars']) . '</span> (' . $rating['count'] . ')</span>';
+};
+$offersViewModel = $block->getData('offers');
+$offers = $offersViewModel->getOffers();
+$tet = $block->getData('tet');
+$isTet = $tet->isActive();
+$gifts = $isTet ? $block->getData('gifts') : null;
+$giftProducts = $gifts ? $gifts->getProducts() : [];
+$routineUrl = $escaper->escapeUrl($block->getUrl('glowlab/routine'));
+$categoryUrl = fn (string $key) => $escaper->escapeUrl($block->getUrl('', ['_direct' => $key . '.html']));
+$categories = [
+    'skincare' => [__('Skincare'), __('Cleanse, treat, moisturize')],
+    'makeup' => [__('Makeup'), __('Color for every day')],
+    'bodycare' => [__('Bodycare'), __('Soft care from top to toe')],
+    'perfume' => [__('Perfume'), __('Find your signature scent')],
+];
+$features = [
+    [__('Routine by skin type'), __('Five clear steps, one click to cart')],
+    [__('Ingredients listed'), __('Read what is inside each formula')],
+    [__('Delivery across Vietnam'), __('Pay on delivery if you prefer')],
+    [__('Easy to filter'), __('Shop by skin type and concern')],
+];
+$steps = [__('Makeup Remover'), __('Cleanser'), __('Toner'), __('Serum'), __('Moisturizer')];
+?>
+<?php
+$cover = $isTet ? 'images/hero-tet.jpg' : 'images/hero.jpg';
+$coverAlt = $isTet ? __('Lunar New Year gift boxes from GlowLab') : __('GlowLab product collection');
+?>
+<section class="gl-cover<?= $isTet ? ' gl-cover--tet' : '' ?>">
+    <img class="gl-cover__bg" src="<?= $escaper->escapeUrl($block->getViewFileUrl($cover)) ?>" width="2400" height="1200"
+         alt="<?= $escaper->escapeHtmlAttr($coverAlt) ?>" fetchpriority="high">
+    <div class="gl-cover__text">
+        <?php if ($isTet): ?>
+            <p class="gl-cover__eyebrow"><?= $escaper->escapeHtml(__('Lunar New Year 2027')) ?></p>
+            <h1><?= $escaper->escapeHtml(__('Tet is here,')) ?> <em><?= $escaper->escapeHtml(__('glow into the new year')) ?></em></h1>
+            <a class="gl-cover__cta" href="<?= $categoryUrl($tet::GIFT_CATEGORY) ?>"><?= $escaper->escapeHtml(__('Choose Tet gifts')) ?></a>
+            <div class="gl-tetcount gl-countdown" data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode(['GlowLab_Beauty/js/countdown' => ['end' => $tet->getTetTimestamp()]])) ?>'>
+                <span class="gl-countdown__label"><?= $escaper->escapeHtml(__('Until the first day of Tet')) ?></span>
+                <span class="gl-countdown__units">
+                    <?php foreach (['d' => __('days'), 'h' => __('hours'), 'm' => __('min'), 's' => __('sec')] as $unit => $label): ?>
+                        <span><b data-unit="<?= $escaper->escapeHtmlAttr($unit) ?>">--</b><small><?= $escaper->escapeHtml($label) ?></small></span>
+                    <?php endforeach; ?>
+                </span>
+            </div>
+        <?php else: ?>
+            <p class="gl-cover__eyebrow"><?= $escaper->escapeHtml(__('GlowLab Cosmetics')) ?></p>
+            <h1><?= $escaper->escapeHtml(__('Gentle care for')) ?> <em><?= $escaper->escapeHtml(__('your natural glow')) ?></em></h1>
+            <a class="gl-cover__cta" href="<?= $routineUrl ?>"><?= $escaper->escapeHtml(__('Find my routine')) ?></a>
+        <?php endif; ?>
+    </div>
+    <a class="gl-cover__scroll" href="#gl-tabs"><?= $escaper->escapeHtml(__('Scroll down')) ?></a>
+</section>
+<nav class="gl-tabs" id="gl-tabs" aria-label="<?= $escaper->escapeHtmlAttr(__('Home page sections')) ?>">
+    <?php if ($giftProducts): ?><a href="#gl-gifts"><?= $escaper->escapeHtml(__('Choose Tet gifts')) ?></a><?php endif; ?>
+    <?php if ($offers): ?><a href="#gl-offers"><?= $escaper->escapeHtml(__('Offers')) ?></a><?php endif; ?>
+    <a href="#gl-collections"><?= $escaper->escapeHtml(__('Collections')) ?></a>
+    <?php if ($products): ?><a href="#gl-picks"><?= $escaper->escapeHtml(__('Our picks')) ?></a><?php endif; ?>
+    <a href="<?= $routineUrl ?>"><?= $escaper->escapeHtml(__('Find my routine')) ?></a>
+</nav>
+
+<?php if ($isTet): ?>
+    <?php $goat = $escaper->escapeUrl($block->getViewFileUrl('images/goat-badge.png')); ?>
+    <section class="gl-tetstory">
+        <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/goat-scene.jpg')) ?>" width="340" height="340" loading="lazy"
+             alt="<?= $escaper->escapeHtmlAttr(__('A golden goat figurine beside GlowLab Lunar New Year skincare')) ?>">
+        <div>
+            <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Year of the Goat')) ?></p>
+            <h2><?= $escaper->escapeHtml(__('Gentle as a goat,')) ?><br><em><?= $escaper->escapeHtml(__('glowing all year')) ?></em></h2>
+            <p><?= $escaper->escapeHtml(__('The goat stands for gentleness and peace, just like the way GlowLab cares for your skin: softly, step by step, without hurry. Choose a gentle gift for someone dear this spring.')) ?></p>
+        </div>
+    </section>
+
+    <?php if ($giftProducts): ?>
+        <?php
+        $recipients = ['GL-TET-HYDRATE' => __('For mom'), 'GL-TET-MAKEUP' => __('For her'), 'GL-TET-CLEAN' => __('For yourself')];
+        $bySku = [];
+        foreach ($giftProducts as $product) {
+            $bySku[$product->getSku()] = $product;
+        }
+        ?>
+        <section class="gl-section gl-tetgifts" id="gl-gifts">
+            <header class="gl-heading">
+                <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Tet gifts by recipient')) ?></p>
+                <h2><?= $escaper->escapeHtml(__('Who is it for,')) ?> <em><?= $escaper->escapeHtml(__('pick the box')) ?></em></h2>
+            </header>
+            <div class="gl-grid gl-grid--3">
+                <?php foreach ($recipients as $sku => $who): ?>
+                    <?php if (!isset($bySku[$sku])) { continue; } ?>
+                    <?php $product = $bySku[$sku]; ?>
+                    <a class="gl-card gl-card--product" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                        <span class="gl-card__media"><img src="<?= $escaper->escapeUrl($gifts->getImageUrl($product)) ?>" alt="" loading="lazy"></span>
+                        <span class="gl-who"><?= $escaper->escapeHtml($who) ?></span>
+                        <span class="gl-card__title"><?= $escaper->escapeHtml((string)$product->getName()) ?></span>
+                        <?= /* @noEscape */ $stars((int)$product->getId()) ?>
+                        <span class="gl-card__price"><?= $escaper->escapeHtml($gifts->getPrice($product)) ?></span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+            <p class="gl-tetgifts__note"><?= $escaper->escapeHtml(__('Lì xì code %1: 8% off', $tet->getCoupon())) ?>
+                · <a href="<?= $escaper->escapeUrl($block->getUrl('', ['_direct' => $tet::SCHEDULE_PAGE])) ?>"><?= $escaper->escapeHtml(__('Delivery schedule')) ?></a></p>
+        </section>
+    <?php endif; ?>
+
+    <section class="gl-section gl-lixi">
+        <header class="gl-heading">
+            <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Spring lucky money')) ?></p>
+            <h2><?= $escaper->escapeHtml(__('Open an envelope,')) ?> <em><?= $escaper->escapeHtml(__('get a gift')) ?></em></h2>
+        </header>
+        <div class="gl-grid gl-grid--3">
+            <div class="gl-envelope"><span class="gl-envelope__coin"><?= $escaper->escapeHtml(__('Lì xì')) ?></span>
+                <h3><?= $escaper->escapeHtml(__('Free samples')) ?></h3>
+                <p><?= $escaper->escapeHtml(__('Spend %1 and choose up to 2 free samples in your cart.', $gifts->getThreshold('sample'))) ?></p></div>
+            <div class="gl-envelope"><span class="gl-envelope__coin"><?= $escaper->escapeHtml(__('Lì xì')) ?></span>
+                <h3><?= $escaper->escapeHtml(__('Free mini gift')) ?></h3>
+                <p><?= $escaper->escapeHtml(__('Spend %1 and receive a free mini gift.', $gifts->getThreshold('gift'))) ?></p></div>
+            <div class="gl-envelope"><span class="gl-envelope__coin">8%</span>
+                <h3><?= $escaper->escapeHtml(__('Code %1', $tet->getCoupon())) ?></h3>
+                <p><?= $escaper->escapeHtml(__('8% off for signed-in customers, once per customer.')) ?></p></div>
+        </div>
+    </section>
+<?php endif; ?>
+
+<?php if ($offers): ?>
+    <section class="gl-offers" id="gl-offers" data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode(['GlowLab_Beauty/js/countdown' => ['end' => $offersViewModel->getEnd()]])) ?>'>
+        <header class="gl-offers__head">
+            <div>
+                <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Offers')) ?></p>
+                <h2><?= $escaper->escapeHtml(__('Good prices for')) ?> <em><?= $escaper->escapeHtml(__('a limited time')) ?></em></h2>
+            </div>
+            <div class="gl-countdown">
+                <span class="gl-countdown__label"><?= $escaper->escapeHtml(__('Ends in')) ?></span>
+                <span class="gl-countdown__units">
+                    <?php foreach (['d' => __('days'), 'h' => __('hours'), 'm' => __('min'), 's' => __('sec')] as $unit => $label): ?>
+                        <span><b data-unit="<?= $escaper->escapeHtmlAttr($unit) ?>">--</b><small><?= $escaper->escapeHtml($label) ?></small></span>
+                    <?php endforeach; ?>
+                </span>
+            </div>
+        </header>
+        <div class="gl-offers__list">
+            <?php foreach ($offers as $offer): ?>
+                <a class="gl-card gl-card--offer" href="<?= $escaper->escapeUrl($offer['url']) ?>">
+                    <span class="gl-card__media">
+                        <img src="<?= $escaper->escapeUrl($offer['image']) ?>" alt="" loading="lazy">
+                        <span class="gl-badge">-<?= (int)$offer['percent'] ?>%</span>
+                    </span>
+                    <span class="gl-card__brand">GlowLab</span>
+                    <span class="gl-card__title"><?= $escaper->escapeHtml(preg_replace('/^GlowLab\s+/', '', $offer['name'])) ?></span>
+                    <?= /* @noEscape */ $stars((int)$offer['id']) ?>
+                    <span class="gl-card__price"><?= $escaper->escapeHtml($offer['price']) ?> <del><?= $escaper->escapeHtml($offer['old']) ?></del></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </section>
+<?php endif; ?>
+
+<ul class="gl-features">
+    <?php foreach ($features as [$title, $text]): ?>
+        <li><strong><?= $escaper->escapeHtml($title) ?></strong><span><?= $escaper->escapeHtml($text) ?></span></li>
+    <?php endforeach; ?>
+</ul>
+
+<section class="gl-section" id="gl-collections">
+    <header class="gl-heading">
+        <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Collections')) ?></p>
+        <h2><?= $escaper->escapeHtml(__('Shop by category')) ?></h2>
+    </header>
+    <div class="gl-grid">
+        <?php foreach ($categories as $key => [$label, $text]): ?>
+            <a class="gl-card" href="<?= $categoryUrl($key) ?>">
+                <span class="gl-card__media">
+                    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl("images/cat-$key.jpg")) ?>" width="640" height="640" alt="" loading="lazy">
+                </span>
+                <span class="gl-card__title"><?= $escaper->escapeHtml($label) ?></span>
+                <span class="gl-card__text"><?= $escaper->escapeHtml($text) ?></span>
+            </a>
+        <?php endforeach; ?>
+    </div>
+</section>
+
+<?= $block->getChildHtml('foryou') ?>
+
+<?php if ($products): ?>
+    <section class="gl-section" id="gl-picks">
+        <header class="gl-heading">
+            <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Our picks')) ?></p>
+            <h2><?= $escaper->escapeHtml(__('Featured products')) ?></h2>
+        </header>
+        <div class="gl-grid">
+            <?php foreach ($products as $product): ?>
+                <a class="gl-card gl-card--product" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                    <span class="gl-card__media">
+                        <img src="<?= $escaper->escapeUrl($viewModel->getImageUrl($product)) ?>" alt="" loading="lazy">
+                    </span>
+                    <span class="gl-card__brand">GlowLab</span>
+                    <span class="gl-card__title"><?= $escaper->escapeHtml(preg_replace('/^GlowLab\s+/', '', (string)$product->getName())) ?></span>
+                    <?= /* @noEscape */ $stars((int)$product->getId()) ?>
+                    <span class="gl-card__price">
+                        <?php if ($product->getTypeId() === 'configurable'): ?><?= $escaper->escapeHtml(__('From')) ?> <?php endif; ?>
+                        <?= $escaper->escapeHtml($viewModel->getPrice($product)) ?>
+                    </span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </section>
+<?php endif; ?>
+
+<section class="gl-section gl-intro">
+    <header class="gl-heading">
+        <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Our story')) ?></p>
+        <h2><?= $escaper->escapeHtml(__('Skincare that is easy to choose')) ?></h2>
+    </header>
+    <p><?= $escaper->escapeHtml(__('GlowLab is a cosmetics store that helps you pick products step by step, by skin type.')) ?></p>
+    <a class="gl-button gl-button--ghost" href="<?= $escaper->escapeUrl($block->getUrl('glowlab/about')) ?>"><?= $escaper->escapeHtml(__('Learn more')) ?></a>
+</section>
+
+<section class="gl-banner">
+    <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Routine Finder')) ?></p>
+    <h2><?= $escaper->escapeHtml(__('Five steps for your daily skincare')) ?></h2>
+    <ol>
+        <?php foreach ($steps as $step): ?>
+            <li><?= $escaper->escapeHtml($step) ?></li>
+        <?php endforeach; ?>
+    </ol>
+    <a class="gl-button gl-button--light" href="<?= $routineUrl ?>"><?= $escaper->escapeHtml(__('Build my routine')) ?></a>
+    <p><a class="gl-banner__scan" href="<?= $escaper->escapeUrl($block->getUrl('glowlab/scan')) ?>"><?= $escaper->escapeHtml(__('Try Skin Scan')) ?></a></p>
+</section>

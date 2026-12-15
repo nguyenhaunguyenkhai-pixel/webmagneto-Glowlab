@@ -1,0 +1,60 @@
+<?php
+/**
+ * @var \GlowLab\Beauty\Block\ForYou $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$config = [
+    'products' => $block->getProducts(),
+    'reasons' => [
+        'concern' => (string)__('Matches your skin concern'),
+        'skin' => (string)__('Suits your skin type'),
+        'category' => (string)__('From a group you like'),
+        'viewed' => (string)__('You viewed this'),
+        'similar' => (string)__('Similar to what you viewed'),
+    ],
+];
+$questions = [
+    'skin' => [__('What is your skin type?'), 'radio', array_column($block->getOptions('gl_skin_type'), 'label', 'value')],
+    'concerns' => [__('What concerns you? (optional)'), 'checkbox', array_column($block->getOptions('gl_skin_concern'), 'label', 'value')],
+    'cats' => [__('What do you like to shop? (optional)'), 'checkbox', array_column($block->getCategories(), 'name', 'key')],
+];
+?>
+<section class="gl-section gl-foryou" id="gl-foryou" aria-labelledby="gl-foryou-title" hidden>
+    <header class="gl-heading">
+        <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Picked for you')) ?></p>
+        <h2 id="gl-foryou-title"><?= $escaper->escapeHtml(__('For you')) ?></h2>
+        <button type="button" class="gl-link" data-action="edit" hidden><?= $escaper->escapeHtml(__('Change preferences')) ?></button>
+        <button type="button" class="gl-link" data-action="clear" hidden><?= $escaper->escapeHtml(__('Clear')) ?></button>
+    </header>
+    <div class="gl-foryou__intro" hidden>
+        <p><?= $escaper->escapeHtml(__('Answer 3 questions to get suggestions.')) ?></p>
+        <button type="button" class="action primary" data-action="start"><span><?= $escaper->escapeHtml(__('Get started')) ?></span></button>
+    </div>
+    <form class="gl-quiz" hidden>
+        <?php foreach ($questions as $name => [$legend, $type, $options]): ?>
+            <fieldset>
+                <legend><?= $escaper->escapeHtml($legend) ?></legend>
+                <?php foreach ($options as $value => $label): ?>
+                    <label>
+                        <input type="<?= $escaper->escapeHtmlAttr($type) ?>" name="<?= $escaper->escapeHtmlAttr($name) ?>"
+                               value="<?= $escaper->escapeHtmlAttr($value) ?>"<?= $type === 'radio' ? ' required' : '' ?>>
+                        <span><?= $escaper->escapeHtml($label) ?></span>
+                    </label>
+                <?php endforeach; ?>
+            </fieldset>
+        <?php endforeach; ?>
+        <div class="gl-quiz__actions">
+            <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Show suggestions')) ?></span></button>
+            <button type="button" class="gl-link" data-action="cancel"><?= $escaper->escapeHtml(__('Cancel')) ?></button>
+        </div>
+    </form>
+    <div class="gl-grid" aria-live="polite" hidden></div>
+    <p class="gl-foryou__empty" hidden><?= $escaper->escapeHtml(__('No suitable product yet. Try other preferences.')) ?></p>
+    <p class="gl-foryou__note" hidden><?= $escaper->escapeHtml(__('Your preferences are stored in this browser only.')) ?></p>
+</section>
+<script type="text/x-magento-init">
+<?= /* @noEscape */ json_encode(
+    ['#gl-foryou' => ['GlowLab_Beauty/js/foryou' => $config]],
+    JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR
+) ?>
+</script>

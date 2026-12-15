@@ -1,0 +1,31 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+// Edit the events here. Noon keeps the calendar date the same in any store time zone.
+$events = [
+    ['2026-12-14', __('Spend 3,000,000 VND, get a reward'), __('Online'),
+        __('Take 300,000 VND off or a free sunscreen with orders from 3,000,000 VND.')],
+    ['2026-12-12', __('Skincare basics session'), __('Online'),
+        __('Walk through the five routine steps and the order to apply them.')],
+    ['2026-12-20', __('Lip colour try-on day'), __('GlowLab store, Ho Chi Minh City'),
+        __('Compare the three lipstick shades and see which one you like.')],
+    ['2027-01-10', __('Dry season skin care'), __('Online'),
+        __('Talk about textures that feel comfortable when the air is dry.')],
+];
+?>
+<ul class="gl-events">
+    <?php foreach ($events as [$date, $title, $place, $text]): ?>
+        <li>
+            <time datetime="<?= $escaper->escapeHtmlAttr($date) ?>"><?= $escaper->escapeHtml(
+                $block->formatDate(new \DateTime($date . ' 12:00:00', new \DateTimeZone('UTC')), \IntlDateFormatter::LONG)
+            ) ?></time>
+            <div>
+                <h2><?= $escaper->escapeHtml($title) ?></h2>
+                <p class="gl-events__place"><?= $escaper->escapeHtml($place) ?></p>
+                <p><?= $escaper->escapeHtml($text) ?></p>
+            </div>
+        </li>
+    <?php endforeach; ?>
+</ul>

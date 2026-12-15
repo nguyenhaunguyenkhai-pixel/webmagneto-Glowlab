@@ -1,0 +1,17 @@
+<?php
+/**
+ * Floating shortcut to the camera scan. Stands aside when the AI assistant has its own button.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+if ($block->getData('settings')->isAvailable()) {
+    return;
+}
+?>
+<a class="gl-scan-fab" href="<?= $escaper->escapeUrl($block->getUrl('glowlab/scan')) ?>">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>
+    </svg>
+    <span><?= $escaper->escapeHtml(__('Skin Scan')) ?></span>
+</a>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <!-- cms_page bị gỡ bên dưới nên trang chủ phải tự đặt tiêu đề -->
+        <title>GlowLab</title>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.home"
+                   template="Magento_Cms::home.phtml" before="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">GlowLab\Beauty\ViewModel\Featured</argument>
+                    <argument name="offers" xsi:type="object">GlowLab\Beauty\ViewModel\Offers</argument>
+                    <argument name="tet" xsi:type="object">GlowLab\Beauty\Model\Tet\Settings</argument>
+                    <argument name="stars" xsi:type="object">GlowLab\Beauty\ViewModel\Stars</argument>
+                    <argument name="gifts" xsi:type="object">GlowLab\Beauty\ViewModel\TetGifts</argument>
+                </arguments>
+                <block class="GlowLab\Beauty\Block\ForYou" name="glowlab.foryou" as="foryou"
+                       template="GlowLab_Beauty::foryou.phtml"/>
+            </block>
+        </referenceContainer>
+        <referenceBlock name="cms_page" remove="true"/>
+    </body>
+</page>

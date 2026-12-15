@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <glowlab>
+            <assistant>
+                <enabled>1</enabled>
+                <api_key backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <model>claude-opus-5-5</model>
+                <per_visitor_hour>10</per_visitor_hour>
+                <per_day>200</per_day>
+            </assistant>
+            <tet>
+                <enabled>1</enabled>
+                <start_date>2026-12-10</start_date>
+                <end_date>2027-02-20</end_date>
+                <tet_date>2027-02-06</tet_date>
+                <last_order>2027-02-03</last_order>
+                <closed_from>2027-02-05</closed_from>
+                <reopen>2027-02-11</reopen>
+                <coupon>GLOWTET</coupon>
+            </tet>
+        </glowlab>
+        <paypal>
+            <general>
+                <!-- PayPal does not offer Vietnam as a merchant country; the sandbox account is a US one. -->
+                <merchant_country>US</merchant_country>
+            </general>
+            <wpp>
+                <!-- Sandbox only. The API user name, password and signature are typed in the admin panel. -->
+                <sandbox_flag>1</sandbox_flag>
+            </wpp>
+        </paypal>
+        <payment>
+            <paypal_express>
+                <active>1</active>
+                <title>PayPal</title>
+                <payment_action>Sale</payment_action>
+                <visible_on_cart>1</visible_on_cart>
+                <visible_on_product>0</visible_on_product>
+                <sort_order>5</sort_order>
+            </paypal_express>
+            <paypal_express_bml>
+                <active>0</active>
+            </paypal_express_bml>
+            <glowlab_ewallet>
+                <active>1</active>
+                <model>GlowLab\Beauty\Model\EWallet</model>
+                <title>E-wallet</title>
+                <order_status>pending</order_status>
+                <group>offline</group>
+            </glowlab_ewallet>
+        </payment>
+    </default>
+</config>

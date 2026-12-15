@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE9B0"/><stop offset=".45" stop-color="#E3B64C"/><stop offset="1" stop-color="#B2841F"/></linearGradient>
+<linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7DE9A"/><stop offset=".5" stop-color="#E8BE55"/><stop offset="1" stop-color="#C08F25"/></linearGradient>
+<radialGradient id="red" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#D23A48"/><stop offset="1" stop-color="#85141F"/></radialGradient>
+<g id="half">
+ <!-- horn: swept back crescent with ridges -->
+ <path d="M94 72C96 46 112 24 140 20C158 18 168 30 164 44C160 36 150 32 138 38C124 46 118 62 116 82Z" fill="url(#gold)"/>
+ <path d="M104 62C108 52 114 44 124 38M110 70C114 62 120 54 128 48" fill="none" stroke="#9c6f16" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+ <!-- ear -->
+ <path d="M80 96C64 84 42 86 24 100C40 114 62 114 82 106Z" fill="url(#gold)"/>
+ <path d="M74 99C60 94 46 96 36 101" fill="none" stroke="#9c6f16" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+</g>
+</defs>
+<circle cx="100" cy="100" r="95" fill="url(#gold)"/>
+<circle cx="100" cy="100" r="90" fill="url(#red)"/>
+<circle cx="100" cy="100" r="82" fill="none" stroke="#F6DC92" stroke-width="1.2" stroke-dasharray="1.5 5" opacity=".75" stroke-linecap="round"/>
+<g transform="translate(100 104) scale(.9) translate(-100 -100)">
+ <use href="#half"/><use href="#half" transform="translate(200 0) scale(-1 1)"/>
+ <!-- beard -->
+ <path d="M91 154C94 170 97 182 100 192C103 182 106 170 109 154Z" fill="url(#gold)"/>
+ <!-- head -->
+ <path d="M100 62C118 62 129 80 127 102C125 122 116 140 111 151C108 159 92 159 89 151C84 140 75 122 73 102C71 80 82 62 100 62Z" fill="url(#goldH)"/>
+ <path d="M100 62C118 62 129 80 127 102C125 122 116 140 111 151C108 159 92 159 89 151C84 140 75 122 73 102C71 80 82 62 100 62Z" fill="none" stroke="#FFF3C8" stroke-width="1.6" opacity=".7"/>
+ <!-- forehead tuft -->
+ <path d="M100 64C95 52 101 43 111 43C105 49 107 56 100 64Z" fill="url(#gold)"/>
+ <path d="M100 66C99 80 99 96 100 108" fill="none" stroke="#B2841F" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+ <!-- eyes -->
+ <path d="M80 99C86 94.5 95 96 97 100.5C91 102.6 84 102.4 80 99Z" fill="#6E111C"/>
+ <path d="M120 99C114 94.5 105 96 103 100.5C109 102.6 116 102.4 120 99Z" fill="#6E111C"/>
+ <path d="M80 97.5C86 92.5 96 94 98 99" fill="none" stroke="#B2841F" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+ <path d="M120 97.5C114 92.5 104 94 102 99" fill="none" stroke="#B2841F" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+ <!-- nose -->
+ <ellipse cx="95.5" cy="142" rx="2" ry="3" fill="#6E111C" transform="rotate(12 95.5 142)"/><ellipse cx="104.5" cy="142" rx="2" ry="3" fill="#6E111C" transform="rotate(-12 104.5 142)"/>
+</g>
+</svg>

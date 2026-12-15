@@ -1,0 +1,292 @@
+{
+  "config": {
+    "welcome": "Chào mừng đến với GlowLab!",
+    "copyright": "© 2026 GlowLab",
+    "shipping_title": "Giao hàng tiêu chuẩn",
+    "shipping_name": "Đồng giá",
+    "cod_title": "Thu tiền khi nhận hàng (COD)",
+    "bank_title": "Chuyển khoản ngân hàng",
+    "wallet_title": "Ví điện tử",
+    "cod_instructions": "Bạn trả tiền mặt cho người giao hàng khi nhận.",
+    "bank_instructions": "Sau khi đặt hàng, cửa hàng sẽ liên hệ gửi thông tin chuyển khoản. Vui lòng chưa chuyển tiền trước khi nhận được thông tin."
+  },
+  "categories": {
+    "skincare": "Chăm sóc da",
+    "makeup": "Trang điểm",
+    "bodycare": "Chăm sóc cơ thể",
+    "perfume": "Nước hoa",
+    "new-arrivals": "Sản phẩm mới"
+  },
+  "attributes": {
+    "gl_skin_type": {
+      "label": "Loại da",
+      "options": {
+        "Oily": "Da dầu",
+        "Dry": "Da khô",
+        "Sensitive": "Da nhạy cảm",
+        "Combination": "Da hỗn hợp",
+        "Normal": "Da thường"
+      }
+    },
+    "gl_skin_concern": {
+      "label": "Vấn đề da",
+      "options": {
+        "Acne & Dark Spots": "Mụn và thâm",
+        "Aging": "Lão hóa",
+        "Large Pores": "Lỗ chân lông to",
+        "Dehydration": "Thiếu ẩm"
+      }
+    },
+    "gl_certifications": {
+      "label": "Chứng nhận",
+      "options": {
+        "Vegan": "Thuần chay",
+        "Cruelty-free": "Không thử nghiệm trên động vật",
+        "Organic": "Hữu cơ",
+        "Paraben-free": "Không paraben",
+        "Dermatologically Tested": "Đã kiểm nghiệm da liễu"
+      }
+    },
+    "gl_routine_step": {
+      "label": "Bước dưỡng da",
+      "options": {
+        "Makeup Remover": "Tẩy trang",
+        "Cleanser": "Sữa rửa mặt",
+        "Toner": "Nước cân bằng",
+        "Serum": "Tinh chất",
+        "Moisturizer": "Kem dưỡng ẩm"
+      }
+    },
+    "gl_volume": {
+      "label": "Dung tích",
+      "options": {}
+    },
+    "gl_shade": {
+      "label": "Màu",
+      "options": {
+        "Rose Nude": "Hồng nude",
+        "Coral": "Cam san hô",
+        "Classic Red": "Đỏ cổ điển"
+      }
+    },
+    "gl_brand": {
+      "label": "Thương hiệu",
+      "options": {}
+    },
+    "gl_origin": {
+      "label": "Xuất xứ",
+      "options": {}
+    },
+    "gl_expiry": {
+      "label": "Hạn sử dụng",
+      "options": {}
+    },
+    "gl_ingredients": {
+      "label": "Thành phần",
+      "options": {}
+    },
+    "gl_texture": {
+      "label": "Kết cấu",
+      "options": {}
+    },
+    "gl_size": {
+      "label": "Dung tích",
+      "options": {}
+    },
+    "gl_how_to_use": {
+      "label": "Cách dùng",
+      "options": {}
+    }
+  },
+  "rating": "Đánh giá",
+  "origin": "Việt Nam",
+  "expiry": "36 tháng",
+  "headings": {
+    "suits": "Phù hợp với",
+    "ingredients": "Thành phần chính và vai trò",
+    "how": "Cách dùng",
+    "notes": "Lưu ý và bảo quản"
+  },
+  "products": {
+    "GL-REMOVER": {
+      "intro": "Nước tẩy trang dịu nhẹ cho bước đầu tiên của buổi tối. Dạng lỏng trong, lau nhẹ là lấy đi lớp trang điểm thường ngày và bụi bẩn.",
+      "about": "Gentle Cleansing Water dành cho người muốn làm sạch nhanh mà không phải chà xát. Dùng cùng bông tẩy trang, trước bước rửa mặt.",
+      "texture": "Lỏng như nước, không màu",
+      "size": "200 ml",
+      "suits": "Mọi loại da: da dầu, da khô, da nhạy cảm, da hỗn hợp và da thường.",
+      "ingredients": {
+        "Water": "dung môi chính",
+        "Glycerin": "giữ ẩm cho bề mặt da",
+        "Poloxamer 184": "chất làm sạch nhẹ, giúp cuốn đi dầu và lớp trang điểm"
+      },
+      "how": "Thấm ướt bông tẩy trang, áp lên da vài giây rồi lau nhẹ từ trong ra ngoài. Lặp lại đến khi bông sạch, sau đó rửa mặt.",
+      "notes": [
+        "Thử trên một vùng da nhỏ trước khi dùng lần đầu. Ngưng dùng nếu da khó chịu.",
+        "Tránh để sản phẩm dính vào mắt. Nếu dính, rửa lại bằng nước sạch.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    },
+    "GL-CLEANSER": {
+      "intro": "Sữa rửa mặt tạo bọt mềm dùng cho sáng và tối. Rửa xong da sạch mà vẫn dễ chịu.",
+      "about": "Soft Foam Cleanser là bước làm sạch bằng nước trong quy trình hằng ngày, nối tiếp sau bước tẩy trang.",
+      "texture": "Gel sữa, tạo bọt mịn",
+      "size": "150 ml",
+      "suits": "Mọi loại da: da dầu, da khô, da nhạy cảm, da hỗn hợp và da thường.",
+      "ingredients": {
+        "Water": "dung môi chính",
+        "Glycerin": "giữ ẩm, giảm cảm giác khô căng",
+        "Coco-Betaine": "chất hoạt động bề mặt dịu, tạo bọt"
+      },
+      "how": "Làm ướt mặt, lấy một lượng bằng hạt đậu, tạo bọt trong tay rồi mát-xa nhẹ khoảng 30 giây. Rửa sạch bằng nước mát.",
+      "notes": [
+        "Thử trên một vùng da nhỏ trước khi dùng lần đầu. Ngưng dùng nếu da khó chịu.",
+        "Tránh để sản phẩm dính vào mắt. Nếu dính, rửa lại bằng nước sạch.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    },
+    "GL-TONER": {
+      "intro": "Nước cân bằng kết cấu lỏng nhẹ, thoa ngay sau khi rửa mặt. Giúp da mềm và sẵn sàng cho bước tinh chất.",
+      "about": "Calming Toner bổ sung một lớp ẩm mỏng, hợp với người thích cảm giác tươi mát và không bết dính.",
+      "texture": "Lỏng nhẹ, thấm nhanh",
+      "size": "150 ml",
+      "suits": "Mọi loại da: da dầu, da khô, da nhạy cảm, da hỗn hợp và da thường.",
+      "ingredients": {
+        "Water": "dung môi chính",
+        "Panthenol": "giữ ẩm và làm mềm da",
+        "Centella Asiatica Extract": "chiết xuất rau má, thường dùng để tạo cảm giác dịu"
+      },
+      "how": "Đổ vài giọt vào lòng bàn tay hoặc bông, vỗ nhẹ lên mặt và cổ sau khi rửa mặt, sáng và tối.",
+      "notes": [
+        "Thử trên một vùng da nhỏ trước khi dùng lần đầu. Ngưng dùng nếu da khó chịu.",
+        "Tránh để sản phẩm dính vào mắt. Nếu dính, rửa lại bằng nước sạch.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    },
+    "GL-SERUM": {
+      "intro": "Tinh chất niacinamide mỏng nhẹ cho người quan tâm đến bề mặt da bóng dầu và lỗ chân lông. Thấm nhanh, dễ nằm dưới kem dưỡng.",
+      "about": "Niacinamide Serum là bước chăm sóc chuyên sâu trong quy trình, dùng sau nước cân bằng và trước kem dưỡng ẩm.",
+      "texture": "Lỏng sệt nhẹ, trong",
+      "size": "30 ml",
+      "suits": "Da dầu, da hỗn hợp và da thường, quan tâm đến mụn, thâm và lỗ chân lông to.",
+      "ingredients": {
+        "Water": "dung môi chính",
+        "Niacinamide": "vitamin B3, thường dùng để hỗ trợ da trông đều màu và bớt bóng",
+        "Zinc PCA": "thường dùng để hỗ trợ kiểm soát dầu trên bề mặt"
+      },
+      "how": "Nhỏ 2 đến 3 giọt, thoa đều lên mặt sau nước cân bằng. Chờ thấm rồi thoa kem dưỡng. Ban ngày nên dùng thêm kem chống nắng.",
+      "notes": [
+        "Thử trên một vùng da nhỏ trước khi dùng lần đầu. Ngưng dùng nếu da khó chịu.",
+        "Tránh để sản phẩm dính vào mắt. Nếu dính, rửa lại bằng nước sạch.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    },
+    "GL-SERUM-HA": {
+      "intro": "Tinh chất cấp ẩm cho làn da cảm thấy khô và thiếu nước. Lớp tinh chất mềm, không nặng mặt.",
+      "about": "Hydrating Serum tập trung vào độ ẩm, hợp với người ở phòng máy lạnh nhiều hoặc thấy da căng sau khi rửa.",
+      "texture": "Gel lỏng, mướt",
+      "size": "30 ml",
+      "suits": "Da khô, da nhạy cảm và da thường, quan tâm đến thiếu ẩm và dấu hiệu tuổi tác.",
+      "ingredients": {
+        "Water": "dung môi chính",
+        "Sodium Hyaluronate": "dạng muối của hyaluronic acid, giữ nước trên bề mặt da",
+        "Panthenol": "giữ ẩm và làm mềm da"
+      },
+      "how": "Thoa 2 đến 3 giọt lên da còn hơi ẩm, sau đó khóa ẩm bằng kem dưỡng. Dùng sáng và tối.",
+      "notes": [
+        "Thử trên một vùng da nhỏ trước khi dùng lần đầu. Ngưng dùng nếu da khó chịu.",
+        "Tránh để sản phẩm dính vào mắt. Nếu dính, rửa lại bằng nước sạch.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    },
+    "GL-CREAM": {
+      "intro": "Kem dưỡng ẩm là bước cuối của quy trình, tạo lớp mềm mịn trên da. Hợp dùng cả sáng lẫn tối.",
+      "about": "Barrier Moisturizer giúp giữ lại độ ẩm từ các bước trước, đặc biệt khi thời tiết khô.",
+      "texture": "Kem mềm, không nhờn rít",
+      "size": "50 ml",
+      "suits": "Mọi loại da: da dầu, da khô, da nhạy cảm, da hỗn hợp và da thường.",
+      "ingredients": {
+        "Water": "dung môi chính",
+        "Squalane": "dầu nhẹ, làm mềm da",
+        "Ceramide NP": "lipid giống thành phần tự nhiên của lớp sừng, hỗ trợ giữ ẩm"
+      },
+      "how": "Lấy một lượng vừa đủ, chấm lên trán, má, cằm rồi tán đều lên mặt và cổ ở bước cuối.",
+      "notes": [
+        "Thử trên một vùng da nhỏ trước khi dùng lần đầu. Ngưng dùng nếu da khó chịu.",
+        "Tránh để sản phẩm dính vào mắt. Nếu dính, rửa lại bằng nước sạch.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    },
+    "GL-MASCARA": {
+      "intro": "Mascara dùng hằng ngày cho hàng mi trông rõ nét. Đầu chải gọn, dễ chuốt cả mi ngắn.",
+      "about": "Daily Mascara hướng đến lớp trang điểm nhẹ nhàng đi học, đi làm.",
+      "texture": "Kem lỏng, màu đen",
+      "size": "8 ml",
+      "suits": "Người muốn hàng mi rõ nét trong lớp trang điểm thường ngày.",
+      "ingredients": {
+        "Water": "dung môi chính",
+        "Beeswax": "sáp ong, tạo độ bám và định hình",
+        "Iron Oxides": "bột màu"
+      },
+      "how": "Đặt đầu chải ở chân mi, lắc nhẹ rồi kéo lên ngọn. Chuốt thêm lớp thứ hai nếu muốn đậm hơn. Tẩy trang cuối ngày.",
+      "notes": [
+        "Không dùng chung đầu chải. Nên thay sau 3 tháng mở nắp.",
+        "Tránh để sản phẩm dính vào mắt. Nếu dính, rửa lại bằng nước sạch.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    },
+    "GL-LOTION": {
+      "intro": "Sữa dưỡng thể thấm nhanh, dùng sau khi tắm. Da mềm mà không dính quần áo.",
+      "about": "Body Lotion là bước chăm sóc cơ thể đơn giản mỗi ngày, hợp với vùng tay chân dễ khô.",
+      "texture": "Sữa lỏng mịn",
+      "size": "250 ml",
+      "suits": "Mọi loại da: da dầu, da khô, da nhạy cảm, da hỗn hợp và da thường.",
+      "ingredients": {
+        "Water": "dung môi chính",
+        "Shea Butter": "bơ hạt mỡ, làm mềm da",
+        "Glycerin": "giữ ẩm"
+      },
+      "how": "Thoa lên da còn hơi ẩm sau khi tắm, mát-xa đến khi thấm. Thoa thêm ở khuỷu tay và đầu gối.",
+      "notes": [
+        "Thử trên một vùng da nhỏ trước khi dùng lần đầu. Ngưng dùng nếu da khó chịu.",
+        "Không thoa lên vùng da đang bị tổn thương.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    },
+    "GL-PERFUME": {
+      "intro": "Nước hoa hương hoa nhẹ cho ngày thường. Có ba dung tích để chọn: 30ml, 50ml và 100ml.",
+      "about": "Bloom Eau de Parfum gợi cảm giác một vườn hoa buổi sớm, vừa đủ để người ở gần cảm nhận.",
+      "texture": "Dung dịch xịt, trong",
+      "size": "30 ml, 50 ml hoặc 100 ml",
+      "suits": "Người thích hương hoa dịu, dùng đi học, đi làm hoặc đi chơi.",
+      "ingredients": {
+        "Alcohol": "dung môi, giúp hương lan tỏa",
+        "Water": "dung môi",
+        "Fragrance": "hỗn hợp hương liệu"
+      },
+      "how": "Xịt lên cổ tay, sau tai hoặc cổ từ khoảng 15 đến 20 cm. Không chà xát sau khi xịt.",
+      "notes": [
+        "Dễ cháy: tránh xa lửa và nguồn nhiệt.",
+        "Tránh để sản phẩm dính vào mắt. Nếu dính, rửa lại bằng nước sạch.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    },
+    "GL-LIPSTICK": {
+      "intro": "Son lì mịn như nhung với ba màu: Hồng nude, Cam san hô và Đỏ cổ điển. Chọn nhẹ nhàng hay nổi bật tùy ngày.",
+      "about": "Velvet Lipstick cho lớp màu rõ với bề mặt lì mềm.",
+      "texture": "Thỏi sáp mềm, lì",
+      "size": "3,5 g",
+      "suits": "Mọi người thích son lì; chọn màu theo phong cách trang điểm.",
+      "ingredients": {
+        "Oils": "dầu, giúp son lướt mềm",
+        "Waxes": "sáp, giữ hình dạng thỏi son",
+        "Pigments": "bột màu"
+      },
+      "how": "Thoa từ giữa môi ra hai bên. Dưỡng môi trước đó nếu môi đang khô.",
+      "notes": [
+        "Thử trên một vùng da nhỏ trước khi dùng lần đầu. Ngưng dùng nếu da khó chịu.",
+        "Không dùng chung son.",
+        "Đậy kín nắp, để nơi khô mát, tránh nắng trực tiếp."
+      ]
+    }
+  }
+}

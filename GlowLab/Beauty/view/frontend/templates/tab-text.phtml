@@ -1,0 +1,13 @@
+<?php
+/**
+ * One product text attribute as its own tab. Magento hides the tab when this prints nothing.
+ *
+ * @var \Magento\Catalog\Block\Product\View\Description $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$value = trim((string)$block->getProduct()->getData($block->getData('code')));
+if ($value === '') {
+    return;
+}
+?>
+<p class="gl-tabtext"><?= nl2br($escaper->escapeHtml($value)) ?></p>

@@ -1,0 +1,15 @@
+<?php
+/**
+ * A small label on the Tet gift boxes.
+ *
+ * @var \Magento\Catalog\Block\Product\View $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tet = $block->getData('tet');
+$product = $block->getProduct();
+if (!$tet->isActive() || !$product || strpos((string)$product->getSku(), 'GL-TET-') !== 0) {
+    return;
+}
+?>
+<p class="gl-tetlabel"><img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/goat-badge.png')) ?>" width="28" height="28" alt="">
+    <?= $escaper->escapeHtml(__('Tet gift · Year of the Goat')) ?></p>

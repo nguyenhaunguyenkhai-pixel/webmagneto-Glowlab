@@ -1,0 +1,104 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$groups = $block->getData('view_model')->getGroups();
+$tet = $block->getData('tet');
+$isTet = $tet && $tet->isActive();
+$titles = ['sample' => __('Free samples'), 'gift' => __('Free gift')];
+if ($isTet) {
+    $titles = ['sample' => __('Spring lucky money: free samples'), 'gift' => __('Spring lucky money: free gift')];
+}
+?>
+<?php $progress = $block->getData('view_model')->getProgress(); ?>
+<?php if ($progress): ?>
+    <div class="gl-milestone<?= $progress['done'] ? ' gl-milestone--done' : '' ?>">
+        <p><?= $escaper->escapeHtml($progress['message']) ?></p>
+        <div class="gl-milestone__bar"><span style="width: <?= (int)$progress['percent'] ?>%"></span></div>
+        <ol>
+            <?php foreach ($progress['marks'] as $mark): ?>
+                <li<?= $mark['done'] ? ' class="is-done"' : '' ?>><?= $escaper->escapeHtml($mark['label']) ?></li>
+            <?php endforeach; ?>
+        </ol>
+    </div>
+<?php endif; ?>
+<?php $routine = $block->getData('view_model')->getRoutineGaps(); ?>
+<?php if ($routine): ?>
+    <div class="gl-routine-gaps">
+        <p><strong><?= $escaper->escapeHtml(__('Your routine')) ?></strong>
+            <?php if ($routine['missing']): ?>
+                · <?= $escaper->escapeHtml($routine['missing'] === 1 ? __('1 step is missing.') : __('%1 steps are missing.', $routine['missing'])) ?>
+            <?php else: ?>
+                · <?= $escaper->escapeHtml(__('All five steps are in your cart.')) ?>
+            <?php endif; ?>
+        </p>
+        <ol>
+            <?php foreach ($routine['steps'] as $step): ?>
+                <li class="<?= $step['done'] ? 'is-done' : 'is-missing' ?>"><?= $escaper->escapeHtml($step['label']) ?></li>
+            <?php endforeach; ?>
+        </ol>
+        <?php if ($routine['missing']): ?>
+            <a href="<?= $escaper->escapeUrl($block->getUrl('glowlab/routine')) ?>"><?= $escaper->escapeHtml(__('Find products for the missing steps')) ?></a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+<?php if (!empty($groups['big']['open']) && $groups['big']['items']): ?>
+    <?php $gift = $groups['big']['items'][0]; ?>
+    <section class="gl-rewards gl-rewards--big<?= $isTet ? ' gl-rewards--tet' : '' ?>">
+        <h3><?= $escaper->escapeHtml(__('Reward for orders over 3,000,000 VND')) ?></h3>
+        <p><?= $escaper->escapeHtml(__('Choose one: the discount or the gift.')) ?></p>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('glowlab/reward/add')) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <div class="gl-rewards__items">
+                <button type="submit" name="big" value="discount"
+                        class="gl-rewards__item<?= $gift['added'] ? '' : ' is-chosen' ?>"
+                        aria-pressed="<?= $gift['added'] ? 'false' : 'true' ?>">
+                    <span><?= $escaper->escapeHtml(__('%1 off', $block->getData('view_model')->getBigDiscount())) ?></span>
+                </button>
+                <button type="submit" name="skus[]" value="<?= $escaper->escapeHtmlAttr($gift['sku']) ?>"
+                        class="gl-rewards__item<?= $gift['added'] ? ' is-chosen' : '' ?>"
+                        aria-pressed="<?= $gift['added'] ? 'true' : 'false' ?>">
+                    <img src="<?= $escaper->escapeUrl($gift['image']) ?>" alt="" width="64" height="64">
+                    <span><?= $escaper->escapeHtml($gift['name']) ?></span>
+                </button>
+            </div>
+        </form>
+    </section>
+<?php endif; ?>
+<?php foreach ($groups as $key => $group): ?>
+    <?php if ($key === 'big' || !$group['items']) { continue; } ?>
+    <section class="gl-rewards<?= $isTet ? ' gl-rewards--tet' : '' ?>">
+        <h3><?= $escaper->escapeHtml($titles[$key]) ?></h3>
+        <p>
+            <?php if (!$group['open']): ?>
+                <?= $escaper->escapeHtml($key === 'sample'
+                    ? __('Spend %1 more to choose free samples.', $group['missing'])
+                    : __('Spend %1 more to receive a free mini gift.', $group['missing'])) ?>
+            <?php else: ?>
+                <?= $escaper->escapeHtml($key === 'sample'
+                    ? __('Choose up to %1 free samples.', $group['max'])
+                    : __('Choose 1 free mini gift.')) ?>
+            <?php endif; ?>
+        </p>
+        <?php if ($group['open']): ?>
+            <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('glowlab/reward/add')) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <div class="gl-rewards__items">
+                    <?php foreach ($group['items'] as $item): ?>
+                        <label class="gl-rewards__item">
+                            <input type="<?= $group['max'] === 1 ? 'radio' : 'checkbox' ?>" name="skus[]"
+                                   value="<?= $escaper->escapeHtmlAttr($item['sku']) ?>"
+                                <?= $item['added'] ? 'checked disabled' : ($group['left'] ? '' : 'disabled') ?>>
+                            <img src="<?= $escaper->escapeUrl($item['image']) ?>" alt="" width="64" height="64">
+                            <span><?= $escaper->escapeHtml($item['name']) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+                <?php if ($group['left']): ?>
+                    <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Add to Cart')) ?></span></button>
+                <?php endif; ?>
+            </form>
+        <?php endif; ?>
+    </section>
+<?php endforeach; ?>

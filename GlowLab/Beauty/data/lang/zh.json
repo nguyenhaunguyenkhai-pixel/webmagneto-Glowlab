@@ -1,0 +1,292 @@
+{
+  "config": {
+    "welcome": "欢迎来到 GlowLab！",
+    "copyright": "© 2026 GlowLab",
+    "shipping_title": "标准配送",
+    "shipping_name": "统一运费",
+    "cod_title": "货到付款",
+    "bank_title": "银行转账",
+    "wallet_title": "电子钱包",
+    "cod_instructions": "收到商品时向配送员支付现金。",
+    "bank_instructions": "下单后，商店会联系您并发送转账信息。收到信息前请勿转账。"
+  },
+  "categories": {
+    "skincare": "护肤",
+    "makeup": "彩妆",
+    "bodycare": "身体护理",
+    "perfume": "香水",
+    "new-arrivals": "新品上市"
+  },
+  "attributes": {
+    "gl_skin_type": {
+      "label": "肤质",
+      "options": {
+        "Oily": "油性肌肤",
+        "Dry": "干性肌肤",
+        "Sensitive": "敏感肌肤",
+        "Combination": "混合肌肤",
+        "Normal": "中性肌肤"
+      }
+    },
+    "gl_skin_concern": {
+      "label": "肌肤问题",
+      "options": {
+        "Acne & Dark Spots": "痘痘与痘印",
+        "Aging": "抗老化",
+        "Large Pores": "毛孔粗大",
+        "Dehydration": "缺水"
+      }
+    },
+    "gl_certifications": {
+      "label": "认证",
+      "options": {
+        "Vegan": "纯素",
+        "Cruelty-free": "无动物实验",
+        "Organic": "有机",
+        "Paraben-free": "不含对羟基苯甲酸酯",
+        "Dermatologically Tested": "经皮肤科测试"
+      }
+    },
+    "gl_routine_step": {
+      "label": "护肤步骤",
+      "options": {
+        "Makeup Remover": "卸妆",
+        "Cleanser": "洁面",
+        "Toner": "爽肤水",
+        "Serum": "精华",
+        "Moisturizer": "保湿霜"
+      }
+    },
+    "gl_volume": {
+      "label": "容量",
+      "options": {}
+    },
+    "gl_shade": {
+      "label": "色号",
+      "options": {
+        "Rose Nude": "裸玫瑰",
+        "Coral": "珊瑚橘",
+        "Classic Red": "经典红"
+      }
+    },
+    "gl_brand": {
+      "label": "品牌",
+      "options": {}
+    },
+    "gl_origin": {
+      "label": "产地",
+      "options": {}
+    },
+    "gl_expiry": {
+      "label": "保质期",
+      "options": {}
+    },
+    "gl_ingredients": {
+      "label": "成分",
+      "options": {}
+    },
+    "gl_texture": {
+      "label": "质地",
+      "options": {}
+    },
+    "gl_size": {
+      "label": "规格",
+      "options": {}
+    },
+    "gl_how_to_use": {
+      "label": "使用方法",
+      "options": {}
+    }
+  },
+  "rating": "评分",
+  "origin": "越南",
+  "expiry": "36个月",
+  "headings": {
+    "suits": "适合人群",
+    "ingredients": "主要成分及作用",
+    "how": "使用方法",
+    "notes": "注意事项与保存"
+  },
+  "products": {
+    "GL-REMOVER": {
+      "intro": "温和卸妆水，晚间护肤的第一步。清澈水质，轻轻擦拭即可带走日常妆容和灰尘。",
+      "about": "Gentle Cleansing Water 适合想快速清洁、又不想用力揉搓的人。搭配化妆棉，在洗脸前使用。",
+      "texture": "清爽水状，无色",
+      "size": "200 ml",
+      "suits": "各种肤质：油性、干性、敏感、混合和中性肌肤。",
+      "ingredients": {
+        "Water": "主要溶剂",
+        "Glycerin": "帮助皮肤表面保持水分",
+        "Poloxamer 184": "温和清洁成分，帮助带走油脂和彩妆"
+      },
+      "how": "浸湿化妆棉，在皮肤上停留几秒，再由内向外轻拭。重复至化妆棉干净，然后洗脸。",
+      "notes": [
+        "首次使用前请先在小块皮肤上试用。如有不适请停止使用。",
+        "避免接触眼睛。如不慎入眼，请用清水冲洗。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    },
+    "GL-CLEANSER": {
+      "intro": "早晚适用的柔和泡沫洁面乳。洗后洁净而舒适。",
+      "about": "Soft Foam Cleanser 是日常护理中的水洗步骤，接在卸妆之后。",
+      "texture": "乳状啫喱，泡沫细腻",
+      "size": "150 ml",
+      "suits": "各种肤质：油性、干性、敏感、混合和中性肌肤。",
+      "ingredients": {
+        "Water": "主要溶剂",
+        "Glycerin": "帮助保湿，减少紧绷感",
+        "Coco-Betaine": "温和的表面活性剂，产生泡沫"
+      },
+      "how": "打湿面部，取黄豆大小，在手中打出泡沫后轻柔按摩约30秒，用清水冲净。",
+      "notes": [
+        "首次使用前请先在小块皮肤上试用。如有不适请停止使用。",
+        "避免接触眼睛。如不慎入眼，请用清水冲洗。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    },
+    "GL-TONER": {
+      "intro": "质地轻盈的爽肤水，洁面后立即使用。让肌肤柔软，为精华做好准备。",
+      "about": "Calming Toner 带来一层薄薄的水分，适合喜欢清爽不黏腻的人。",
+      "texture": "轻盈液体，吸收快",
+      "size": "150 ml",
+      "suits": "各种肤质：油性、干性、敏感、混合和中性肌肤。",
+      "ingredients": {
+        "Water": "主要溶剂",
+        "Panthenol": "保湿并柔软肌肤",
+        "Centella Asiatica Extract": "积雪草提取物，常用于带来舒缓感"
+      },
+      "how": "洁面后取数滴于掌心或化妆棉，轻拍于面部和颈部，早晚使用。",
+      "notes": [
+        "首次使用前请先在小块皮肤上试用。如有不适请停止使用。",
+        "避免接触眼睛。如不慎入眼，请用清水冲洗。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    },
+    "GL-SERUM": {
+      "intro": "轻薄的烟酰胺精华，适合在意出油和毛孔外观的人。吸收快，易于叠加面霜。",
+      "about": "Niacinamide Serum 是重点护理步骤，在爽肤水之后、面霜之前使用。",
+      "texture": "微稠透明液体",
+      "size": "30 ml",
+      "suits": "油性、混合和中性肌肤，关注痘痘、痘印和毛孔粗大。",
+      "ingredients": {
+        "Water": "主要溶剂",
+        "Niacinamide": "维生素B3，常用于帮助肤色看起来更均匀、减少油光",
+        "Zinc PCA": "常用于帮助控制表面油脂"
+      },
+      "how": "爽肤水后取2至3滴均匀涂于面部，吸收后再涂面霜。白天建议使用防晒。",
+      "notes": [
+        "首次使用前请先在小块皮肤上试用。如有不适请停止使用。",
+        "避免接触眼睛。如不慎入眼，请用清水冲洗。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    },
+    "GL-SERUM-HA": {
+      "intro": "为干燥缺水肌肤准备的补水精华。质地柔和，不厚重。",
+      "about": "Hydrating Serum 专注保湿，适合常待空调房或洗后紧绷的肌肤。",
+      "texture": "水润啫喱",
+      "size": "30 ml",
+      "suits": "干性、敏感和中性肌肤，关注缺水和老化迹象。",
+      "ingredients": {
+        "Water": "主要溶剂",
+        "Sodium Hyaluronate": "透明质酸的钠盐形式，在皮肤表面锁住水分",
+        "Panthenol": "保湿并柔软肌肤"
+      },
+      "how": "在微湿的皮肤上涂2至3滴，再用面霜锁水。早晚使用。",
+      "notes": [
+        "首次使用前请先在小块皮肤上试用。如有不适请停止使用。",
+        "避免接触眼睛。如不慎入眼，请用清水冲洗。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    },
+    "GL-CREAM": {
+      "intro": "护肤最后一步的保湿霜，让肌肤柔软顺滑。早晚皆宜。",
+      "about": "Barrier Moisturizer 帮助锁住前面步骤的水分，尤其适合干燥天气。",
+      "texture": "柔软乳霜，不油腻",
+      "size": "50 ml",
+      "suits": "各种肤质：油性、干性、敏感、混合和中性肌肤。",
+      "ingredients": {
+        "Water": "主要溶剂",
+        "Squalane": "轻质油脂，柔软肌肤",
+        "Ceramide NP": "类似角质层中的脂质，帮助保湿"
+      },
+      "how": "取适量点于额头、脸颊和下巴，再均匀推开至面部和颈部，作为最后一步。",
+      "notes": [
+        "首次使用前请先在小块皮肤上试用。如有不适请停止使用。",
+        "避免接触眼睛。如不慎入眼，请用清水冲洗。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    },
+    "GL-MASCARA": {
+      "intro": "日常睫毛膏，让睫毛更分明。刷头小巧，短睫毛也能刷到。",
+      "about": "Daily Mascara 适合上学、上班的清淡妆容。",
+      "texture": "膏状液体，黑色",
+      "size": "8 ml",
+      "suits": "希望日常妆容中睫毛更分明的人。",
+      "ingredients": {
+        "Water": "主要溶剂",
+        "Beeswax": "蜂蜡，增加附着并帮助定型",
+        "Iron Oxides": "色粉"
+      },
+      "how": "刷头贴近睫毛根部，轻轻抖动向梢部拉出。想更浓密可刷第二层。当天结束时卸除。",
+      "notes": [
+        "请勿与他人共用刷头。开封3个月后建议更换。",
+        "避免接触眼睛。如不慎入眼，请用清水冲洗。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    },
+    "GL-LOTION": {
+      "intro": "吸收快的身体乳，沐浴后使用。肌肤柔软且不粘衣物。",
+      "about": "Body Lotion 是简单的日常身体护理，适合易干的手臂和腿部。",
+      "texture": "顺滑乳液",
+      "size": "250 ml",
+      "suits": "各种肤质：油性、干性、敏感、混合和中性肌肤。",
+      "ingredients": {
+        "Water": "主要溶剂",
+        "Shea Butter": "乳木果油，柔软肌肤",
+        "Glycerin": "保湿"
+      },
+      "how": "沐浴后涂于微湿的肌肤，按摩至吸收。手肘和膝盖可多涂一些。",
+      "notes": [
+        "首次使用前请先在小块皮肤上试用。如有不适请停止使用。",
+        "请勿涂于破损皮肤。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    },
+    "GL-PERFUME": {
+      "intro": "适合日常的清淡花香香水。提供30ml、50ml和100ml三种容量。",
+      "about": "Bloom Eau de Parfum 让人联想到清晨花园，香气恰好能被身边的人察觉。",
+      "texture": "透明喷雾液",
+      "size": "30 ml、50 ml 或 100 ml",
+      "suits": "喜欢柔和花香、上学上班或外出使用的人。",
+      "ingredients": {
+        "Alcohol": "溶剂，帮助香气扩散",
+        "Water": "溶剂",
+        "Fragrance": "香料混合物"
+      },
+      "how": "距离约15至20厘米喷于手腕、耳后或颈部。喷后请勿揉搓。",
+      "notes": [
+        "易燃：远离明火和热源。",
+        "避免接触眼睛。如不慎入眼，请用清水冲洗。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    },
+    "GL-LIPSTICK": {
+      "intro": "丝绒哑光口红，三种色号：裸玫瑰、珊瑚橘、经典红。随当天心情选择淡雅或醒目。",
+      "about": "Velvet Lipstick 显色清晰，哑光柔软。",
+      "texture": "柔软哑光膏体",
+      "size": "3.5 g",
+      "suits": "喜欢哑光口红的人；按妆容风格挑选颜色。",
+      "ingredients": {
+        "Oils": "油脂，帮助顺滑涂抹",
+        "Waxes": "蜡，保持膏体形状",
+        "Pigments": "色粉"
+      },
+      "how": "从唇中向两侧涂抹。嘴唇干燥时可先用润唇膏。",
+      "notes": [
+        "首次使用前请先在小块皮肤上试用。如有不适请停止使用。",
+        "请勿与他人共用口红。",
+        "盖紧瓶盖，置于阴凉干燥处，避免阳光直射。"
+      ]
+    }
+  }
+}

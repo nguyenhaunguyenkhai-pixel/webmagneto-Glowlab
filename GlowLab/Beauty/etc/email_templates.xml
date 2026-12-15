@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="glowlab_abandoned_cart" label="GlowLab abandoned cart" file="glowlab_abandoned_cart.html" type="html" module="GlowLab_Beauty" area="frontend"/>
+    <template id="glowlab_reorder" label="GlowLab reorder reminder" file="glowlab_reorder.html" type="html" module="GlowLab_Beauty" area="frontend"/>
+</config>

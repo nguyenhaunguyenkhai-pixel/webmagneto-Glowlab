@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="logo">
+            <arguments>
+                <argument name="logo_file" xsi:type="string">images/logo.svg</argument>
+                <argument name="logo_width" xsi:type="number">180</argument>
+                <argument name="logo_height" xsi:type="number">40</argument>
+                <argument name="logo_alt" xsi:type="string">GlowLab</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="head.additional">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.theme.init" template="Magento_Theme::glowlab-theme-init.phtml"/>
+        </referenceBlock>
+        <referenceContainer name="header-wrapper">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.theme.toggle" template="Magento_Theme::glowlab-theme-toggle.phtml" before="-"/>
+            <block class="Magento\Store\Block\Switcher" name="glowlab.language" template="Magento_Theme::glowlab-language.phtml" before="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Magento\Store\ViewModel\SwitcherUrlProvider</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceBlock name="store_language" remove="true"/>
+        <referenceBlock name="store.settings.language" remove="true"/>
+        <referenceBlock name="currency" remove="true"/>
+        <referenceBlock name="store.settings.currency" remove="true"/>
+        <referenceBlock name="footer_links" remove="true"/>
+        <referenceContainer name="footer">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.footer" template="Magento_Theme::glowlab-footer.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.contact" template="Magento_Theme::glowlab-contact.phtml">
+                <arguments>
+                    <argument name="shipping" xsi:type="object">GlowLab\Beauty\ViewModel\Shipping</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <move element="form.subscribe" destination="glowlab.footer"/>
+    </body>
+</page>

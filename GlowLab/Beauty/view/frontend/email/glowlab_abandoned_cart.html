@@ -1,0 +1,15 @@
+<!--@subject {{trans "Your GlowLab cart is waiting for you"}} @-->
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "Hello %name," name=$name}}</p>
+<p>{{trans "You left these items in your cart:"}}</p>
+{{var items_html|raw}}
+<p>{{trans "Use code %code for %percent% off your order." code=$code percent=$percent}}</p>
+<table class="button" width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr><td><table class="inner-wrapper" border="0" cellspacing="0" cellpadding="0" align="center">
+        <tr><td align="center"><a href="{{var cart_url}}" target="_blank">{{trans "Back to my cart"}}</a></td></tr>
+    </table></td></tr>
+</table>
+<p>{{trans "If you have already ordered, please ignore this email."}}</p>
+
+{{template config_path="design/email/footer_template"}}

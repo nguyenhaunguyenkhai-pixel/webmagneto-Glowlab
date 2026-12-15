@@ -1,0 +1,9 @@
+<!--@subject {{trans "Running low? Time to restock at GlowLab"}} @-->
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "Hello %name," name=$name}}</p>
+<p>{{trans "It has been a month since your order. These products may be running out:"}}</p>
+{{var items_html|raw}}
+<p>{{trans "Order again whenever you are ready."}}</p>
+
+{{template config_path="design/email/footer_template"}}

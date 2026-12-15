@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="glowlab.contact" remove="true"/>
+        <referenceContainer name="checkout.header.wrapper">
+            <block class="Magento\Store\Block\Switcher" name="glowlab.language.checkout" template="Magento_Theme::glowlab-language.phtml" after="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Magento\Store\ViewModel\SwitcherUrlProvider</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.theme.toggle.checkout" template="Magento_Theme::glowlab-theme-toggle.phtml" after="-"/>
+        </referenceContainer>
+    </body>
+</page>

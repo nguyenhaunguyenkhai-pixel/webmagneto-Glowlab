@@ -1,0 +1,70 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$viewModel = $block->getData('view_model');
+$selected = $viewModel->getSelectedSkinType();
+$routine = $viewModel->getRoutine();
+$found = array_filter(array_column($routine, 'product'));
+?>
+<script type="text/x-magento-init">{"*": {"GlowLab_Beauty/js/preselect": {}}}</script>
+<div class="glowlab-routine">
+    <form method="get" action="<?= $escaper->escapeUrl($block->getUrl('glowlab/routine')) ?>">
+        <label for="skin_type"><?= $escaper->escapeHtml(__('Your skin type')) ?></label>
+        <select id="skin_type" name="skin_type">
+            <?php foreach ($viewModel->getSkinTypes() as $option): ?>
+                <option value="<?= (int)$option['value'] ?>"<?= (int)$option['value'] === $selected ? ' selected' : '' ?>>
+                    <?= $escaper->escapeHtml($option['label']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Find my routine')) ?></span></button>
+    </form>
+
+    <p class="gl-scan-link">
+        <?= $escaper->escapeHtml(__('Not sure about your skin type?')) ?>
+        <a href="<?= $escaper->escapeUrl($block->getUrl('glowlab/scan')) ?>"><?= $escaper->escapeHtml(__('Try Skin Scan')) ?></a>
+    </p>
+
+    <?php if ($routine): ?>
+        <div class="gl-daytime" role="group" aria-label="<?= $escaper->escapeHtmlAttr(__('Time of day')) ?>" data-mage-init='{"GlowLab_Beauty/js/daytime":{}}'>
+            <button type="button" data-time="am" aria-pressed="false"><?= $escaper->escapeHtml(__('Morning')) ?></button>
+            <button type="button" data-time="pm" aria-pressed="true"><?= $escaper->escapeHtml(__('Evening')) ?></button>
+        </div>
+        <ol class="glowlab-steps gl-timeline">
+            <?php foreach ($routine as $item): ?>
+                <li<?= $item['key'] === 'Makeup Remover' ? ' data-evening-only' : '' ?>>
+                    <?php $product = $item['product']; ?>
+                    <?php if ($product): ?>
+                        <img src="<?= $escaper->escapeUrl($viewModel->getImageUrl($product)) ?>"
+                             alt="<?= $escaper->escapeHtmlAttr($product->getName()) ?>" loading="lazy">
+                    <?php endif; ?>
+                    <strong><?= $escaper->escapeHtml(__($item['step'])) ?></strong>
+                    <?php if ($product): ?>
+                        <a href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                            <?= $escaper->escapeHtml($product->getName()) ?>
+                        </a>
+                        <span><?= $escaper->escapeHtml($viewModel->formatPrice($product)) ?></span>
+                        <?php if ($product->getData('gl_how_to_use')): ?>
+                            <p class="gl-timeline__how"><?= $escaper->escapeHtml($product->getData('gl_how_to_use')) ?></p>
+                        <?php endif; ?>
+                    <?php else: ?>
+                        <span><?= $escaper->escapeHtml(__('No matching product yet')) ?></span>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+        <?php if ($found): ?>
+            <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('glowlab/routine/add')) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <?php foreach ($found as $product): ?>
+                    <input type="hidden" name="product_ids[]" value="<?= (int)$product->getId() ?>">
+                <?php endforeach; ?>
+                <button type="submit" class="action primary">
+                    <span><?= $escaper->escapeHtml(__('Add Full Routine to Cart')) ?></span>
+                </button>
+            </form>
+        <?php endif; ?>
+    <?php endif; ?>
+</div>

@@ -1,0 +1,292 @@
+{
+  "config": {
+    "welcome": "Bienvenue chez GlowLab !",
+    "copyright": "© 2026 GlowLab",
+    "shipping_title": "Livraison standard",
+    "shipping_name": "Forfait",
+    "cod_title": "Paiement à la livraison",
+    "bank_title": "Virement bancaire",
+    "wallet_title": "Portefeuille électronique",
+    "cod_instructions": "Payez le livreur en espèces à la réception.",
+    "bank_instructions": "Après la commande, la boutique vous enverra les coordonnées bancaires. N'envoyez pas d'argent avant de les avoir reçues."
+  },
+  "categories": {
+    "skincare": "Soin du visage",
+    "makeup": "Maquillage",
+    "bodycare": "Soin du corps",
+    "perfume": "Parfum",
+    "new-arrivals": "Nouveautés"
+  },
+  "attributes": {
+    "gl_skin_type": {
+      "label": "Type de peau",
+      "options": {
+        "Oily": "Peau grasse",
+        "Dry": "Peau sèche",
+        "Sensitive": "Peau sensible",
+        "Combination": "Peau mixte",
+        "Normal": "Peau normale"
+      }
+    },
+    "gl_skin_concern": {
+      "label": "Préoccupation",
+      "options": {
+        "Acne & Dark Spots": "Acné et taches",
+        "Aging": "Vieillissement",
+        "Large Pores": "Pores dilatés",
+        "Dehydration": "Déshydratation"
+      }
+    },
+    "gl_certifications": {
+      "label": "Certifications",
+      "options": {
+        "Vegan": "Végan",
+        "Cruelty-free": "Non testé sur les animaux",
+        "Organic": "Biologique",
+        "Paraben-free": "Sans paraben",
+        "Dermatologically Tested": "Testé dermatologiquement"
+      }
+    },
+    "gl_routine_step": {
+      "label": "Étape de la routine",
+      "options": {
+        "Makeup Remover": "Démaquillant",
+        "Cleanser": "Nettoyant",
+        "Toner": "Lotion tonique",
+        "Serum": "Sérum",
+        "Moisturizer": "Crème hydratante"
+      }
+    },
+    "gl_volume": {
+      "label": "Contenance",
+      "options": {}
+    },
+    "gl_shade": {
+      "label": "Teinte",
+      "options": {
+        "Rose Nude": "Rose nude",
+        "Coral": "Corail",
+        "Classic Red": "Rouge classique"
+      }
+    },
+    "gl_brand": {
+      "label": "Marque",
+      "options": {}
+    },
+    "gl_origin": {
+      "label": "Origine",
+      "options": {}
+    },
+    "gl_expiry": {
+      "label": "Durée de conservation",
+      "options": {}
+    },
+    "gl_ingredients": {
+      "label": "Ingrédients",
+      "options": {}
+    },
+    "gl_texture": {
+      "label": "Texture",
+      "options": {}
+    },
+    "gl_size": {
+      "label": "Format",
+      "options": {}
+    },
+    "gl_how_to_use": {
+      "label": "Mode d'emploi",
+      "options": {}
+    }
+  },
+  "rating": "Note",
+  "origin": "Vietnam",
+  "expiry": "36 mois",
+  "headings": {
+    "suits": "Convient à",
+    "ingredients": "Principaux ingrédients et leur rôle",
+    "how": "Mode d'emploi",
+    "notes": "Précautions et conservation"
+  },
+  "products": {
+    "GL-REMOVER": {
+      "intro": "Une eau démaquillante douce pour la première étape du soir. Un liquide limpide qui enlève le maquillage quotidien et la poussière d'un geste léger.",
+      "about": "Gentle Cleansing Water convient à qui veut nettoyer vite sans frotter. À utiliser avec un coton, avant de laver le visage.",
+      "texture": "Aqueuse, incolore",
+      "size": "200 ml",
+      "suits": "Tous types de peau : grasse, sèche, sensible, mixte et normale.",
+      "ingredients": {
+        "Water": "solvant principal",
+        "Glycerin": "aide à retenir l'eau à la surface de la peau",
+        "Poloxamer 184": "nettoyant doux qui aide à emporter le sébum et le maquillage"
+      },
+      "how": "Imbibez un coton, posez-le quelques secondes puis essuyez doucement vers l'extérieur. Répétez jusqu'à ce que le coton reste propre, puis lavez le visage.",
+      "notes": [
+        "Essayez sur une petite zone avant la première utilisation. Arrêtez en cas de gêne.",
+        "Évitez le contact avec les yeux. Le cas échéant, rincez à l'eau claire.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    },
+    "GL-CLEANSER": {
+      "intro": "Un nettoyant moussant doux pour le matin et le soir. La peau reste propre et confortable.",
+      "about": "Soft Foam Cleanser est l'étape de nettoyage à l'eau de la routine, après le démaquillage.",
+      "texture": "Gel lacté, mousse fine",
+      "size": "150 ml",
+      "suits": "Tous types de peau : grasse, sèche, sensible, mixte et normale.",
+      "ingredients": {
+        "Water": "solvant principal",
+        "Glycerin": "aide à retenir l’hydratation et réduit les tiraillements",
+        "Coco-Betaine": "tensioactif doux qui crée la mousse"
+      },
+      "how": "Mouillez le visage, prenez une noisette, faites mousser et massez doucement environ 30 secondes. Rincez à l'eau fraîche.",
+      "notes": [
+        "Essayez sur une petite zone avant la première utilisation. Arrêtez en cas de gêne.",
+        "Évitez le contact avec les yeux. Le cas échéant, rincez à l'eau claire.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    },
+    "GL-TONER": {
+      "intro": "Une lotion légère à appliquer juste après le nettoyage. La peau est souple et prête pour le sérum.",
+      "about": "Calming Toner apporte un voile d'hydratation, pour qui aime un fini frais et non collant.",
+      "texture": "Liquide léger, pénètre vite",
+      "size": "150 ml",
+      "suits": "Tous types de peau : grasse, sèche, sensible, mixte et normale.",
+      "ingredients": {
+        "Water": "solvant principal",
+        "Panthenol": "hydrate et assouplit la peau",
+        "Centella Asiatica Extract": "extrait de centella, souvent utilisé pour une sensation apaisante"
+      },
+      "how": "Versez quelques gouttes dans la paume ou sur un coton et tapotez sur le visage et le cou après le nettoyage, matin et soir.",
+      "notes": [
+        "Essayez sur une petite zone avant la première utilisation. Arrêtez en cas de gêne.",
+        "Évitez le contact avec les yeux. Le cas échéant, rincez à l'eau claire.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    },
+    "GL-SERUM": {
+      "intro": "Un sérum fluide à la niacinamide pour qui se soucie de la brillance et de l'aspect des pores. Pénètre vite et se porte bien sous la crème.",
+      "about": "Niacinamide Serum est le soin ciblé, après la lotion et avant la crème hydratante.",
+      "texture": "Liquide légèrement épais, transparent",
+      "size": "30 ml",
+      "suits": "Peaux grasses, mixtes et normales, avec imperfections, marques et pores dilatés.",
+      "ingredients": {
+        "Water": "solvant principal",
+        "Niacinamide": "vitamine B3, souvent utilisée pour un teint plus uniforme et moins brillant",
+        "Zinc PCA": "souvent utilisé pour aider à réguler le sébum en surface"
+      },
+      "how": "Appliquez 2 à 3 gouttes sur le visage après la lotion. Laissez pénétrer, puis la crème. Portez une protection solaire le jour.",
+      "notes": [
+        "Essayez sur une petite zone avant la première utilisation. Arrêtez en cas de gêne.",
+        "Évitez le contact avec les yeux. Le cas échéant, rincez à l'eau claire.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    },
+    "GL-SERUM-HA": {
+      "intro": "Un sérum hydratant pour les peaux qui se sentent sèches et assoiffées. Texture douce, sans lourdeur.",
+      "about": "Hydrating Serum mise sur l'hydratation, idéal en air climatisé ou quand la peau tire après le lavage.",
+      "texture": "Gel fluide, soyeux",
+      "size": "30 ml",
+      "suits": "Peaux sèches, sensibles et normales, avec déshydratation et signes de l'âge.",
+      "ingredients": {
+        "Water": "solvant principal",
+        "Sodium Hyaluronate": "sel de l'acide hyaluronique qui retient l'eau à la surface de la peau",
+        "Panthenol": "hydrate et assouplit la peau"
+      },
+      "how": "Appliquez 2 à 3 gouttes sur une peau légèrement humide, puis scellez avec la crème. Matin et soir.",
+      "notes": [
+        "Essayez sur une petite zone avant la première utilisation. Arrêtez en cas de gêne.",
+        "Évitez le contact avec les yeux. Le cas échéant, rincez à l'eau claire.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    },
+    "GL-CREAM": {
+      "intro": "Une crème hydratante pour la dernière étape, qui laisse la peau douce et lisse. Matin comme soir.",
+      "about": "Barrier Moisturizer aide à retenir l'hydratation des étapes précédentes, surtout par temps sec.",
+      "texture": "Crème souple, non grasse",
+      "size": "50 ml",
+      "suits": "Tous types de peau : grasse, sèche, sensible, mixte et normale.",
+      "ingredients": {
+        "Water": "solvant principal",
+        "Squalane": "huile légère qui assouplit la peau",
+        "Ceramide NP": "lipide proche de ceux de la couche cornée, aide à retenir l'eau"
+      },
+      "how": "Prenez une quantité suffisante, déposez sur le front, les joues et le menton, puis étalez sur le visage et le cou.",
+      "notes": [
+        "Essayez sur une petite zone avant la première utilisation. Arrêtez en cas de gêne.",
+        "Évitez le contact avec les yeux. Le cas échéant, rincez à l'eau claire.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    },
+    "GL-MASCARA": {
+      "intro": "Un mascara quotidien pour des cils mieux définis. Une brosse précise qui atteint aussi les cils courts.",
+      "about": "Daily Mascara est pensé pour un maquillage léger, en cours ou au travail.",
+      "texture": "Crème fluide, noire",
+      "size": "8 ml",
+      "suits": "Pour qui veut des cils définis au quotidien.",
+      "ingredients": {
+        "Water": "solvant principal",
+        "Beeswax": "cire d'abeille, aide à l'adhérence et à la tenue",
+        "Iron Oxides": "pigments"
+      },
+      "how": "Placez la brosse à la racine, zigzaguez doucement et remontez jusqu'aux pointes. Ajoutez une seconde couche pour plus d'intensité. Démaquillez le soir.",
+      "notes": [
+        "Ne partagez pas la brosse. Remplacez 3 mois après ouverture.",
+        "Évitez le contact avec les yeux. Le cas échéant, rincez à l'eau claire.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    },
+    "GL-LOTION": {
+      "intro": "Un lait corps qui pénètre vite, après la douche. Peau douce sans coller aux vêtements.",
+      "about": "Body Lotion est un soin du corps simple et quotidien, pratique pour les bras et les jambes secs.",
+      "texture": "Lait fluide et lisse",
+      "size": "250 ml",
+      "suits": "Tous types de peau : grasse, sèche, sensible, mixte et normale.",
+      "ingredients": {
+        "Water": "solvant principal",
+        "Shea Butter": "beurre de karité, assouplit la peau",
+        "Glycerin": "aide à retenir l'hydratation"
+      },
+      "how": "Appliquez sur une peau légèrement humide après la douche et massez. Insistez sur les coudes et les genoux.",
+      "notes": [
+        "Essayez sur une petite zone avant la première utilisation. Arrêtez en cas de gêne.",
+        "N'appliquez pas sur une peau lésée.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    },
+    "GL-PERFUME": {
+      "intro": "Un parfum floral léger pour tous les jours. En 30 ml, 50 ml et 100 ml.",
+      "about": "Bloom Eau de Parfum évoque un jardin au matin, juste assez pour être perçu de près.",
+      "texture": "Liquide en spray, transparent",
+      "size": "30 ml, 50 ml ou 100 ml",
+      "suits": "Pour qui aime une senteur florale douce, en cours, au travail ou en sortie.",
+      "ingredients": {
+        "Alcohol": "solvant qui aide à diffuser le parfum",
+        "Water": "solvant",
+        "Fragrance": "mélange de matières parfumantes"
+      },
+      "how": "Vaporisez sur les poignets, derrière les oreilles ou dans le cou à environ 15 à 20 cm. Ne frottez pas.",
+      "notes": [
+        "Inflammable : tenir loin du feu et de la chaleur.",
+        "Évitez le contact avec les yeux. Le cas échéant, rincez à l'eau claire.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    },
+    "GL-LIPSTICK": {
+      "intro": "Un rouge à lèvres mat velours en trois teintes : Rose nude, Corail et Rouge classique. Discret ou éclatant selon le jour.",
+      "about": "Velvet Lipstick offre une couleur nette au fini mat et doux.",
+      "texture": "Raisin mat et souple",
+      "size": "3,5 g",
+      "suits": "Pour qui aime les rouges mats ; choisissez la teinte selon votre style.",
+      "ingredients": {
+        "Oils": "huiles qui facilitent la glisse",
+        "Waxes": "cires qui maintiennent la forme du raisin",
+        "Pigments": "pigments"
+      },
+      "how": "Appliquez du centre vers les coins. Utilisez d’abord un baume si les lèvres sont sèches.",
+      "notes": [
+        "Essayez sur une petite zone avant la première utilisation. Arrêtez en cas de gêne.",
+        "Ne partagez pas votre rouge à lèvres.",
+        "Refermez bien et conservez au frais et au sec, à l'abri du soleil."
+      ]
+    }
+  }
+}

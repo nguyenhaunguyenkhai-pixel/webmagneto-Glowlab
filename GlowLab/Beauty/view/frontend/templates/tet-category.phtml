@@ -1,0 +1,21 @@
+<?php
+/**
+ * Banner for the Tet gift category.
+ *
+ * @var \Magento\Catalog\Block\Category\View $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tet = $block->getData('tet');
+$category = $block->getCurrentCategory();
+if (!$tet->isActive() || !$category || $category->getUrlKey() !== $tet::GIFT_CATEGORY) {
+    return;
+}
+?>
+<section class="gl-tetbanner">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/goat-scene.jpg')) ?>" width="190" height="190" loading="lazy" alt="">
+    <div>
+        <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Year of the Goat')) ?></p>
+        <h2><?= $escaper->escapeHtml(__('Gentle as a goat,')) ?> <em><?= $escaper->escapeHtml(__('glowing all year')) ?></em></h2>
+        <p><?= $escaper->escapeHtml(__('Choose a gift box for someone dear this spring. Lì xì code %1: 8% off', $tet->getCoupon())) ?></p>
+    </div>
+</section>

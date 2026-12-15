@@ -1,0 +1,821 @@
+{
+ "types": {
+  "Makeup Remover": {
+   "vi": "Tẩy trang",
+   "en": "Makeup Remover",
+   "zh": "卸妆",
+   "fr": "Démaquillant"
+  },
+  "Cleanser": {
+   "vi": "Sữa rửa mặt",
+   "en": "Cleanser",
+   "zh": "洁面",
+   "fr": "Nettoyant"
+  },
+  "Toner": {
+   "vi": "Nước cân bằng",
+   "en": "Toner",
+   "zh": "爽肤水",
+   "fr": "Lotion tonique"
+  },
+  "Serum": {
+   "vi": "Tinh chất",
+   "en": "Serum",
+   "zh": "精华",
+   "fr": "Sérum"
+  },
+  "Moisturizer": {
+   "vi": "Kem dưỡng ẩm",
+   "en": "Moisturizer",
+   "zh": "保湿霜",
+   "fr": "Crème hydratante"
+  },
+  "Mascara": {
+   "vi": "Mascara",
+   "en": "Mascara",
+   "zh": "睫毛膏",
+   "fr": "Mascara"
+  },
+  "Lipstick": {
+   "vi": "Son môi",
+   "en": "Lipstick",
+   "zh": "口红",
+   "fr": "Rouge à lèvres"
+  },
+  "Blush": {
+   "vi": "Phấn má",
+   "en": "Blush",
+   "zh": "腮红",
+   "fr": "Blush"
+  },
+  "Body Lotion": {
+   "vi": "Sữa dưỡng thể",
+   "en": "Body Lotion",
+   "zh": "身体乳",
+   "fr": "Lait corporel"
+  },
+  "Perfume": {
+   "vi": "Nước hoa",
+   "en": "Perfume",
+   "zh": "香水",
+   "fr": "Parfum"
+  },
+  "Gift Set": {
+   "vi": "Bộ quà",
+   "en": "Gift Set",
+   "zh": "礼盒",
+   "fr": "Coffret"
+  },
+  "Sunscreen": {
+   "vi": "Chống nắng",
+   "en": "Sunscreen",
+   "zh": "防晒",
+   "fr": "Protection solaire"
+  },
+  "Body Scrub": {
+   "vi": "Tẩy tế bào chết",
+   "en": "Body Scrub",
+   "zh": "身体磨砂膏",
+   "fr": "Gommage corporel"
+  },
+  "Body Wash": {
+   "vi": "Sữa tắm",
+   "en": "Body Wash",
+   "zh": "沐浴露",
+   "fr": "Gel douche"
+  },
+  "Hand Cream": {
+   "vi": "Kem tay",
+   "en": "Hand Cream",
+   "zh": "护手霜",
+   "fr": "Crème mains"
+  },
+  "Foundation": {
+   "vi": "Kem nền",
+   "en": "Foundation",
+   "zh": "粉底液",
+   "fr": "Fond de teint"
+  },
+  "Eyeshadow": {
+   "vi": "Phấn mắt",
+   "en": "Eyeshadow",
+   "zh": "眼影",
+   "fr": "Fard à paupières"
+  }
+ },
+ "typeLabel": {
+  "vi": "Loại sản phẩm",
+  "en": "Product Type",
+  "zh": "产品类型",
+  "fr": "Type de produit"
+ },
+ "items": {
+  "GL-SAMPLE-TONER": {
+   "base": "GL-TONER",
+   "price": 1,
+   "category": "skincare",
+   "type": "Toner",
+   "visible": false,
+   "size": "10 ml",
+   "ingredients": "Water, Panthenol, Centella Asiatica Extract",
+   "how": {
+    "vi": "Sau khi rửa mặt, thấm nhẹ lên da.",
+    "en": "After cleansing, pat onto the skin.",
+    "zh": "洁面后轻拍于肌肤。",
+    "fr": "Après le nettoyage, tapotez sur la peau."
+   },
+   "name": {
+    "vi": "Mẫu thử Toner làm dịu 10ml",
+    "en": "Calming Toner sample 10ml",
+    "zh": "舒缓爽肤水小样 10ml",
+    "fr": "Échantillon lotion apaisante 10ml"
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ]
+  },
+  "GL-SAMPLE-SERUM": {
+   "base": "GL-SERUM-HA",
+   "price": 1,
+   "category": "skincare",
+   "type": "Serum",
+   "visible": false,
+   "size": "5 ml",
+   "ingredients": "Water, Sodium Hyaluronate, Panthenol",
+   "how": {
+    "vi": "Nhỏ vài giọt lên da trước kem dưỡng.",
+    "en": "Apply a few drops before moisturizer.",
+    "zh": "乳霜前取几滴涂抹。",
+    "fr": "Appliquez quelques gouttes avant la crème."
+   },
+   "name": {
+    "vi": "Mẫu thử Serum cấp ẩm 5ml",
+    "en": "Hydrating Serum sample 5ml",
+    "zh": "保湿精华小样 5ml",
+    "fr": "Échantillon sérum hydratant 5ml"
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ]
+  },
+  "GL-SAMPLE-CREAM": {
+   "base": "GL-CREAM",
+   "price": 1,
+   "category": "skincare",
+   "type": "Moisturizer",
+   "visible": false,
+   "size": "5 ml",
+   "ingredients": "Water, Squalane, Ceramide NP",
+   "how": {
+    "vi": "Thoa lớp mỏng ở bước cuối buổi sáng và tối.",
+    "en": "Apply a thin layer as the last step, morning and night.",
+    "zh": "早晚最后一步薄涂。",
+    "fr": "Appliquez une fine couche en dernière étape, matin et soir."
+   },
+   "name": {
+    "vi": "Mẫu thử Kem dưỡng 5ml",
+    "en": "Barrier Moisturizer sample 5ml",
+    "zh": "修护乳霜小样 5ml",
+    "fr": "Échantillon crème barrière 5ml"
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ]
+  },
+  "GL-GIFT-CLEANSER": {
+   "base": "GL-CLEANSER",
+   "price": 5,
+   "category": "skincare",
+   "type": "Cleanser",
+   "visible": false,
+   "size": "30 ml",
+   "ingredients": "Water, Glycerin, Coco-Betaine",
+   "how": {
+    "vi": "Làm ướt mặt, tạo bọt trong lòng bàn tay, mát-xa nhẹ rồi rửa sạch.",
+    "en": "Wet your face, lather in your palms, massage gently and rinse.",
+    "zh": "打湿脸部，掌心起泡，轻柔按摩后洗净。",
+    "fr": "Mouillez le visage, faites mousser, massez doucement puis rincez."
+   },
+   "name": {
+    "vi": "Quà tặng Sữa rửa mặt mini 30ml",
+    "en": "Gift: mini Foam Cleanser 30ml",
+    "zh": "赠品：迷你洁面 30ml",
+    "fr": "Cadeau : mini nettoyant 30ml"
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ]
+  },
+  "GL-GIFT-SUNSCREEN": {"price": 12, "category": "skincare", "type": "Sunscreen", "visible": false, "size": "30 ml", "ingredients": "", "how": {"vi": "Thoa đều trước khi ra nắng, thoa lại sau vài giờ.", "en": "Apply evenly before sun exposure and reapply after a few hours.", "zh": "出门前均匀涂抹，数小时后补涂。", "fr": "Appliquez avant l’exposition et renouvelez après quelques heures."}, "name": {"vi": "Quà tặng Kem chống nắng 30ml", "en": "Gift: Sunscreen SPF50+ 30ml", "zh": "赠品：防晒霜 30ml", "fr": "Cadeau : crème solaire 30ml"}, "skin": ["Oily", "Dry", "Sensitive", "Combination", "Normal"]}, "GL-GIFT-LOTION": {
+   "base": "GL-LOTION",
+   "price": 5,
+   "category": "bodycare",
+   "type": "Body Lotion",
+   "visible": false,
+   "size": "50 ml",
+   "ingredients": "Water, Shea Butter, Glycerin",
+   "how": {
+    "vi": "Thoa lên da sạch sau khi tắm.",
+    "en": "Apply to clean skin after showering.",
+    "zh": "沐浴后涂于洁净肌肤。",
+    "fr": "Appliquez sur peau propre après la douche."
+   },
+   "name": {
+    "vi": "Quà tặng Dưỡng thể mini 50ml",
+    "en": "Gift: mini Body Lotion 50ml",
+    "zh": "赠品：迷你身体乳 50ml",
+    "fr": "Cadeau : mini lait corporel 50ml"
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ]
+  },
+  "GL-MINI-CLEANSER": {
+   "base": "GL-CLEANSER",
+   "price": 5,
+   "category": "skincare",
+   "type": "Cleanser",
+   "visible": true,
+   "size": "30 ml",
+   "ingredients": "Water, Glycerin, Coco-Betaine",
+   "how": {
+    "vi": "Làm ướt mặt, tạo bọt trong lòng bàn tay, mát-xa nhẹ rồi rửa sạch.",
+    "en": "Wet your face, lather in your palms, massage gently and rinse.",
+    "zh": "打湿脸部，掌心起泡，轻柔按摩后洗净。",
+    "fr": "Mouillez le visage, faites mousser, massez doucement puis rincez."
+   },
+   "name": {
+    "vi": "Sữa rửa mặt bản mini 30ml",
+    "en": "Mini Foam Cleanser 30ml",
+    "zh": "迷你洁面泡沫 30ml",
+    "fr": "Mini mousse nettoyante 30ml"
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ]
+  },
+  "GL-MINI-LOTION": {
+   "base": "GL-LOTION",
+   "price": 5,
+   "category": "bodycare",
+   "type": "Body Lotion",
+   "visible": true,
+   "size": "50 ml",
+   "ingredients": "Water, Shea Butter, Glycerin",
+   "how": {
+    "vi": "Thoa lên da sạch sau khi tắm.",
+    "en": "Apply to clean skin after showering.",
+    "zh": "沐浴后涂于洁净肌肤。",
+    "fr": "Appliquez sur peau propre après la douche."
+   },
+   "name": {
+    "vi": "Sữa dưỡng thể bản mini 50ml",
+    "en": "Mini Body Lotion 50ml",
+    "zh": "迷你身体乳 50ml",
+    "fr": "Mini lait corporel 50ml"
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ]
+  },
+  "GL-SUNSCREEN": {
+   "price": 17,
+   "category": "skincare",
+   "type": "Sunscreen",
+   "visible": true,
+   "size": "30 ml, 50 ml",
+   "ingredients": "",
+   "how": {
+    "vi": "Thoa đều trước khi ra nắng, thoa lại sau vài giờ.",
+    "en": "Apply evenly before sun exposure and reapply after a few hours.",
+    "zh": "出门前均匀涂抹，数小时后补涂。",
+    "fr": "Appliquez avant l’exposition et renouvelez après quelques heures."
+   },
+   "name": {
+    "vi": "Kem chống nắng GlowLab SPF50+ PA++++",
+    "en": "GlowLab UV Protection Sunscreen SPF50+",
+    "zh": "GlowLab 防晒霜 SPF50+",
+    "fr": "Crème solaire GlowLab SPF50+"
+   },
+   "about": {
+    "vi": "Kem chống nắng phổ rộng cho bước cuối buổi sáng.",
+    "en": "A broad spectrum sunscreen for the last morning step.",
+    "zh": "广谱防晒，晨间最后一步。",
+    "fr": "Protection à large spectre pour la dernière étape du matin."
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ],
+   "new": true,
+   "sizes": {
+    "30ml": 12,
+    "50ml": 17
+   }
+  },
+  "GL-BODY-SCRUB": {
+   "price": 12,
+   "category": "bodycare",
+   "type": "Body Scrub",
+   "visible": true,
+   "size": "100 g, 250 g",
+   "ingredients": "",
+   "how": {
+    "vi": "Mát-xa nhẹ trên da ướt rồi rửa sạch, vài lần mỗi tuần.",
+    "en": "Massage gently onto wet skin and rinse, a few times a week.",
+    "zh": "湿润肌肤上轻柔按摩后冲净，每周数次。",
+    "fr": "Massez sur peau humide puis rincez, quelques fois par semaine."
+   },
+   "name": {
+    "vi": "Tẩy tế bào chết GlowLab Hoa Hồng & Vanilla",
+    "en": "GlowLab Rose & Vanilla Body Scrub",
+    "zh": "GlowLab 玫瑰香草身体磨砂膏",
+    "fr": "Gommage GlowLab Rose & Vanille"
+   },
+   "about": {
+    "vi": "Hạt tẩy mịn, hương hoa hồng và vanilla.",
+    "en": "Fine scrub grains with a rose and vanilla scent.",
+    "zh": "细腻磨砂颗粒，玫瑰香草香气。",
+    "fr": "Grains fins, parfum rose et vanille."
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ],
+   "new": true,
+   "sizes": {
+    "100g": 7,
+    "250g": 12
+   }
+  },
+  "GL-BODY-WASH": {
+   "price": 11,
+   "category": "bodycare",
+   "type": "Body Wash",
+   "visible": true,
+   "size": "250 ml, 500 ml",
+   "ingredients": "",
+   "how": {
+    "vi": "Tạo bọt trên da ướt rồi rửa sạch.",
+    "en": "Lather on wet skin and rinse.",
+    "zh": "湿身起泡后冲净。",
+    "fr": "Faites mousser sur peau humide puis rincez."
+   },
+   "name": {
+    "vi": "Sữa tắm GlowLab Hoa Hồng & Vanilla",
+    "en": "GlowLab Rose & Vanilla Body Wash",
+    "zh": "GlowLab 玫瑰香草沐浴露",
+    "fr": "Gel douche GlowLab Rose & Vanille"
+   },
+   "about": {
+    "vi": "Sữa tắm hương hoa hồng và vanilla cho mỗi ngày.",
+    "en": "An everyday body wash with rose and vanilla scent.",
+    "zh": "日常玫瑰香草沐浴露。",
+    "fr": "Gel douche quotidien à la rose et à la vanille."
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ],
+   "new": true,
+   "sizes": {
+    "250ml": 7,
+    "500ml": 11
+   }
+  },
+  "GL-HAND-CREAM": {
+   "price": 7,
+   "category": "bodycare",
+   "type": "Hand Cream",
+   "visible": true,
+   "size": "30 g, 50 g",
+   "ingredients": "",
+   "how": {
+    "vi": "Thoa lên da sạch sau khi tắm.",
+    "en": "Apply to clean skin after showering.",
+    "zh": "沐浴后涂于洁净肌肤。",
+    "fr": "Appliquez sur peau propre après la douche."
+   },
+   "name": {
+    "vi": "Kem dưỡng da tay GlowLab Hoa Hồng & Vanilla",
+    "en": "GlowLab Rose & Vanilla Hand Cream",
+    "zh": "GlowLab 玫瑰香草护手霜",
+    "fr": "Crème mains GlowLab Rose & Vanille"
+   },
+   "about": {
+    "vi": "Tuýp nhỏ mang theo, hương hoa hồng và vanilla.",
+    "en": "A pocket tube with rose and vanilla scent.",
+    "zh": "便携装，玫瑰香草香气。",
+    "fr": "Format de poche, parfum rose et vanille."
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ],
+   "new": true,
+   "sizes": {
+    "30g": 5,
+    "50g": 7
+   }
+  },
+  "GL-PERFUME-ROSE-MUSK": {
+   "price": 38,
+   "category": "perfume",
+   "type": "Perfume",
+   "visible": true,
+   "size": "30 ml, 50 ml, 100 ml",
+   "ingredients": "",
+   "how": {
+    "vi": "Xịt lên cổ tay, sau tai, cách da khoảng 15cm.",
+    "en": "Spray on wrists and behind the ears, about 15 cm away.",
+    "zh": "距肌肤约15厘米喷于手腕和耳后。",
+    "fr": "Vaporisez sur les poignets et derrière les oreilles, à 15 cm."
+   },
+   "name": {
+    "vi": "Nước hoa GlowLab Hồng Đỏ & Xạ Hương",
+    "en": "GlowLab Red Rose & Musk Eau de Parfum",
+    "zh": "GlowLab 红玫瑰麝香香水",
+    "fr": "Eau de parfum GlowLab Rose Rouge & Musc"
+   },
+   "about": {
+    "vi": "Hương hồng đỏ và xạ hương.",
+    "en": "Notes of red rose and musk.",
+    "zh": "红玫瑰与麝香调。",
+    "fr": "Notes de rose rouge et de musc."
+   },
+   "skin": [],
+   "new": true,
+   "sizes": {
+    "30ml": 25,
+    "50ml": 38,
+    "100ml": 60
+   }
+  },
+  "GL-PERFUME-LAVENDER": {
+   "price": 38,
+   "category": "perfume",
+   "type": "Perfume",
+   "visible": true,
+   "size": "30 ml, 50 ml, 100 ml",
+   "ingredients": "",
+   "how": {
+    "vi": "Xịt lên cổ tay, sau tai, cách da khoảng 15cm.",
+    "en": "Spray on wrists and behind the ears, about 15 cm away.",
+    "zh": "距肌肤约15厘米喷于手腕和耳后。",
+    "fr": "Vaporisez sur les poignets et derrière les oreilles, à 15 cm."
+   },
+   "name": {
+    "vi": "Nước hoa GlowLab Oải Hương & Mẫu Đơn",
+    "en": "GlowLab Lavender & Peony Eau de Parfum",
+    "zh": "GlowLab 薰衣草牡丹香水",
+    "fr": "Eau de parfum GlowLab Lavande & Pivoine"
+   },
+   "about": {
+    "vi": "Hương oải hương và mẫu đơn.",
+    "en": "Notes of lavender and peony.",
+    "zh": "薰衣草与牡丹调。",
+    "fr": "Notes de lavande et de pivoine."
+   },
+   "skin": [],
+   "new": true,
+   "sizes": {
+    "30ml": 25,
+    "50ml": 38,
+    "100ml": 60
+   }
+  },
+  "GL-PERFUME-AMBER": {
+   "price": 38,
+   "category": "perfume",
+   "type": "Perfume",
+   "visible": true,
+   "size": "30 ml, 50 ml, 100 ml",
+   "ingredients": "",
+   "how": {
+    "vi": "Xịt lên cổ tay, sau tai, cách da khoảng 15cm.",
+    "en": "Spray on wrists and behind the ears, about 15 cm away.",
+    "zh": "距肌肤约15厘米喷于手腕和耳后。",
+    "fr": "Vaporisez sur les poignets et derrière les oreilles, à 15 cm."
+   },
+   "name": {
+    "vi": "Nước hoa GlowLab Hổ Phách & Hoa Trắng",
+    "en": "GlowLab Amber & White Floral Eau de Parfum",
+    "zh": "GlowLab 琥珀白花香水",
+    "fr": "Eau de parfum GlowLab Ambre & Fleurs Blanches"
+   },
+   "about": {
+    "vi": "Hương hổ phách và hoa trắng.",
+    "en": "Notes of amber and white flowers.",
+    "zh": "琥珀与白花调。",
+    "fr": "Notes d’ambre et de fleurs blanches."
+   },
+   "skin": [],
+   "new": true,
+   "sizes": {
+    "30ml": 25,
+    "50ml": 38,
+    "100ml": 60
+   }
+  },
+  "GL-EYESHADOW": {
+   "price": 16,
+   "category": "makeup",
+   "type": "Eyeshadow",
+   "visible": true,
+   "size": "8 g",
+   "ingredients": "",
+   "how": {
+    "vi": "Tán màu sáng trước, nhấn màu đậm ở đuôi mắt.",
+    "en": "Blend the light shade first, then deepen the outer corner.",
+    "zh": "先晕浅色，再于眼尾叠深色。",
+    "fr": "Estompez le clair puis intensifiez le coin externe."
+   },
+   "name": {
+    "vi": "Bảng phấn mắt GlowLab Nude Elegance",
+    "en": "GlowLab Nude Elegance Eyeshadow Palette",
+    "zh": "GlowLab 裸色眼影盘",
+    "fr": "Palette GlowLab Nude Elegance"
+   },
+   "about": {
+    "vi": "Bốn màu nude dễ phối cho mỗi ngày.",
+    "en": "Four easy nude shades for every day.",
+    "zh": "四色日常裸色。",
+    "fr": "Quatre teintes nude faciles à porter."
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ],
+   "new": true
+  }
+ },
+ "existing": {
+  "GL-REMOVER": [
+   "Makeup Remover"
+  ],
+  "GL-CLEANSER": [
+   "Cleanser"
+  ],
+  "GL-TONER": [
+   "Toner"
+  ],
+  "GL-SERUM": [
+   "Serum"
+  ],
+  "GL-SERUM-HA": [
+   "Serum"
+  ],
+  "GL-CREAM": [
+   "Moisturizer"
+  ],
+  "GL-MASCARA": [
+   "Mascara",
+   "Water, Beeswax, Iron Oxides"
+  ],
+  "GL-LOTION": [
+   "Body Lotion",
+   "Water, Shea Butter, Glycerin",
+   {
+    "vi": "Thoa lên da sạch sau khi tắm.",
+    "en": "Apply to clean skin after showering.",
+    "zh": "沐浴后涂于洁净肌肤。",
+    "fr": "Appliquez sur peau propre après la douche."
+   }
+  ],
+  "GL-LIPSTICK": [
+   "Lipstick",
+   "Ricinus Communis Seed Oil, Candelilla Wax, Iron Oxides",
+   {
+    "vi": "Thoa từ giữa môi ra hai bên.",
+    "en": "Apply from the centre of the lips outwards.",
+    "zh": "从唇中向两侧涂抹。",
+    "fr": "Appliquez du centre des lèvres vers les coins."
+   }
+  ],
+  "GL-PERFUME": [
+   "Perfume",
+   "Alcohol Denat., Parfum, Water",
+   {
+    "vi": "Xịt lên cổ tay, sau tai, cách da khoảng 15cm.",
+    "en": "Spray on wrists and behind the ears, about 15 cm away.",
+    "zh": "距肌肤约15厘米喷于手腕和耳后。",
+    "fr": "Vaporisez sur les poignets et derrière les oreilles, à 15 cm."
+   }
+  ],
+  "GL-BLUSH": [
+   "Blush",
+   "Talc, Mica, Iron Oxides",
+   {
+    "vi": "Chấm cọ, gõ bớt phấn rồi tán lên gò má.",
+    "en": "Tap off excess powder and blend over the cheekbones.",
+    "zh": "弹去余粉，晕染于颧骨。",
+    "fr": "Retirez l’excédent et estompez sur les pommettes."
+   }
+  ],
+  "GL-COMBO-CLEAN": [
+   "Gift Set"
+  ],
+  "GL-COMBO-HYDRATE": [
+   "Gift Set"
+  ],
+  "GL-COMBO-MAKEUP": [
+   "Gift Set"
+  ]
+ },
+ "pages": {
+  "vi": {
+   "authenticity": {
+    "title": "Cam kết chính hãng",
+    "description": "Cách GlowLab đảm bảo sản phẩm chính hãng và cách bạn kiểm tra.",
+    "body": "<p>Mọi sản phẩm bán tại GlowLab do chính GlowLab phân phối. Chúng tôi không bán hàng trôi nổi.</p><h2>Bạn kiểm tra thế nào</h2><ul><li>Hộp còn nguyên niêm phong.</li><li>Số lô và hạn dùng in trên bao bì.</li><li>Giữ hóa đơn hoặc mã đơn hàng.</li></ul><h2>Nếu có nghi ngờ</h2><p>Liên hệ cửa hàng trong 7 ngày kể từ khi nhận hàng, giữ nguyên bao bì để được kiểm tra và đổi trả.</p>"
+   },
+   "know-your-skin-type": {
+    "title": "Cách nhận biết loại da",
+    "description": "Nhận biết da dầu, da khô, da hỗn hợp, da nhạy cảm tại nhà.",
+    "body": "<p>Rửa mặt bằng sữa rửa mặt dịu nhẹ, không thoa gì và đợi khoảng một giờ.</p><ul><li><strong>Da dầu:</strong> cả mặt bóng.</li><li><strong>Da khô:</strong> căng, có thể bong nhẹ.</li><li><strong>Da hỗn hợp:</strong> vùng chữ T bóng, má khô.</li><li><strong>Da thường:</strong> thoải mái, ít bóng.</li><li><strong>Da nhạy cảm:</strong> dễ đỏ, châm chích.</li></ul><p>Da có thể thay đổi theo mùa. Nếu có kích ứng kéo dài, hãy gặp bác sĩ da liễu.</p>"
+   },
+   "five-step-routine": {
+    "title": "Quy trình chăm sóc da 5 bước",
+    "description": "Thứ tự tẩy trang, rửa mặt, toner, serum, kem dưỡng.",
+    "body": "<ol><li>Tẩy trang.</li><li>Sữa rửa mặt.</li><li>Nước cân bằng.</li><li>Tinh chất.</li><li>Kem dưỡng ẩm.</li></ol><p>Buổi sáng thêm kem chống nắng ở bước cuối. Thử sản phẩm mới trên một vùng nhỏ trước.</p>"
+   },
+   "shelf-life-after-opening": {
+    "title": "Hạn dùng sau khi mở nắp",
+    "description": "Ký hiệu PAO 6M, 12M nghĩa là gì và cách bảo quản mỹ phẩm.",
+    "body": "<p>Biểu tượng hộp mở nắp kèm số như <strong>6M</strong> hay <strong>12M</strong> cho biết nên dùng trong bao nhiêu tháng sau khi mở.</p><ul><li>Ghi ngày mở lên nắp.</li><li>Đậy kín, để nơi khô mát.</li><li>Bỏ sản phẩm đổi màu, đổi mùi hoặc tách lớp.</li></ul>"
+   },
+   "beauty-tips": {
+    "title": "Cẩm nang làm đẹp",
+    "description": "Mẹo chăm sóc da và dùng mỹ phẩm từ GlowLab.",
+    "body": "<p>Mẹo chăm sóc da và dùng mỹ phẩm từ GlowLab.</p><ul class=\"gl-tips\"><li><a href=\"{{store direct_url='know-your-skin-type'}}\">Cách nhận biết loại da</a><p>Nhận biết da dầu, da khô, da hỗn hợp, da nhạy cảm tại nhà.</p></li><li><a href=\"{{store direct_url='five-step-routine'}}\">Quy trình chăm sóc da 5 bước</a><p>Thứ tự tẩy trang, rửa mặt, toner, serum, kem dưỡng.</p></li><li><a href=\"{{store direct_url='shelf-life-after-opening'}}\">Hạn dùng sau khi mở nắp</a><p>Ký hiệu PAO 6M, 12M nghĩa là gì và cách bảo quản mỹ phẩm.</p></li></ul>"
+   }
+  },
+  "en": {
+   "authenticity": {
+    "title": "Our authenticity promise",
+    "description": "How GlowLab keeps products authentic and how you can check.",
+    "body": "<p>Every product in this shop is distributed by GlowLab itself. We do not sell goods of unknown origin.</p><h2>How to check</h2><ul><li>The box is sealed.</li><li>Batch number and expiry are printed on the pack.</li><li>Keep your invoice or order number.</li></ul><h2>If in doubt</h2><p>Contact the shop within 7 days of delivery and keep the packaging so we can check and exchange it.</p>"
+   },
+   "know-your-skin-type": {
+    "title": "How to find your skin type",
+    "description": "Tell oily, dry, combination and sensitive skin apart at home.",
+    "body": "<p>Wash with a gentle cleanser, apply nothing and wait about an hour.</p><ul><li><strong>Oily:</strong> shine all over.</li><li><strong>Dry:</strong> tight, sometimes flaky.</li><li><strong>Combination:</strong> shiny T-zone, dry cheeks.</li><li><strong>Normal:</strong> comfortable, little shine.</li><li><strong>Sensitive:</strong> reddens or stings easily.</li></ul><p>Skin changes with the seasons. See a dermatologist if irritation lasts.</p>"
+   },
+   "five-step-routine": {
+    "title": "A five step skin routine",
+    "description": "The order: remover, cleanser, toner, serum, moisturizer.",
+    "body": "<ol><li>Makeup remover.</li><li>Cleanser.</li><li>Toner.</li><li>Serum.</li><li>Moisturizer.</li></ol><p>In the morning finish with sunscreen. Patch test anything new.</p>"
+   },
+   "shelf-life-after-opening": {
+    "title": "Shelf life after opening",
+    "description": "What 6M or 12M on the pack means and how to store cosmetics.",
+    "body": "<p>The open jar symbol with <strong>6M</strong> or <strong>12M</strong> tells how many months to use a product after opening.</p><ul><li>Write the opening date on the lid.</li><li>Close tightly and keep cool and dry.</li><li>Discard products that change colour, smell or separate.</li></ul>"
+   },
+   "beauty-tips": {
+    "title": "Beauty tips",
+    "description": "Skin care and cosmetics tips from GlowLab.",
+    "body": "<p>Skin care and cosmetics tips from GlowLab.</p><ul class=\"gl-tips\"><li><a href=\"{{store direct_url='know-your-skin-type'}}\">How to find your skin type</a><p>Tell oily, dry, combination and sensitive skin apart at home.</p></li><li><a href=\"{{store direct_url='five-step-routine'}}\">A five step skin routine</a><p>The order: remover, cleanser, toner, serum, moisturizer.</p></li><li><a href=\"{{store direct_url='shelf-life-after-opening'}}\">Shelf life after opening</a><p>What 6M or 12M on the pack means and how to store cosmetics.</p></li></ul>"
+   }
+  },
+  "zh": {
+   "authenticity": {
+    "title": "正品承诺",
+    "description": "GlowLab 如何保证正品以及您如何核对。",
+    "body": "<p>本店所有商品均由 GlowLab 自行经销，不出售来源不明的货品。</p><h2>如何核对</h2><ul><li>外盒封条完好。</li><li>包装上印有批号和有效期。</li><li>请保留发票或订单号。</li></ul><h2>如有疑问</h2><p>请在收货后7天内联系门店，并保留包装以便核查和换货。</p>"
+   },
+   "know-your-skin-type": {
+    "title": "如何判断肤质",
+    "description": "在家分辨油性、干性、混合性与敏感肌。",
+    "body": "<p>用温和洁面洗脸，不涂任何产品，等待约一小时。</p><ul><li><strong>油性：</strong>全脸泛油。</li><li><strong>干性：</strong>紧绷，偶有脱皮。</li><li><strong>混合性：</strong>T区油，两颊干。</li><li><strong>中性：</strong>舒适少油。</li><li><strong>敏感：</strong>易泛红刺痛。</li></ul><p>肤质会随季节变化。如刺激持续，请就医。</p>"
+   },
+   "five-step-routine": {
+    "title": "护肤五步法",
+    "description": "顺序：卸妆、洁面、爽肤水、精华、乳霜。",
+    "body": "<ol><li>卸妆。</li><li>洁面。</li><li>爽肤水。</li><li>精华。</li><li>保湿霜。</li></ol><p>早上最后加防晒。新产品请先局部试用。</p>"
+   },
+   "shelf-life-after-opening": {
+    "title": "开封后的保质期",
+    "description": "包装上的6M、12M是什么意思，化妆品如何保存。",
+    "body": "<p>开盖罐标志旁的 <strong>6M</strong>、<strong>12M</strong> 表示开封后应在几个月内用完。</p><ul><li>在瓶盖写上开封日期。</li><li>拧紧，置于阴凉干燥处。</li><li>变色、变味或分层请丢弃。</li></ul>"
+   },
+   "beauty-tips": {
+    "title": "美妆指南",
+    "description": "GlowLab 护肤与化妆品小贴士。",
+    "body": "<p>GlowLab 护肤与化妆品小贴士。</p><ul class=\"gl-tips\"><li><a href=\"{{store direct_url='know-your-skin-type'}}\">如何判断肤质</a><p>在家分辨油性、干性、混合性与敏感肌。</p></li><li><a href=\"{{store direct_url='five-step-routine'}}\">护肤五步法</a><p>顺序：卸妆、洁面、爽肤水、精华、乳霜。</p></li><li><a href=\"{{store direct_url='shelf-life-after-opening'}}\">开封后的保质期</a><p>包装上的6M、12M是什么意思，化妆品如何保存。</p></li></ul>"
+   }
+  },
+  "fr": {
+   "authenticity": {
+    "title": "Notre engagement d’authenticité",
+    "description": "Comment GlowLab garantit l’authenticité et comment vérifier.",
+    "body": "<p>Tous les produits de la boutique sont distribués par GlowLab. Nous ne vendons aucun article d’origine inconnue.</p><h2>Comment vérifier</h2><ul><li>La boîte est scellée.</li><li>Le numéro de lot et la date figurent sur l’emballage.</li><li>Conservez la facture ou le numéro de commande.</li></ul><h2>En cas de doute</h2><p>Contactez la boutique sous 7 jours après réception en gardant l’emballage.</p>"
+   },
+   "know-your-skin-type": {
+    "title": "Connaître son type de peau",
+    "description": "Reconnaître chez soi une peau grasse, sèche, mixte ou sensible.",
+    "body": "<p>Lavez-vous avec un nettoyant doux, n’appliquez rien et attendez une heure.</p><ul><li><strong>Grasse :</strong> brillance partout.</li><li><strong>Sèche :</strong> tiraillements.</li><li><strong>Mixte :</strong> zone T brillante, joues sèches.</li><li><strong>Normale :</strong> confortable.</li><li><strong>Sensible :</strong> rougit ou picote.</li></ul><p>La peau change avec les saisons. Consultez un dermatologue si l’irritation persiste.</p>"
+   },
+   "five-step-routine": {
+    "title": "Une routine en cinq étapes",
+    "description": "L’ordre : démaquillant, nettoyant, tonique, sérum, crème.",
+    "body": "<ol><li>Démaquillant.</li><li>Nettoyant.</li><li>Lotion tonique.</li><li>Sérum.</li><li>Crème hydratante.</li></ol><p>Le matin, terminez par une protection solaire. Testez d’abord sur une petite zone.</p>"
+   },
+   "shelf-life-after-opening": {
+    "title": "Durée après ouverture",
+    "description": "Ce que signifient 6M ou 12M et comment conserver ses cosmétiques.",
+    "body": "<p>Le pot ouvert accompagné de <strong>6M</strong> ou <strong>12M</strong> indique le nombre de mois d’utilisation après ouverture.</p><ul><li>Notez la date d’ouverture.</li><li>Refermez bien, au frais et au sec.</li><li>Jetez un produit qui change de couleur, d’odeur ou se sépare.</li></ul>"
+   },
+   "beauty-tips": {
+    "title": "Conseils beauté",
+    "description": "Conseils de soin et de cosmétiques par GlowLab.",
+    "body": "<p>Conseils de soin et de cosmétiques par GlowLab.</p><ul class=\"gl-tips\"><li><a href=\"{{store direct_url='know-your-skin-type'}}\">Connaître son type de peau</a><p>Reconnaître chez soi une peau grasse, sèche, mixte ou sensible.</p></li><li><a href=\"{{store direct_url='five-step-routine'}}\">Une routine en cinq étapes</a><p>L’ordre : démaquillant, nettoyant, tonique, sérum, crème.</p></li><li><a href=\"{{store direct_url='shelf-life-after-opening'}}\">Durée après ouverture</a><p>Ce que signifient 6M ou 12M et comment conserver ses cosmétiques.</p></li></ul>"
+   }
+  }
+ },
+ "configurable": {
+  "GL-FOUNDATION": {
+   "price": 15,
+   "category": "makeup",
+   "type": "Foundation",
+   "visible": true,
+   "size": "30 ml",
+   "ingredients": "",
+   "how": {
+    "vi": "Chấm lên mặt rồi tán đều bằng mút hoặc cọ.",
+    "en": "Dot onto the face and blend with a sponge or brush.",
+    "zh": "点涂于面部，用海绵或刷子推匀。",
+    "fr": "Posez par points et estompez à l’éponge ou au pinceau."
+   },
+   "name": {
+    "vi": "Kem nền GlowLab Flawless",
+    "en": "GlowLab Flawless Foundation",
+    "zh": "GlowLab 无瑕粉底液",
+    "fr": "Fond de teint GlowLab Flawless"
+   },
+   "about": {
+    "vi": "Kem nền với năm tông từ sáng đến đậm.",
+    "en": "A foundation in five shades from light to deep.",
+    "zh": "五个色号，从浅到深。",
+    "fr": "Cinq teintes, du clair au foncé."
+   },
+   "skin": [
+    "Oily",
+    "Dry",
+    "Sensitive",
+    "Combination",
+    "Normal"
+   ],
+   "new": true,
+   "shades": [
+    "01 Porcelain",
+    "02 Ivory",
+    "03 Natural",
+    "04 Beige",
+    "05 Honey"
+   ]
+  }
+ }
+}

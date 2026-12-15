@@ -1,0 +1,9 @@
+<!-- ko if: cart().glowlab_milestone -->
+<div class="gl-milestone" data-bind="css: {'gl-milestone--done': cart().glowlab_milestone.done}">
+    <p data-bind="text: cart().glowlab_milestone.message"></p>
+    <div class="gl-milestone__bar"><span data-bind="style: {width: cart().glowlab_milestone.percent + '%'}"></span></div>
+    <ol data-bind="foreach: cart().glowlab_milestone.marks">
+        <li data-bind="text: label, css: {'is-done': done}"></li>
+    </ol>
+</div>
+<!-- /ko -->

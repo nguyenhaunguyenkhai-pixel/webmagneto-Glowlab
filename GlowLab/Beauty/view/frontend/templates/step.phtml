@@ -1,0 +1,13 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$step = $block->getData('view_model')->getStep();
+?>
+<?php if ($step): ?>
+    <p class="gl-step">
+        <?= $escaper->escapeHtml(__('Step %1 of your routine: %2', $step['number'], $step['label'])) ?>.
+        <a href="<?= $escaper->escapeUrl($block->getUrl('glowlab/routine')) ?>"><?= $escaper->escapeHtml(__('See the full routine')) ?></a>
+    </p>
+<?php endif; ?>

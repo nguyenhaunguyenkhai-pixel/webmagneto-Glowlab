@@ -1,0 +1,10 @@
+<?php
+/**
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$label = __('Dark mode');
+?>
+<button type="button" class="gl-theme-toggle" aria-pressed="false"
+        aria-label="<?= $escaper->escapeHtmlAttr($label) ?>" title="<?= $escaper->escapeHtmlAttr($label) ?>">
+    <span class="gl-moon" aria-hidden="true">&#9790;</span><span class="gl-sun" aria-hidden="true">&#9728;</span>
+</button>

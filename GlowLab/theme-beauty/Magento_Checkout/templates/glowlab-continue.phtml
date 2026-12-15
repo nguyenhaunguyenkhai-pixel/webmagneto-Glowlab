@@ -1,0 +1,11 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<p class="gl-continue">
+    <a class="gl-button gl-button--ghost" href="<?= $escaper->escapeUrl($block->getUrl('', ['_direct' => 'skincare.html'])) ?>">
+        <?= $escaper->escapeHtml(__('Continue Shopping')) ?>
+    </a>
+</p>

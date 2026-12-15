@@ -1,0 +1,94 @@
+{
+    "glowlab_review_reply": {
+        "column": {
+            "reply_id": true,
+            "review_id": true,
+            "customer_id": true,
+            "author_name": true,
+            "content": true,
+            "is_store": true,
+            "status": true,
+            "created_at": true
+        },
+        "index": {
+            "GLOWLAB_REVIEW_REPLY_REVIEW_ID_STATUS": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "GLOWLAB_REVIEW_REPLY_REVIEW_ID_REVIEW_REVIEW_ID": true,
+            "GLOWLAB_REVIEW_REPLY_CUSTOMER_ID_CUSTOMER_ENTITY_ENTITY_ID": true
+        }
+    },
+    "glowlab_assistant_usage": {
+        "column": {
+            "usage_id": true,
+            "visitor": true,
+            "created_at": true
+        },
+        "index": {
+            "GLOWLAB_ASSISTANT_USAGE_VISITOR_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "glowlab_points": {
+        "column": {
+            "entity_id": true,
+            "customer_id": true,
+            "points": true,
+            "reason": true,
+            "order_id": true,
+            "note": true,
+            "created_at": true
+        },
+        "index": {
+            "GLOWLAB_POINTS_CUSTOMER_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "GLOWLAB_POINTS_REASON": true,
+            "GLOWLAB_POINTS_CUSTOMER_ID_CUSTOMER_ENTITY_ENTITY_ID": true
+        }
+    },
+    "glowlab_review_extra": {
+        "column": {
+            "review_id": true,
+            "skin_type": true,
+            "photo": true,
+            "verified": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "GLOWLAB_REVIEW_EXTRA_REVIEW_ID_REVIEW_REVIEW_ID": true
+        }
+    },
+    "glowlab_reminder": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "product_id": true,
+            "email": true,
+            "name": true,
+            "store_id": true,
+            "due_at": true,
+            "sent_at": true
+        },
+        "index": {
+            "GLOWLAB_REMINDER_SENT_AT_DUE_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "GLOWLAB_REMINDER_ORDER_ID_PRODUCT_ID": true
+        }
+    },
+    "glowlab_cart_mail": {
+        "column": {
+            "quote_id": true,
+            "sent_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

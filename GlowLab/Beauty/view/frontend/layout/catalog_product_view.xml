@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Catalog\Block\Product\View\Description" name="glowlab.viewed"
+                   template="GlowLab_Beauty::viewed.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="product.info.main">
+            <block class="Magento\Catalog\Block\Product\View" name="glowlab.tet.label" before="-"
+                   template="GlowLab_Beauty::tet-label.phtml">
+                <arguments>
+                    <argument name="tet" xsi:type="object">GlowLab\Beauty\Model\Tet\Settings</argument>
+                </arguments>
+            </block>
+            <block name="glowlab.badges" template="GlowLab_Beauty::badges.phtml" after="product.info.price">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">GlowLab\Beauty\ViewModel\Badges</argument>
+                </arguments>
+            </block>
+            <block name="glowlab.step" template="GlowLab_Beauty::step.phtml" before="glowlab.badges">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">GlowLab\Beauty\ViewModel\ProductStep</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceBlock name="product.info.details">
+            <block class="Magento\Catalog\Block\Product\View\Description" name="glowlab.tab.ingredients"
+                   template="GlowLab_Beauty::tab-text.phtml" group="detailed_info">
+                <arguments>
+                    <argument name="code" xsi:type="string">gl_ingredients</argument>
+                    <argument name="title" xsi:type="string" translate="true">Ingredients</argument>
+                    <argument name="sort_order" xsi:type="string">12</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceBlock name="product.info.details">
+            <block class="Magento\Catalog\Block\Product\View\Description" name="glowlab.tab.howto"
+                   template="GlowLab_Beauty::tab-text.phtml" group="detailed_info">
+                <arguments>
+                    <argument name="code" xsi:type="string">gl_how_to_use</argument>
+                    <argument name="title" xsi:type="string" translate="true">How to Use</argument>
+                    <argument name="sort_order" xsi:type="string">14</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceContainer name="form.additional.review.info">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.review.fields" template="GlowLab_Beauty::review/form-fields.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">GlowLab\Beauty\ViewModel\ReviewExtras</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <attribute name="class" value="gl-tet"/>
+        <referenceContainer name="header.container">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.tet.lanterns" template="GlowLab_Beauty::tet-lanterns.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="footer">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.tet.footer" after="-" template="GlowLab_Beauty::tet-footer.phtml">
+                <arguments>
+                    <argument name="tet" xsi:type="object">GlowLab\Beauty\Model\Tet\Settings</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceContainer name="after.body.start">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.tet.bar" after="glowlab.public.notice"
+                   template="GlowLab_Beauty::tet-bar.phtml">
+                <arguments>
+                    <argument name="tet" xsi:type="object">GlowLab\Beauty\Model\Tet\Settings</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

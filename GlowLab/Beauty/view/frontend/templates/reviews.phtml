@@ -1,0 +1,61 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+['reviews' => $reviews, 'products' => $products, 'page' => $page, 'pages' => $pages] = $block->getData('view_model')->getData();
+$mark = static function (array $extra) use ($escaper): string {
+    $html = '';
+    if ($extra['verified']) {
+        $html .= '<span class="gl-review-mark gl-review-mark--bought">' . $escaper->escapeHtml(__('Bought this product')) . '</span>';
+    }
+    if ($extra['skin'] !== '') {
+        $html .= '<span class="gl-review-mark">' . $escaper->escapeHtml(__('Skin type')) . ': ' . $escaper->escapeHtml($extra['skin']) . '</span>';
+    }
+    return $html !== '' ? '<p class="gl-review-marks">' . $html . '</p>' : '';
+};
+$replies = $block->getChildBlock('replies');
+$extrasModel = $block->getData('extras');
+$skinNow = (int)$block->getRequest()->getParam('skin');
+?>
+<nav class="gl-skin-filter" aria-label="<?= $escaper->escapeHtmlAttr(__('Filter by skin type')) ?>">
+    <a href="<?= $escaper->escapeUrl($block->getUrl('glowlab/reviews')) ?>"<?= $skinNow ? '' : ' aria-current="true"' ?>><?= $escaper->escapeHtml(__('All')) ?></a>
+    <?php foreach ($extrasModel->skinOptions() as $id => $label): ?>
+        <a href="<?= $escaper->escapeUrl($block->getUrl('glowlab/reviews', ['_query' => ['skin' => $id]])) ?>"<?= $skinNow === $id ? ' aria-current="true"' : '' ?>><?= $escaper->escapeHtml($label) ?></a>
+    <?php endforeach; ?>
+</nav>
+<p class="gl-demo-note"><?= $escaper->escapeHtml(__('To write a review, open a product and choose the Reviews tab. Reviews appear after approval.')) ?></p>
+<?php if (!$reviews): ?>
+    <p class="gl-demo-note"><?= $escaper->escapeHtml(__('There are no reviews yet.')) ?></p>
+<?php else: ?>
+    <ol class="gl-reviews">
+        <?php foreach ($reviews as $review): ?>
+            <?php $product = $products[(int)$review->getEntityPkValue()]; ?>
+            <li>
+                <a class="gl-reviews__product" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>"><?= $escaper->escapeHtml($product->getName()) ?></a>
+                <?php foreach ($review->getRatingVotes() ?: [] as $vote): ?>
+                    <?php $stars = (int)round($vote->getPercent() / 20); ?>
+                    <p class="gl-stars" role="img" aria-label="<?= $escaper->escapeHtmlAttr(__('%1 out of 5 stars', $stars)) ?>"><?= str_repeat('★', $stars) . str_repeat('☆', 5 - $stars) ?></p>
+                <?php endforeach; ?>
+                <h2><?= $escaper->escapeHtml($review->getTitle()) ?></h2>
+                <p><?= /* @noEscape */ nl2br($escaper->escapeHtml($review->getDetail())) ?></p>
+                <?php $extra = $extrasModel->get((int)$review->getReviewId()); ?>
+                <?= /* @noEscape */ $mark($extra) ?>
+                <?php if ($extra['photo']): ?>
+                    <a class="gl-review-photo" href="<?= $escaper->escapeUrl($extra['photo']) ?>" target="_blank" rel="noopener">
+                        <img src="<?= $escaper->escapeUrl($extra['photo']) ?>" alt="<?= $escaper->escapeHtmlAttr(__('Photo from the reviewer')) ?>" loading="lazy">
+                    </a>
+                <?php endif; ?>
+                <p class="gl-reviews__meta"><?= $escaper->escapeHtml($review->getNickname()) ?> · <?= $escaper->escapeHtml($block->formatDate($review->getCreatedAt(), \IntlDateFormatter::SHORT)) ?></p>
+                <?= $replies ? $replies->setData('review_id', $review->getReviewId())->toHtml() : '' ?>
+            </li>
+        <?php endforeach; ?>
+    </ol>
+    <?php if ($pages > 1): ?>
+        <nav class="gl-pages" aria-label="<?= $escaper->escapeHtmlAttr(__('Page')) ?>">
+            <?php for ($number = 1; $number <= $pages; $number++): ?>
+                <a href="<?= $escaper->escapeUrl($block->getUrl('glowlab/reviews', ['_query' => ['p' => $number]])) ?>"<?= $number === $page ? ' aria-current="page"' : '' ?>><?= $number ?></a>
+            <?php endfor; ?>
+        </nav>
+    <?php endif; ?>
+<?php endif; ?>

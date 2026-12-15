@@ -1,0 +1,13 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+if (!$block->getData('tet')->isActive()) {
+    return;
+}
+?>
+<div class="gl-tetthanks">
+    <img src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/goat-badge.png')) ?>" width="72" height="72" alt="">
+    <p><?= $escaper->escapeHtml(__('Happy new year! Thank you for your order. Wishing you a gentle and peaceful Year of the Goat.')) ?></p>
+</div>

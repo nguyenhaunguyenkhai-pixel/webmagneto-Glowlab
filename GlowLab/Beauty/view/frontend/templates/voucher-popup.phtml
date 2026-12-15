@@ -1,0 +1,28 @@
+<?php
+/**
+ * Voucher shown once a day. The code follows Tet mode; the rules are made by glowlab:coursework and glowlab:tet.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tet = $block->getData('tet');
+$isTet = $tet->isActive() && $tet->getCoupon() !== '';
+$code = $isTet ? $tet->getCoupon() : \GlowLab\Beauty\Console\Command\CourseworkCommand::WELCOME_COUPON;
+$percent = $isTet ? 8 : 5;
+?>
+<dialog class="gl-voucher<?= $isTet ? ' gl-voucher--tet' : '' ?>" aria-labelledby="gl-voucher-title"
+        data-mage-init='{"GlowLab_Beauty/js/voucher-popup": {}}'>
+    <button type="button" class="gl-voucher__close" data-close
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&#10005;</button>
+    <p class="gl-voucher__eyebrow"><?= $escaper->escapeHtml($isTet ? __('Tet lucky voucher') : __('A voucher for you')) ?></p>
+    <h2 id="gl-voucher-title"><?= $escaper->escapeHtml(__('%1% off your order', $percent)) ?></h2>
+    <p><?= $escaper->escapeHtml(__('Enter this code in your cart.')) ?></p>
+    <p class="gl-voucher__code" data-code><?= $escaper->escapeHtml($code) ?></p>
+    <p class="gl-voucher__note"><?= $escaper->escapeHtml(__('Orders over 3,000,000 VND also get a reward.')) ?></p>
+    <div class="gl-voucher__actions">
+        <button type="button" class="action primary" data-copy
+                data-copied="<?= $escaper->escapeHtmlAttr(__('Copied')) ?>"><?= $escaper->escapeHtml(__('Copy code')) ?></button>
+        <a class="action gl-voucher__shop" href="<?= $escaper->escapeUrl($block->getUrl('', ['_direct' => 'skincare.html'])) ?>">
+            <?= $escaper->escapeHtml(__('Shop now')) ?></a>
+    </div>
+</dialog>

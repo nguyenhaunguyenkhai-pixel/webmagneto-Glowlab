@@ -1,0 +1,75 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+if (!$block->getData('settings')->isAvailable()) {
+    return;
+}
+$config = [
+    'url' => $block->getUrl('glowlab/assistant/chat', ['_scope_to_url' => true]),
+    'maxTurns' => \GlowLab\Beauty\Model\Assistant\Input::MAX_TURNS,
+    'text' => [
+        'you' => (string)__('You'),
+        'assistant' => (string)__('Assistant'),
+        'greeting' => (string)__('Hello! Add a photo of your skin or ask me a question about skin care.'),
+        'photoSent' => (string)__('Photo of my skin'),
+        'wait' => (string)__('Thinking…'),
+        'routine' => (string)__('See my routine'),
+        'camera' => (string)__('The camera is not available. You can choose a photo instead.'),
+        'bad_image' => (string)__('This file could not be read as a picture.'),
+        'consent' => (string)__('Please agree before sending.'),
+        'unavailable' => (string)__('The assistant is not available right now. You can use the Routine Finder.'),
+        'limit' => (string)__('You have reached the limit for now. Please try again later.'),
+        'busy' => (string)__('The assistant is busy. Please try again in a moment.'),
+        'refused' => (string)__('The assistant cannot help with that request.'),
+        'too_long' => (string)__('This conversation is too long. Start a new one.'),
+        'failed' => (string)__('Something went wrong. Please try again.'),
+    ],
+];
+$config['text']['bad_request'] = $config['text']['failed'];
+?>
+<div class="gl-assistant" id="gl-assistant">
+    <button type="button" class="gl-assistant__launch" data-role="launch" aria-expanded="false"
+            aria-controls="gl-assistant-panel"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Open the skin assistant')) ?>"
+            title="<?= $escaper->escapeHtmlAttr(__('Skin assistant')) ?>">&#10022;</button>
+    <aside class="gl-assistant__panel" id="gl-assistant-panel" role="dialog"
+           aria-label="<?= $escaper->escapeHtmlAttr(__('Skin assistant')) ?>" hidden>
+        <header class="gl-assistant__head">
+            <strong><?= $escaper->escapeHtml(__('Skin assistant')) ?></strong>
+            <button type="button" data-role="new"><?= $escaper->escapeHtml(__('New conversation')) ?></button>
+            <button type="button" data-role="close" aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&#215;</button>
+        </header>
+        <div class="gl-assistant__log" data-role="log" aria-live="polite"></div>
+        <form class="gl-assistant__form" data-role="form">
+            <div class="gl-assistant__consent">
+                <p><?= $escaper->escapeHtml(__('Your photo and messages are sent to Anthropic, the company behind the Claude AI, to be analysed. This website does not save them. This is cosmetic advice, not a medical check.')) ?></p>
+                <label><input type="checkbox" data-role="consent">
+                    <?= $escaper->escapeHtml(__('I agree, and I am 16 or older or have permission from a guardian.')) ?></label>
+            </div>
+            <video playsinline muted hidden></video>
+            <div class="gl-assistant__photo" data-role="preview" hidden>
+                <img alt="<?= $escaper->escapeHtmlAttr(__('Photo of my skin')) ?>">
+                <button type="button" data-role="remove"><?= $escaper->escapeHtml(__('Remove photo')) ?></button>
+            </div>
+            <div class="gl-assistant__tools">
+                <button type="button" data-role="camera" disabled><?= $escaper->escapeHtml(__('Turn on camera')) ?></button>
+                <button type="button" data-role="capture" hidden><?= $escaper->escapeHtml(__('Take picture')) ?></button>
+                <label class="gl-assistant__file"><?= $escaper->escapeHtml(__('Choose a photo')) ?>
+                    <input type="file" accept="image/*" data-role="file" disabled></label>
+            </div>
+            <div class="gl-assistant__ask">
+                <textarea rows="2" maxlength="<?= \GlowLab\Beauty\Model\Assistant\Input::MAX_QUESTION ?>" disabled
+                          aria-label="<?= $escaper->escapeHtmlAttr(__('Your question')) ?>"
+                          placeholder="<?= $escaper->escapeHtmlAttr(__('Your question')) ?>"></textarea>
+                <button type="submit" class="action primary" data-role="send" disabled><?= $escaper->escapeHtml(__('Send')) ?></button>
+            </div>
+            <p data-role="status" role="status"></p>
+        </form>
+    </aside>
+</div>
+<script type="text/x-magento-init"><?= /* @noEscape */ json_encode(
+    ['#gl-assistant' => ['GlowLab_Beauty/js/assistant' => $config]],
+    JSON_HEX_TAG | JSON_HEX_AMP
+) ?></script>

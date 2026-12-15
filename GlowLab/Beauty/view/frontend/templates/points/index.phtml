@@ -1,0 +1,54 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+use GlowLab\Beauty\Model\Points\Policy;
+
+$data = $block->getData('view_model')->get();
+$tiers = ['member' => __('Member'), 'silver' => __('Silver'), 'gold' => __('Gold')];
+?>
+<section class="gl-points">
+    <div class="gl-points__card">
+        <p class="gl-points__balance"><b><?= (int)$data['balance'] ?></b> <?= $escaper->escapeHtml(__('points')) ?></p>
+        <p class="gl-points__tier"><?= $escaper->escapeHtml(__('Tier')) ?>: <strong><?= $escaper->escapeHtml($tiers[$data['tier']]) ?></strong></p>
+        <p class="gl-points__next">
+            <?php if ($data['next']): ?>
+                <?= $escaper->escapeHtml(__('%1 more points earned to reach %2.', $data['next']['need'], $tiers[$data['next']['tier']])) ?>
+            <?php else: ?>
+                <?= $escaper->escapeHtml(__('You are at the top tier and have the VIP prices.')) ?>
+            <?php endif; ?>
+        </p>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('glowlab/points/redeem')) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <button type="submit" class="action primary"<?= $data['can_redeem'] ? '' : ' disabled' ?>>
+                <span><?= $escaper->escapeHtml(__('Redeem %1 points for a %2% coupon', Policy::REDEEM_COST, Policy::REDEEM_PERCENT)) ?></span>
+            </button>
+        </form>
+        <p class="gl-points__rule"><?= $escaper->escapeHtml(__('Earn 1 point for every 10.000 ₫ spent. Gold members get the VIP prices.')) ?></p>
+    </div>
+    <h2><?= $escaper->escapeHtml(__('History')) ?></h2>
+    <?php if (!$data['history']): ?>
+        <p><?= $escaper->escapeHtml(__('No points yet. They are added when your order is invoiced.')) ?></p>
+    <?php else: ?>
+        <table class="data table">
+            <thead><tr><th><?= $escaper->escapeHtml(__('Date')) ?></th><th><?= $escaper->escapeHtml(__('Details')) ?></th><th><?= $escaper->escapeHtml(__('Points')) ?></th></tr></thead>
+            <tbody>
+            <?php foreach ($data['history'] as $row): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($block->formatDate($row['created_at'], \IntlDateFormatter::SHORT)) ?></td>
+                    <td><?php
+                        $kind = strtok((string)$row['reason'], ':');
+                        $text = match ($kind) {
+                            'invoice' => __('Order %1', $row['note']),
+                            'credit' => __('Refund for order %1', $row['note']),
+                            default => __('Coupon %1', $row['note']),
+                        };
+                        ?><?= $escaper->escapeHtml($text) ?></td>
+                    <td><?= $row['points'] > 0 ? '+' : '' ?><?= (int)$row['points'] ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</section>

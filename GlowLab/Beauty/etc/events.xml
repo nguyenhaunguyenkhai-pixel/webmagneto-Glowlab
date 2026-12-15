@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="review_save_before">
+        <observer name="glowlab_review_all_stores" instance="GlowLab\Beauty\Observer\ShowReviewInAllStores"/>
+    </event>
+    <event name="sales_order_invoice_save_after">
+        <observer name="glowlab_points_invoice" instance="GlowLab\Beauty\Observer\AwardPoints"/>
+        <observer name="glowlab_reminders" instance="GlowLab\Beauty\Observer\RecordReminders"/>
+    </event>
+    <event name="sales_order_creditmemo_save_after">
+        <observer name="glowlab_points_refund" instance="GlowLab\Beauty\Observer\AwardPoints"/>
+    </event>
+    <event name="review_save_commit_after">
+        <observer name="glowlab_review_extra" instance="GlowLab\Beauty\Observer\SaveReviewExtra"/>
+    </event>
+    <event name="checkout_cart_save_after">
+        <observer name="glowlab_trim_rewards" instance="GlowLab\Beauty\Observer\TrimRewards"/>
+    </event>
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="glowlab_check_rewards" instance="GlowLab\Beauty\Observer\CheckRewards"/>
+    </event>
+</config>

@@ -1,0 +1,265 @@
+{
+  "config": {
+    "welcome": "Welcome to GlowLab!",
+    "copyright": "© 2026 GlowLab",
+    "shipping_title": "Standard delivery",
+    "shipping_name": "Flat rate",
+    "cod_title": "Cash on delivery",
+    "bank_title": "Bank transfer",
+    "wallet_title": "E-wallet",
+    "cod_instructions": "Pay the courier in cash when your order arrives.",
+    "bank_instructions": "After you order, the store will contact you with the bank details. Please do not send money before you receive them."
+  },
+  "categories": {
+    "skincare": "Skincare",
+    "makeup": "Makeup",
+    "bodycare": "Bodycare",
+    "perfume": "Perfume",
+    "new-arrivals": "New Arrivals"
+  },
+  "attributes": {
+    "gl_skin_type": {
+      "label": "Skin Type",
+      "options": {}
+    },
+    "gl_skin_concern": {
+      "label": "Skin Concern",
+      "options": {}
+    },
+    "gl_certifications": {
+      "label": "Certifications",
+      "options": {}
+    },
+    "gl_routine_step": {
+      "label": "Routine Step",
+      "options": {}
+    },
+    "gl_volume": {
+      "label": "Volume",
+      "options": {}
+    },
+    "gl_shade": {
+      "label": "Shade",
+      "options": {}
+    },
+    "gl_brand": {
+      "label": "Brand",
+      "options": {}
+    },
+    "gl_origin": {
+      "label": "Origin",
+      "options": {}
+    },
+    "gl_expiry": {
+      "label": "Shelf Life",
+      "options": {}
+    },
+    "gl_ingredients": {
+      "label": "Ingredients",
+      "options": {}
+    },
+    "gl_texture": {
+      "label": "Texture",
+      "options": {}
+    },
+    "gl_size": {
+      "label": "Size",
+      "options": {}
+    },
+    "gl_how_to_use": {
+      "label": "How to Use",
+      "options": {}
+    }
+  },
+  "rating": "Rating",
+  "origin": "Vietnam",
+  "expiry": "36 months",
+  "headings": {
+    "suits": "Suitable for",
+    "ingredients": "Key ingredients and their roles",
+    "how": "How to use",
+    "notes": "Cautions and storage"
+  },
+  "products": {
+    "GL-REMOVER": {
+      "intro": "A gentle cleansing water for the first step of your evening. A clear liquid that lifts everyday makeup and dust with a light wipe.",
+      "about": "Gentle Cleansing Water is for those who want a quick cleanse without scrubbing. Use it with a cotton pad, before washing your face.",
+      "texture": "Water-light, colorless",
+      "size": "200 ml",
+      "suits": "All skin types: oily, dry, sensitive, combination and normal.",
+      "ingredients": {
+        "Water": "main solvent",
+        "Glycerin": "helps keep moisture on the skin surface",
+        "Poloxamer 184": "mild cleanser that helps carry away oil and makeup"
+      },
+      "how": "Soak a cotton pad, hold it on the skin for a few seconds, then wipe gently outwards. Repeat until the pad comes away clean, then wash your face.",
+      "notes": [
+        "Try on a small area of skin before first use. Stop using it if your skin feels uncomfortable.",
+        "Avoid contact with eyes. If it happens, rinse with clean water.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    },
+    "GL-CLEANSER": {
+      "intro": "A soft foaming cleanser for morning and evening. Leaves skin clean and still comfortable.",
+      "about": "Soft Foam Cleanser is the water cleansing step of the daily routine, following makeup removal.",
+      "texture": "Milky gel with a fine foam",
+      "size": "150 ml",
+      "suits": "All skin types: oily, dry, sensitive, combination and normal.",
+      "ingredients": {
+        "Water": "main solvent",
+        "Glycerin": "helps keep moisture and reduce tightness",
+        "Coco-Betaine": "mild surfactant that creates foam"
+      },
+      "how": "Wet your face, take a pea-sized amount, lather in your hands and massage gently for about 30 seconds. Rinse with cool water.",
+      "notes": [
+        "Try on a small area of skin before first use. Stop using it if your skin feels uncomfortable.",
+        "Avoid contact with eyes. If it happens, rinse with clean water.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    },
+    "GL-TONER": {
+      "intro": "A light toner applied right after washing. Helps skin feel soft and ready for serum.",
+      "about": "Calming Toner adds a thin layer of moisture for those who like a fresh, non-sticky finish.",
+      "texture": "Light liquid, absorbs fast",
+      "size": "150 ml",
+      "suits": "All skin types: oily, dry, sensitive, combination and normal.",
+      "ingredients": {
+        "Water": "main solvent",
+        "Panthenol": "keeps moisture and softens skin",
+        "Centella Asiatica Extract": "centella extract, often used for a soothing feel"
+      },
+      "how": "Pour a few drops into your palm or onto a pad and pat onto face and neck after cleansing, morning and evening.",
+      "notes": [
+        "Try on a small area of skin before first use. Stop using it if your skin feels uncomfortable.",
+        "Avoid contact with eyes. If it happens, rinse with clean water.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    },
+    "GL-SERUM": {
+      "intro": "A thin niacinamide serum for those who care about shine and the look of pores. Absorbs quickly and sits well under moisturizer.",
+      "about": "Niacinamide Serum is the targeted care step, used after toner and before moisturizer.",
+      "texture": "Slightly thick, clear liquid",
+      "size": "30 ml",
+      "suits": "Oily, combination and normal skin concerned with blemishes, dark marks and large pores.",
+      "ingredients": {
+        "Water": "main solvent",
+        "Niacinamide": "vitamin B3, often used to help skin look more even and less shiny",
+        "Zinc PCA": "often used to help manage surface oil"
+      },
+      "how": "Apply 2 to 3 drops over the face after toner. Let it absorb, then apply moisturizer. Use sunscreen during the day.",
+      "notes": [
+        "Try on a small area of skin before first use. Stop using it if your skin feels uncomfortable.",
+        "Avoid contact with eyes. If it happens, rinse with clean water.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    },
+    "GL-SERUM-HA": {
+      "intro": "A hydrating serum for skin that feels dry and thirsty. Soft texture that does not feel heavy.",
+      "about": "Hydrating Serum focuses on moisture, suited to long days in air conditioning or skin that feels tight after washing.",
+      "texture": "Liquid gel, silky",
+      "size": "30 ml",
+      "suits": "Dry, sensitive and normal skin concerned with dehydration and signs of ageing.",
+      "ingredients": {
+        "Water": "main solvent",
+        "Sodium Hyaluronate": "a salt form of hyaluronic acid that holds water on the skin surface",
+        "Panthenol": "keeps moisture and softens skin"
+      },
+      "how": "Apply 2 to 3 drops to slightly damp skin, then seal with moisturizer. Use morning and evening.",
+      "notes": [
+        "Try on a small area of skin before first use. Stop using it if your skin feels uncomfortable.",
+        "Avoid contact with eyes. If it happens, rinse with clean water.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    },
+    "GL-CREAM": {
+      "intro": "A moisturizer for the last step of your routine, leaving skin soft and smooth. Suits both morning and evening.",
+      "about": "Barrier Moisturizer helps hold in moisture from earlier steps, especially in dry weather.",
+      "texture": "Soft cream, not greasy",
+      "size": "50 ml",
+      "suits": "All skin types: oily, dry, sensitive, combination and normal.",
+      "ingredients": {
+        "Water": "main solvent",
+        "Squalane": "light oil that softens skin",
+        "Ceramide NP": "a lipid like those found in the outer skin layer, helps keep moisture"
+      },
+      "how": "Take a suitable amount, dot on forehead, cheeks and chin, then spread over face and neck as the final step.",
+      "notes": [
+        "Try on a small area of skin before first use. Stop using it if your skin feels uncomfortable.",
+        "Avoid contact with eyes. If it happens, rinse with clean water.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    },
+    "GL-MASCARA": {
+      "intro": "An everyday mascara for more defined lashes. A neat brush that reaches short lashes too.",
+      "about": "Daily Mascara is made for a light makeup look for school or work.",
+      "texture": "Creamy liquid, black",
+      "size": "8 ml",
+      "suits": "Anyone who wants defined lashes for everyday makeup.",
+      "ingredients": {
+        "Water": "main solvent",
+        "Beeswax": "helps it cling and hold shape",
+        "Iron Oxides": "color pigment"
+      },
+      "how": "Place the brush at the lash root, wiggle gently and pull to the tips. Add a second coat for more depth. Remove at the end of the day.",
+      "notes": [
+        "Do not share the brush. Replace 3 months after opening.",
+        "Avoid contact with eyes. If it happens, rinse with clean water.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    },
+    "GL-LOTION": {
+      "intro": "A fast-absorbing body lotion for after the shower. Soft skin without sticking to clothes.",
+      "about": "Body Lotion is a simple daily body care step, good for dry arms and legs.",
+      "texture": "Smooth liquid lotion",
+      "size": "250 ml",
+      "suits": "All skin types: oily, dry, sensitive, combination and normal.",
+      "ingredients": {
+        "Water": "main solvent",
+        "Shea Butter": "softens skin",
+        "Glycerin": "helps keep moisture"
+      },
+      "how": "Apply to slightly damp skin after showering and massage until absorbed. Add more on elbows and knees.",
+      "notes": [
+        "Try on a small area of skin before first use. Stop using it if your skin feels uncomfortable.",
+        "Do not apply to broken skin.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    },
+    "GL-PERFUME": {
+      "intro": "A light floral fragrance for every day. Available in 30ml, 50ml and 100ml.",
+      "about": "Bloom Eau de Parfum evokes a morning garden, just enough for people nearby to notice.",
+      "texture": "Clear spray",
+      "size": "30 ml, 50 ml or 100 ml",
+      "suits": "Anyone who likes a soft floral scent for school, work or going out.",
+      "ingredients": {
+        "Alcohol": "solvent that helps the scent spread",
+        "Water": "solvent",
+        "Fragrance": "blend of fragrance ingredients"
+      },
+      "how": "Spray on wrists, behind the ears or on the neck from about 15 to 20 cm. Do not rub after spraying.",
+      "notes": [
+        "Flammable: keep away from fire and heat.",
+        "Avoid contact with eyes. If it happens, rinse with clean water.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    },
+    "GL-LIPSTICK": {
+      "intro": "A velvet matte lipstick in three shades: Rose Nude, Coral and Classic Red. Go soft or bold as the day asks.",
+      "about": "Velvet Lipstick gives clear color with a soft matte finish.",
+      "texture": "Soft matte wax bullet",
+      "size": "3.5 g",
+      "suits": "Anyone who likes matte lipstick; pick the shade to match your makeup style.",
+      "ingredients": {
+        "Oils": "oils that help it glide",
+        "Waxes": "waxes that keep the bullet in shape",
+        "Pigments": "color pigments"
+      },
+      "how": "Apply from the center of the lips outwards. Use a lip balm first if your lips are dry.",
+      "notes": [
+        "Try on a small area of skin before first use. Stop using it if your skin feels uncomfortable.",
+        "Do not share lipstick.",
+        "Close the cap tightly and keep in a cool, dry place away from direct sunlight."
+      ]
+    }
+  }
+}

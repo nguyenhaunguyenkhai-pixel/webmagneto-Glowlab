@@ -1,0 +1,38 @@
+<?php
+/**
+ * Replies under one review. The page may be cached, so what depends on who is looking is decided in the browser.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$viewModel = $block->getData('view_model');
+$reviewId = (int)$block->getData('review_id');
+$replies = $viewModel->getReplies($reviewId);
+?>
+<div class="gl-replies" data-mage-init='{"GlowLab_Beauty/js/reply":{}}'>
+    <?php if ($replies): ?>
+        <ul>
+            <?php foreach ($replies as $reply): ?>
+                <li class="<?= $reply['is_store'] ? 'gl-reply gl-reply--store' : 'gl-reply' ?>">
+                    <p class="gl-reply__head">
+                        <strong><?= $escaper->escapeHtml($reply['author_name']) ?></strong>
+                        <?php if ($reply['is_store']): ?>
+                            <span class="gl-reply__badge"><?= $escaper->escapeHtml(__('Store')) ?></span>
+                        <?php endif; ?>
+                        <span><?= $escaper->escapeHtml($block->formatDate($reply['created_at'], \IntlDateFormatter::SHORT)) ?></span>
+                    </p>
+                    <p><?= /* @noEscape */ nl2br($escaper->escapeHtml($reply['content'])) ?></p>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+    <a class="gl-reply__login" href="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"><?= $escaper->escapeHtml(__('Sign in to reply')) ?></a>
+    <button type="button" class="gl-reply__open" hidden aria-expanded="false"><?= $escaper->escapeHtml(__('Reply')) ?></button>
+    <form class="gl-reply__form" method="post" action="<?= $escaper->escapeUrl($block->getUrl('glowlab/reply/post')) ?>" hidden>
+        <input type="hidden" name="form_key" value="">
+        <input type="hidden" name="review_id" value="<?= $reviewId ?>">
+        <label for="gl-reply-<?= $reviewId ?>"><?= $escaper->escapeHtml(__('Your reply')) ?></label>
+        <textarea id="gl-reply-<?= $reviewId ?>" name="content" rows="3" required maxlength="<?= $viewModel->getMaxLength() ?>"></textarea>
+        <button type="submit" class="action primary"><?= $escaper->escapeHtml(__('Send reply')) ?></button>
+    </form>
+</div>

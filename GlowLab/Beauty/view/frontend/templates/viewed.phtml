@@ -1,0 +1,12 @@
+<?php
+/**
+ * @var \Magento\Catalog\Block\Product\View\Description $block
+ */
+$product = $block->getProduct();
+?>
+<script type="text/x-magento-init">
+<?= /* @noEscape */ json_encode(
+    ['*' => ['GlowLab_Beauty/js/viewed' => ['sku' => $product->getSku()]]],
+    JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR
+) ?>
+</script>

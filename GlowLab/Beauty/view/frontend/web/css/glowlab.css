@@ -1,0 +1,9 @@
+.glowlab-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.glowlab-badges li { margin: 0; padding: 4px 12px; border: 1px solid var(--gl-accent); border-radius: 999px; color: var(--gl-accent); background: var(--gl-blush); }
+.glowlab-routine { max-width: 960px; margin: 0 auto; }
+.glowlab-routine select { margin: 0 8px 8px; }
+.glowlab-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0; padding: 0; list-style: none; }
+.glowlab-steps li { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px; border: 1px solid var(--gl-line); border-radius: 12px; background: var(--gl-surface); text-align: center; overflow-wrap: anywhere; }
+.glowlab-steps img { width: 100%; height: auto; border-radius: 8px; }
+.glowlab-steps strong { color: var(--gl-accent); }
+@media (max-width: 639px) { .glowlab-steps { grid-template-columns: 1fr; } }

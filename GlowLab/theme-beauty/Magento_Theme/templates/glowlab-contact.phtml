@@ -1,0 +1,53 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$buttons = ['phone' => ['&#9742;', __('Phone')], 'zalo' => ['Z', __('Zalo')]];
+?>
+<aside class="gl-contact" id="gl-contact" aria-label="<?= $escaper->escapeHtmlAttr(__('Quick contact')) ?>">
+    <ul class="gl-contact__list">
+        <?php foreach ($buttons as $key => [$icon, $label]): ?>
+            <li><button type="button" class="gl-contact__item" data-panel="<?= $key ?>" aria-expanded="false"
+                        aria-label="<?= $escaper->escapeHtmlAttr($label) ?>" title="<?= $escaper->escapeHtmlAttr($label) ?>"><?= /* @noEscape */ $icon ?></button></li>
+        <?php endforeach; ?>
+        <li><a class="gl-contact__item" href="<?= $escaper->escapeUrl($block->getUrl('contact')) ?>"
+               aria-label="<?= $escaper->escapeHtmlAttr(__('Send a message')) ?>" title="<?= $escaper->escapeHtmlAttr(__('Send a message')) ?>">&#9993;</a></li>
+        <li><button type="button" class="gl-contact__item" data-panel="help" aria-expanded="false"
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Advice')) ?>" title="<?= $escaper->escapeHtmlAttr(__('Advice')) ?>">?</button></li>
+    </ul>
+    <button type="button" class="gl-contact__item gl-contact__toggle" aria-expanded="false"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Quick contact')) ?>">&#9993;</button>
+
+    <div class="gl-contact__panel" data-name="phone" role="dialog" aria-label="<?= $escaper->escapeHtmlAttr(__('Phone')) ?>" hidden>
+        <strong class="gl-contact__title"><?= $escaper->escapeHtml(__('Phone')) ?></strong>
+        <p>1900 0000</p>
+        <p><?= $escaper->escapeHtml(__('Every day, 8:00 to 20:00')) ?></p>
+    </div>
+    <div class="gl-contact__panel" data-name="zalo" role="dialog" aria-label="Zalo" hidden>
+        <strong class="gl-contact__title">Zalo</strong>
+        <p>GlowLab Official</p>
+        <p><?= $escaper->escapeHtml(__('Every day, 8:00 to 20:00')) ?></p>
+    </div>
+    <div class="gl-contact__panel" data-name="help" role="dialog" aria-label="<?= $escaper->escapeHtmlAttr(__('Frequently asked questions')) ?>" hidden>
+        <strong class="gl-contact__title"><?= $escaper->escapeHtml(__('Frequently asked questions')) ?></strong>
+        <details>
+            <summary><?= $escaper->escapeHtml(__('How much is delivery?')) ?></summary>
+            <p><?= $escaper->escapeHtml(__('%1 per order, within Vietnam.', $block->getData('shipping')->getFee())) ?></p>
+            <p><?= $escaper->escapeHtml(__('Delivery takes 2 to 5 working days.')) ?></p>
+        </details>
+        <details>
+            <summary><?= $escaper->escapeHtml(__('How can I pay?')) ?></summary>
+            <p><?= $escaper->escapeHtml(__('Cash on delivery, bank transfer or e-wallet.')) ?></p>
+        </details>
+        <details>
+            <summary><?= $escaper->escapeHtml(__('Which products suit my skin?')) ?></summary>
+            <p><a href="<?= $escaper->escapeUrl($block->getUrl('glowlab/routine')) ?>"><?= $escaper->escapeHtml(__('Use the Routine Finder')) ?></a></p>
+        </details>
+        <details>
+            <summary><?= $escaper->escapeHtml(__('Can I return a product?')) ?></summary>
+            <p><?= $escaper->escapeHtml(__('Contact us within 7 days of receiving your order. Items must be unopened and in their original packaging.')) ?></p>
+        </details>
+    </div>
+</aside>
+<script type="text/x-magento-init">{"#gl-contact": {"js/glowlab-contact": {}}}</script>

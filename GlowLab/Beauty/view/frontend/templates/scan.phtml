@@ -1,0 +1,94 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$types = [];
+foreach ($block->getData('view_model')->getSkinTypes() as $option) {
+    $types[$option['key']] = ['id' => (int)$option['value'], 'label' => (string)$option['label']];
+}
+$config = [
+    'types' => $types,
+    'routineUrl' => $block->getUrl('glowlab/routine'),
+    'text' => [
+        'denied' => (string)__('The camera is not available. You can choose a photo or just answer the questions.'),
+        'badFile' => (string)__('This file could not be read as a picture.'),
+        'dark' => (string)__('The picture is too dark. Try again facing a window or a lamp.'),
+        'bright' => (string)__('The picture is too bright. Try again in softer light.'),
+        'noskin' => (string)__('We could not see skin inside the frame. Line your face up with the oval and try again.'),
+        'done' => (string)__('Estimate ready. Now answer the two questions.'),
+        'sensitive' => (string)__('You told us your skin stings or turns red easily.'),
+        'answer' => (string)__('Based on how your skin feels after washing.'),
+        'shine' => (string)__('Your answer, plus the shine seen on the forehead and nose.'),
+    ],
+];
+$meters = [
+    'shine' => __('Shine'),
+    'redness' => __('Redness'),
+    'evenness' => __('Evenness'),
+];
+$after = [
+    'tight' => __('Tight or flaky'),
+    'normal' => __('Comfortable'),
+    'tzone' => __('Shiny on forehead and nose only'),
+    'oily' => __('Shiny all over'),
+];
+?>
+<div class="gl-scan" data-mage-init="<?= $escaper->escapeHtmlAttr(json_encode(['GlowLab_Beauty/js/scan' => $config])) ?>">
+    <?php if ($block->getData('settings')->isAvailable()): ?>
+        <div class="gl-actions gl-actions--center">
+            <button type="button" class="action primary" data-gl-assistant-open><?= $escaper->escapeHtml(__('Open the skin assistant')) ?></button>
+        </div>
+    <?php endif; ?>
+    <p class="gl-scan__privacy"><?= $escaper->escapeHtml(__('Your picture stays in this browser. It is not uploaded or saved.')) ?></p>
+    <div class="gl-scan__columns">
+        <section aria-label="<?= $escaper->escapeHtmlAttr(__('Picture')) ?>">
+            <div class="gl-scan__stage">
+                <video playsinline muted hidden></video>
+                <canvas width="300" height="400" hidden></canvas>
+                <span class="gl-scan__oval" aria-hidden="true"></span>
+            </div>
+            <div class="gl-scan__actions">
+                <button type="button" class="action primary" data-role="start"><?= $escaper->escapeHtml(__('Turn on camera')) ?></button>
+                <button type="button" class="action primary" data-role="capture" hidden><?= $escaper->escapeHtml(__('Take picture')) ?></button>
+                <label class="gl-button gl-button--ghost gl-scan__file">
+                    <?= $escaper->escapeHtml(__('Choose a photo')) ?>
+                    <input type="file" accept="image/*" data-role="file">
+                </label>
+            </div>
+            <p data-role="status" role="status"></p>
+        </section>
+        <section>
+            <dl class="gl-scan__meters" data-role="meters" hidden>
+                <?php foreach ($meters as $key => $label): ?>
+                    <dt><?= $escaper->escapeHtml($label) ?></dt>
+                    <dd><meter min="0" max="100" value="0" data-meter="<?= $escaper->escapeHtmlAttr($key) ?>" aria-label="<?= $escaper->escapeHtmlAttr($label) ?>"></meter> <span></span></dd>
+                <?php endforeach; ?>
+            </dl>
+            <form data-role="questions">
+                <fieldset>
+                    <legend><?= $escaper->escapeHtml(__('A few hours after washing, your skin feels:')) ?></legend>
+                    <?php foreach ($after as $value => $label): ?>
+                        <label><input type="radio" name="after" value="<?= $escaper->escapeHtmlAttr($value) ?>"> <?= $escaper->escapeHtml($label) ?></label>
+                    <?php endforeach; ?>
+                </fieldset>
+                <fieldset>
+                    <legend><?= $escaper->escapeHtml(__('Does it sting or turn red easily with new products?')) ?></legend>
+                    <label><input type="radio" name="sensitive" value="1"> <?= $escaper->escapeHtml(__('Yes')) ?></label>
+                    <label><input type="radio" name="sensitive" value="0" checked> <?= $escaper->escapeHtml(__('No')) ?></label>
+                </fieldset>
+            </form>
+            <div class="gl-scan__result" data-role="result" hidden aria-live="polite">
+                <label for="gl-scan-type"><?= $escaper->escapeHtml(__('Suggested skin type (you can change it)')) ?></label>
+                <select id="gl-scan-type">
+                    <?php foreach ($types as $type): ?>
+                        <option value="<?= (int)$type['id'] ?>"><?= $escaper->escapeHtml($type['label']) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <p data-role="reason"></p>
+                <a class="gl-button" data-role="go"><?= $escaper->escapeHtml(__('See my routine')) ?></a>
+            </div>
+        </section>
+    </div>
+    <p class="gl-demo-note"><?= $escaper->escapeHtml(__('An estimate from picture colour and brightness, not a medical check. Light, camera and make-up change the result, and it may be less accurate for some skin tones.')) ?></p>
+</div>

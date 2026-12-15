@@ -1,0 +1,29 @@
+<?php
+/**
+ * @var \Magento\Store\Block\Switcher $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$short = ['default' => 'VI', 'en' => 'EN', 'zh' => '中', 'fr' => 'FR'];
+$current = $block->getCurrentStoreCode();
+$label = __('Language');
+?>
+<?php if (count($block->getStores()) > 1): ?>
+    <details class="gl-lang">
+        <summary aria-label="<?= $escaper->escapeHtmlAttr($label) ?>" title="<?= $escaper->escapeHtmlAttr($label) ?>">
+            <?= $escaper->escapeHtml($short[$current] ?? strtoupper($current)) ?>
+        </summary>
+        <ul>
+            <?php foreach ($block->getStores() as $store): ?>
+                <li>
+                    <?php if ($store->getCode() === $current): ?>
+                        <span aria-current="true"><?= $escaper->escapeHtml($store->getName()) ?></span>
+                    <?php else: ?>
+                        <a href="<?= $escaper->escapeUrl($block->getViewModel()->getTargetStoreRedirectUrl($store)) ?>">
+                            <?= $escaper->escapeHtml($store->getName()) ?>
+                        </a>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </details>
+<?php endif; ?>

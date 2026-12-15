@@ -1,0 +1,87 @@
+{
+ "category": {
+  "vi": "Quà Tết",
+  "en": "Tet Gifts",
+  "zh": "春节礼盒",
+  "fr": "Cadeaux du Têt"
+ },
+ "boxes": {
+  "GL-TET-CLEAN": {
+   "skus": [
+    "GL-REMOVER",
+    "GL-CLEANSER",
+    "GL-TONER"
+   ],
+   "name": {
+    "vi": "Hộp quà Tết Làm Sạch",
+    "en": "Tet Gift Box: Cleansing",
+    "zh": "春节礼盒·清洁",
+    "fr": "Coffret du Têt : Nettoyage"
+   },
+   "about": {
+    "vi": "Tẩy trang, sữa rửa mặt và nước cân bằng trong một hộp quà Tết đỏ vàng.",
+    "en": "Makeup remover, cleanser and toner in a red and gold Tet gift box.",
+    "zh": "卸妆、洁面和爽肤水，装入红金春节礼盒。",
+    "fr": "Démaquillant, nettoyant et lotion tonique dans un coffret du Têt rouge et or."
+   }
+  },
+  "GL-TET-HYDRATE": {
+   "skus": [
+    "GL-SERUM-HA",
+    "GL-CREAM"
+   ],
+   "name": {
+    "vi": "Hộp quà Tết Cấp Ẩm",
+    "en": "Tet Gift Box: Hydration",
+    "zh": "春节礼盒·补水",
+    "fr": "Coffret du Têt : Hydratation"
+   },
+   "about": {
+    "vi": "Tinh chất cấp ẩm và kem dưỡng ẩm trong một hộp quà Tết đỏ vàng.",
+    "en": "Hydrating serum and moisturizer in a red and gold Tet gift box.",
+    "zh": "保湿精华和保湿霜，装入红金春节礼盒。",
+    "fr": "Sérum hydratant et crème hydratante dans un coffret du Têt rouge et or."
+   }
+  },
+  "GL-TET-MAKEUP": {
+   "skus": [
+    "GL-MASCARA-BLACK",
+    "GL-LIPSTICK-CORAL"
+   ],
+   "name": {
+    "vi": "Hộp quà Tết Trang Điểm",
+    "en": "Tet Gift Box: Makeup",
+    "zh": "春节礼盒·彩妆",
+    "fr": "Coffret du Têt : Maquillage"
+   },
+   "about": {
+    "vi": "Mascara và son môi màu san hô cho ngày đầu xuân, trong hộp quà Tết đỏ vàng.",
+    "en": "Mascara and a coral lipstick for the first days of spring, in a red and gold Tet gift box.",
+    "zh": "睫毛膏和珊瑚色口红，装入红金春节礼盒，迎接新春。",
+    "fr": "Mascara et rouge à lèvres corail pour les premiers jours du printemps, dans un coffret rouge et or."
+   }
+  }
+ },
+ "pages": {
+  "vi": {
+   "title": "Lịch giao hàng dịp Tết",
+   "description": "Ngày đặt hàng cuối, thời gian nghỉ Tết và ngày GlowLab mở lại.",
+   "body": "<p>Để nhận hàng trước Tết Đinh Mùi 2027, bạn đặt hàng sớm theo lịch dưới đây.</p><ul><li><strong>Đơn đặt đến hết 3/2/2027</strong> (23 tháng Chạp): giao trước Tết.</li><li><strong>Nghỉ Tết:</strong> từ 5/2 đến 10/2/2027 (30 Tết đến mùng 5).</li><li><strong>Mở lại:</strong> 11/2/2027 (mùng 6). Đơn đặt trong kỳ nghỉ được xử lý từ ngày này.</li><li>Mã lì xì <strong>GLOWTET</strong> giảm 8% cho khách đã đăng nhập, mỗi khách một lần, đến hết 20/2/2027.</li></ul>"
+  },
+  "en": {
+   "title": "Tet delivery schedule",
+   "description": "Last order day, Tet closing dates and when GlowLab reopens.",
+   "body": "<p>To get your order before Lunar New Year 2027, order early using the schedule below.</p><ul><li><strong>Orders until 3 Feb 2027</strong>: delivered before Tet.</li><li><strong>Closed for Tet:</strong> 5 to 10 Feb 2027.</li><li><strong>Reopening:</strong> 11 Feb 2027. Orders placed during the break are processed from that day.</li><li>Lì xì code <strong>GLOWTET</strong>: 8% off for signed-in customers, once per customer, until 20 Feb 2027.</li></ul>"
+  },
+  "zh": {
+   "title": "春节配送时间",
+   "description": "最后下单日、春节休息日期以及 GlowLab 重新营业时间。",
+   "body": "<p>想在 2027 年春节前收到订单，请按下表提早下单。</p><ul><li><strong>2027年2月3日前的订单</strong>：春节前送达。</li><li><strong>春节休息：</strong>2027年2月5日至10日。</li><li><strong>恢复营业：</strong>2027年2月11日，休息期间的订单从当天起处理。</li><li>红包码 <strong>GLOWTET</strong>：已登录顾客立减 8%，每人一次，至 2027年2月20日。</li></ul>"
+  },
+  "fr": {
+   "title": "Calendrier de livraison du Têt",
+   "description": "Dernier jour de commande, fermeture pour le Têt et réouverture de GlowLab.",
+   "body": "<p>Pour recevoir votre commande avant le Nouvel An lunaire 2027, commandez tôt selon le calendrier ci-dessous.</p><ul><li><strong>Commandes jusqu’au 3 février 2027</strong> : livrées avant le Têt.</li><li><strong>Fermeture :</strong> du 5 au 10 février 2027.</li><li><strong>Réouverture :</strong> le 11 février 2027. Les commandes passées pendant la fermeture sont traitées à partir de cette date.</li><li>Code lì xì <strong>GLOWTET</strong> : 8 % de remise pour les clients connectés, une fois par client, jusqu’au 20 février 2027.</li></ul>"
+  }
+ }
+}

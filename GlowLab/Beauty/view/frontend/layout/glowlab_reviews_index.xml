@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <!-- Not cached: an approval has to show at once. -->
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.reviews" template="GlowLab_Beauty::reviews.phtml" cacheable="false">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">GlowLab\Beauty\ViewModel\ReviewsPage</argument>
+                    <argument name="extras" xsi:type="object">GlowLab\Beauty\ViewModel\ReviewExtras</argument>
+                </arguments>
+                <block class="Magento\Framework\View\Element\Template" name="glowlab.replies" as="replies" template="GlowLab_Beauty::review/replies.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">GlowLab\Beauty\ViewModel\ReviewReplies</argument>
+                </arguments>
+            </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="glowlab.scan.button" remove="true"/>
+        <referenceBlock name="glowlab.voucher" remove="true"/>
+        <referenceBlock name="glowlab.assistant" remove="true"/>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.rewards" before="-"
+                   template="GlowLab_Beauty::rewards.phtml" cacheable="false">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">GlowLab\Beauty\ViewModel\Rewards</argument>
+                    <argument name="tet" xsi:type="object">GlowLab\Beauty\Model\Tet\Settings</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

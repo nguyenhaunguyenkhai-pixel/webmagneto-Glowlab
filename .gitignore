@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Ảnh gốc và ảnh chụp màn hình dùng khi làm việc; ảnh sản phẩm dùng trên web đã nằm trong GlowLab/Beauty/media
+docs/anh-san-pham-drive/
+docs/anh-thu-dot15/
+# Không đưa khóa, mật khẩu hay cấu hình máy lên kho mã
+*.env
+auth.json
+env.php
