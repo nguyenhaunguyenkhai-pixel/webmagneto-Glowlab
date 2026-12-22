@@ -1,0 +1,23 @@
+<?php
+/**
+ * Settings for the storefront script: sale badges, copy buttons for codes, Buy now on the product page, search suggestions.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$config = [
+    'checkoutUrl' => $block->getUrl('checkout'),
+    'suggestUrl' => $block->getUrl('glowlab/search/suggest'),
+    'text' => [
+        'buyNow' => (string)__('Buy now'),
+        'copy' => (string)__('Copy code'),
+        'copied' => (string)__('Copied'),
+        'popular' => (string)__('Popular searches'),
+        'forYou' => (string)__('Suggested for you'),
+        'results' => (string)__('Products'),
+        'none' => (string)__('No product matches. Press Enter to search the whole shop.'),
+        'all' => (string)__('See all results'),
+    ],
+];
+?>
+<script type="text/x-magento-init"><?= /* @noEscape */ json_encode(['body' => ['GlowLab_Beauty/js/storefront' => $config]], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>

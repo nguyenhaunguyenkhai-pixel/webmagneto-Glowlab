@@ -1,0 +1,287 @@
+/* Đợt 29: sửa theo bản góp ý (giá gạch, menu đen, icon, chân trang, nút Mua ngay, tìm kiếm gợi ý...) */
+
+/* 1. Giá: giá giảm và giá gốc cùng một hàng, giá gốc gạch ngang, có nhãn phần trăm */
+body .price-box { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+body .price-box .old-price { order: 2; margin: 0; }
+body .price-box .old-price .price-label { display: none; }
+body .price-box .old-price .price, body .price-box .old-price .price-wrapper .price { color: var(--gl-muted); font-size: 13px; font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
+body .price-box .special-price { order: 1; margin: 0; }
+body .price-box .special-price .price-label { display: none; }
+body .price-box .special-price .price { color: var(--gl-accent-strong); font-weight: 700; }
+body .price-box .gl-off { order: 3; display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--gl-accent); color: var(--gl-on-accent); font-size: 11px; font-weight: 700; line-height: 1.6; }
+body .catalog-product-view .price-box .old-price .price { font-size: 16px; }
+body .catalog-product-view .price-box .special-price .price { font-size: 26px; }
+
+/* 3. Chữ trên thanh menu: màu đen cho dễ đọc */
+body .navigation .level0 > .level-top, body .navigation .level0 > .level-top:visited { color: #1F1A1B; font-weight: 600; }
+body .navigation .level0.active > .level-top, body .navigation .level0.has-active > .level-top,
+body .navigation .level0 > .level-top:hover { color: #000; }
+:root[data-theme="dark"] body .navigation .level0 > .level-top, :root[data-theme="dark"] body .navigation .level0 > .level-top:visited { color: #F5E9E6; }
+:root[data-theme="dark"] body .navigation .level0 > .level-top:hover { color: #fff; }
+
+/* 14. Bỏ chữ "hoặc" giữa Đăng nhập và Tạo tài khoản */
+body .page-header .header.panel > .header.links > li.authorization-link::after { content: none; display: none; }
+body .page-header .header.panel > .header.links > li { margin-left: 18px; }
+
+/* 13. Nút chuyển sáng tối */
+body button.gl-theme-toggle svg { display: block; }
+.gl-theme-toggle .gl-moon, :root[data-theme="dark"] .gl-theme-toggle .gl-sun { display: block; }
+.gl-theme-toggle .gl-sun, :root[data-theme="dark"] .gl-theme-toggle .gl-moon { display: none; }
+body button.gl-theme-toggle { color: var(--gl-heading); }
+body button.gl-theme-toggle .gl-sun { color: #E7A21B; }
+
+/* 2. Hoa mai thay đèn lồng */
+.gl-lanterns__a { right: 232px; width: 30px; }
+.gl-lanterns__b { right: 186px; width: 22px; }
+
+/* 25. Nút liên hệ bên cạnh: icon nét mảnh, kèm so sánh và yêu thích có số đếm */
+body .gl-contact .gl-contact__item { position: relative; font-size: 0; }
+body .gl-contact .gl-contact__item svg { display: block; }
+.gl-contact__sep { height: 1px; margin: 4px 8px !important; background: var(--gl-line); }
+body .gl-contact .gl-contact__mini { width: 36px; height: 36px; }
+.gl-contact__count { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #B3202E; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.gl-contact__count[hidden] { display: none; }
+body .gl-contact a.gl-contact__big { font-size: 22px; font-weight: 700; color: var(--gl-heading); text-decoration: none; }
+body .gl-contact a.gl-contact__cta { display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--gl-accent); color: var(--gl-on-accent); font-weight: 600; text-decoration: none; }
+body .gl-contact a.gl-contact__cta:hover { background: var(--gl-accent-strong); color: var(--gl-on-accent); }
+.gl-contact__more { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--gl-line); }
+/* So sánh: ẩn thanh chữ ở đầu trang, đã có icon ở thanh bên */
+body .page-header .compare.wrapper { display: none; }
+body .sidebar .block.block-compare { display: none; }
+
+/* 8. Chân trang bốn cột */
+body .page-footer { background: var(--gl-soft); }
+.gl-footer { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.4fr; gap: 28px 36px; padding-bottom: 8px; }
+.gl-footer h3 { text-transform: uppercase; letter-spacing: 1.4px; font-size: 12px !important; }
+.gl-footer li { margin-bottom: 9px; font-size: 14px; }
+.gl-footer ul a { color: var(--gl-text); text-decoration: none; }
+.gl-footer ul a:hover { color: var(--gl-accent); text-decoration: underline; }
+.gl-footer__intro p, .gl-footer__connect p { margin: 0 0 10px; font-size: 14px; color: var(--gl-muted); }
+.gl-footer__reach a { color: var(--gl-heading); font-weight: 600; text-decoration: none; }
+.gl-footer__social { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px !important; }
+.gl-footer__social li { margin: 0; }
+.gl-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; width: 100%; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--gl-line); font-size: 13px; color: var(--gl-muted); }
+@media (max-width: 1099px) { .gl-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gl-footer__intro, .gl-footer__connect { grid-column: 1 / -1; } }
+@media (max-width: 767px) { .gl-footer { grid-template-columns: 1fr 1fr; } }
+
+/* 18. Chữ chào Tết kiểu thư pháp */
+body .gl-tetbar strong, body .gl-tetfoot h3, .gl-tetnotice__title { font-family: "Dancing Script", "Playfair Display", cursive; font-weight: 700; letter-spacing: 0; }
+body .gl-tetbar strong { font-size: 24px; line-height: 1; }
+body .gl-tetfoot h3 { font-size: 30px; line-height: 1.15; }
+
+/* 19. Trang lịch giao hàng Tết: tiêu đề to hơn */
+body.cms-lich-giao-hang-tet .page-title, body[class*="lich-giao-hang-tet"] .page-title { font-size: 46px; line-height: 1.1; }
+@media (max-width: 767px) { body[class*="lich-giao-hang-tet"] .page-title { font-size: 34px; } }
+
+/* 4. Nút Mua ngay */
+body .product-item-actions .actions-primary { display: flex; flex-direction: column; gap: 8px; }
+body .product-item-actions .actions-primary form { margin: 0; }
+body .products-grid .action.tocart { width: 100%; box-sizing: border-box; margin: 0; background: transparent; color: var(--gl-accent-strong); border: 1.5px solid var(--gl-accent); box-shadow: none; }
+body .products-grid .action.tocart:hover { background: var(--gl-blush); color: var(--gl-accent-strong); }
+body .action.gl-buynow, body a.action.gl-buynow, body a.action.gl-buynow:visited {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 40px; margin: 0; padding: 0 16px;
+    border: 1.5px solid var(--gl-accent); border-radius: 999px; background: var(--gl-accent); color: var(--gl-on-accent); font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: none;
+}
+body .action.gl-buynow:hover, body a.action.gl-buynow:hover { background: var(--gl-accent-strong); border-color: var(--gl-accent-strong); color: var(--gl-on-accent); }
+body .action.gl-buynow--page { width: auto; min-width: 180px; margin-left: 10px; min-height: 48px; font-size: 16px; }
+body .box-tocart .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+body .box-tocart .actions .action.gl-buynow--page { margin-left: 0; }
+@media (max-width: 767px) { body .box-tocart .actions .action { flex: 1 1 100%; } }
+
+/* 17. Mô tả ngắn */
+.gl-short { margin: 6px 0 8px; font-size: 13px; line-height: 1.5; color: var(--gl-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+body .product.attribute.overview { margin: 8px 0 14px; color: var(--gl-muted); font-size: 15px; line-height: 1.6; }
+
+/* 16. Nút sao chép mã */
+.gl-copywrap { position: relative; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+body button.gl-copy, body .gl-copy {
+    display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; min-width: 24px; margin: 0; padding: 0;
+    border: 1px solid currentColor; border-radius: 7px; background: transparent; color: inherit; line-height: 1; cursor: pointer; box-shadow: none; opacity: .85;
+}
+body button.gl-copy:hover, body .gl-copy:hover, body .gl-copy:focus-visible { opacity: 1; background: rgba(255, 255, 255, .22); color: inherit; }
+body .gl-copy.is-done { background: #2E7D4F; border-color: #2E7D4F; color: #fff; opacity: 1; }
+.gl-copywrap[data-copied]::after { content: attr(data-copied); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 3px 9px; border-radius: 7px; background: #1F1A1B; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0; white-space: nowrap; pointer-events: none; }
+
+/* 9. Gợi ý khi bấm vào ô tìm kiếm */
+body .block-search { position: relative; }
+body .minisearch .search-autocomplete { display: none !important; }
+.gl-suggest { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 8px); min-width: 340px; max-height: 70vh; overflow: auto; padding: 14px 16px 12px; box-sizing: border-box; background: var(--gl-surface); color: var(--gl-text); border: 1px solid var(--gl-line); border-radius: 18px; box-shadow: 0 18px 44px rgba(0, 0, 0, .2); }
+.gl-suggest[hidden] { display: none; }
+.gl-suggest__title { margin: 4px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gl-muted); }
+.gl-suggest__words { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.gl-suggest__words li { margin: 0; }
+body .gl-suggest__words a { display: inline-block; padding: 5px 12px; border: 1px solid var(--gl-line); border-radius: 999px; font-size: 13px; color: var(--gl-text); text-decoration: none; }
+body .gl-suggest__words a:hover { border-color: var(--gl-accent); color: var(--gl-accent); }
+.gl-suggest__items { margin: 0; padding: 0; list-style: none; }
+.gl-suggest__items li { margin: 0; }
+body .gl-suggest__items a { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 7px 6px; border-radius: 12px; color: var(--gl-text); text-decoration: none; }
+body .gl-suggest__items a:hover { background: var(--gl-soft); }
+.gl-suggest__items img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: var(--gl-soft); }
+.gl-suggest__name { font-size: 14px; line-height: 1.35; }
+.gl-suggest__price { font-size: 13px; font-weight: 700; color: var(--gl-accent-strong); white-space: nowrap; }
+.gl-suggest__none { margin: 4px 0 8px; font-size: 14px; color: var(--gl-muted); }
+.gl-suggest__all { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--gl-line); text-align: right; font-size: 14px; }
+@media (max-width: 767px) { .gl-suggest { min-width: 0; position: fixed; left: 8px; right: 8px; top: 120px; } }
+
+/* 10. Trang Liên hệ: các nút nhắn Zalo, gọi, email */
+.gl-channels { margin: 0 0 24px; }
+.gl-channels__intro { margin: 0 0 16px; color: var(--gl-muted); }
+.gl-channels__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.gl-channel { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; padding: 20px; border: 1px solid var(--gl-line); border-radius: 18px; background: var(--gl-surface); }
+.gl-channel__icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: var(--gl-blush); color: var(--gl-accent-strong); }
+.gl-channel strong { font-size: 17px; color: var(--gl-heading); }
+.gl-channel__text { flex: 1; font-size: 14px; color: var(--gl-muted); word-break: break-word; }
+body a.gl-channel__button, body a.gl-channel__button:visited { display: inline-block; margin-top: 8px; padding: 9px 22px; border-radius: 999px; background: var(--gl-accent); color: var(--gl-on-accent); font-weight: 600; text-decoration: none; }
+body a.gl-channel__button:hover { background: var(--gl-accent-strong); color: var(--gl-on-accent); }
+body .gl-channel--zalo .gl-channel__icon { background: #E6F1FF; color: #0068FF; }
+body a.gl-channel--zalo .gl-channel__button, body .gl-channel--zalo a.gl-channel__button { background: #0068FF; }
+body .gl-channel--zalo a.gl-channel__button:hover { background: #0054CC; }
+.gl-channels__address { margin: 16px 0 0; font-size: 14px; color: var(--gl-muted); }
+body .gl-channels__form { margin: 28px 0 0; font-size: 24px; }
+@media (max-width: 767px) { .gl-channels__list { grid-template-columns: 1fr; } }
+
+/* Trang chữ (câu hỏi thường gặp, chính sách) */
+.gl-doc { max-width: 860px; margin: 0 auto; }
+.gl-doc__intro { margin: 0 0 24px; font-size: 17px; line-height: 1.7; color: var(--gl-muted); }
+.gl-doc section { margin: 0 0 28px; }
+body .gl-doc h2 { margin: 0 0 12px; font-size: 24px; }
+.gl-doc ul { margin: 0; padding-left: 22px; }
+.gl-doc li { margin: 0 0 8px; line-height: 1.65; }
+.gl-doc p { line-height: 1.7; }
+.gl-doc__date, .gl-doc__more { margin-top: 28px; font-size: 14px; color: var(--gl-muted); }
+.gl-faq details { margin: 0 0 8px; border: 1px solid var(--gl-line); border-radius: 14px; background: var(--gl-surface); }
+.gl-faq summary { cursor: pointer; padding: 14px 18px; font-weight: 600; color: var(--gl-heading); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.gl-faq summary::-webkit-details-marker { display: none; }
+.gl-faq summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; color: var(--gl-accent); }
+.gl-faq details[open] summary::after { content: "\2212"; }
+.gl-faq details[open] summary { border-bottom: 1px solid var(--gl-line); }
+.gl-faq details p { margin: 0; padding: 14px 18px 16px; }
+
+/* 6. Trang Sự kiện: mỗi sự kiện có ảnh */
+.gl-events { max-width: 980px; }
+.gl-events li { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 6px 24px; padding: 14px; align-items: start; }
+.gl-events__img { grid-row: 1 / 3; width: 100%; height: 100%; max-height: 200px; border-radius: 12px; object-fit: cover; background: var(--gl-soft); }
+.gl-events time { flex: none; align-self: end; padding-top: 6px; }
+.gl-events li > div { align-self: start; }
+@media (max-width: 767px) { .gl-events li { grid-template-columns: 1fr; } .gl-events__img { grid-row: auto; max-height: 180px; } }
+
+/* 5. Chỉ còn 3 danh mục ở trang chủ */
+.gl-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 767px) { .gl-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 20. Banner thông báo đặt trước Tết (trang Lịch giao hàng) */
+.gl-tetnotice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin: 0 0 26px; padding: 22px 32px; border-radius: 18px; background: linear-gradient(90deg, #8E1822, #B3202E 55%, #8E1822); color: #FFF1CC; box-shadow: inset 0 0 0 1px rgba(255, 217, 122, .4); }
+.gl-tetnotice__title { margin: 0; font-family: "Dancing Script", "Playfair Display", cursive; font-weight: 700; font-size: 34px; line-height: 1.1; color: #FFD97A; }
+.gl-tetnotice__line { margin: 4px 0 0; font-size: 17px; font-weight: 600; }
+.gl-tetnotice .gl-countdown { color: #FFF1CC; }
+.gl-tetnotice .gl-countdown b { background: rgba(255, 241, 204, .16); color: #FFE9B8; }
+.gl-tetnotice .gl-countdown small, .gl-tetnotice .gl-countdown__label { color: #FFE9B8; }
+body a.gl-tetnotice__cta, body a.gl-tetnotice__cta:visited { padding: 10px 24px; border-radius: 999px; background: #FFD97A; color: #7A1019; font-weight: 700; text-decoration: none; }
+body a.gl-tetnotice__cta:hover { background: #FFE9B8; color: #7A1019; }
+@media (max-width: 767px) { .gl-tetnotice { padding: 18px; } .gl-tetnotice__title { font-size: 28px; } }
+
+/* Điểm thưởng: trò chơi mỗi ngày, vòng quay, mời bạn */
+.gl-contact__dot { position: absolute; top: -3px; right: -3px; width: 11px; height: 11px; border-radius: 50%; background: #E0262E; box-shadow: 0 0 0 2px var(--gl-surface); }
+.gl-contact__dot[hidden] { display: none; }
+.gl-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 0 0 30px; }
+.gl-game { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; border: 1px solid var(--gl-line); border-radius: 18px; background: var(--gl-surface); }
+body .gl-game h3 { margin: 0; font-size: 20px; color: var(--gl-heading); font-family: var(--gl-font-head); font-weight: 500; }
+.gl-game p { margin: 0; font-size: 14px; color: var(--gl-muted); }
+.gl-game form { margin-top: auto; }
+.gl-game__note { min-height: 20px; font-weight: 600; color: #2E7D4F !important; }
+.gl-game__note.is-bad { color: #B3202E !important; }
+.gl-streak { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100%; margin: 4px 0; padding: 0; list-style: none; }
+.gl-streak li { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0; padding: 8px 0; border: 1px dashed var(--gl-line); border-radius: 12px; font-size: 11px; color: var(--gl-muted); }
+.gl-streak li b { font-size: 13px; color: var(--gl-heading); }
+.gl-streak li.is-done { border: 1px solid var(--gl-accent); background: var(--gl-accent); color: var(--gl-on-accent); }
+.gl-streak li.is-done b { color: var(--gl-on-accent); }
+.gl-streak li.is-bonus:not(.is-done) { border-color: #D9A93B; background: #FFF4D6; }
+:root[data-theme="dark"] .gl-streak li.is-bonus:not(.is-done) { background: #4A3A1A; }
+.gl-wheel { position: relative; align-self: center; width: 230px; height: 230px; margin: 6px 0; }
+.gl-wheel__disc { position: relative; width: 100%; height: 100%; border-radius: 50%; border: 6px solid var(--gl-accent); box-sizing: border-box; box-shadow: 0 8px 22px rgba(120, 40, 60, .22); transform: rotate(0deg); }
+.gl-wheel__label { position: absolute; inset: 0; display: flex; justify-content: center; padding-top: 13%; transform-origin: 50% 50%; pointer-events: none; }
+.gl-wheel__label b { font-size: 17px; color: #6B2B3A; }
+.gl-wheel__pointer { position: absolute; z-index: 2; top: -10px; left: 50%; width: 0; height: 0; margin-left: -11px; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 22px solid #B3202E; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+.gl-invite { display: flex; gap: 8px; width: 100%; }
+.gl-invite input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--gl-line); border-radius: 999px; background: var(--gl-soft); color: var(--gl-text); font-size: 13px; }
+.gl-invite__stats { font-size: 13px !important; }
+@media (prefers-reduced-motion: reduce) { .gl-wheel__disc { transition: none !important; } }
+
+/* Chatbot tự trả lời */
+.gl-bot { position: fixed; right: 20px; bottom: 20px; z-index: 91; }
+body .gl-bot .gl-bot__launch { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--gl-accent); color: var(--gl-on-accent); box-shadow: 0 8px 22px rgba(120, 40, 60, .35); cursor: pointer; transition: transform .2s; }
+body .gl-bot .gl-bot__launch:hover { transform: scale(1.06); background: var(--gl-accent-strong); }
+.gl-bot.is-open .gl-bot__launch { display: none; }
+.gl-bot__panel { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; width: 360px; max-width: calc(100vw - 24px); height: 520px; max-height: calc(100vh - 40px); background: var(--gl-surface); color: var(--gl-text); border: 1px solid var(--gl-line); border-radius: 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, .28); overflow: hidden; text-align: left; }
+.gl-bot__panel[hidden] { display: none; }
+.gl-bot__head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--gl-accent); color: var(--gl-on-accent); }
+.gl-bot__head div { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+.gl-bot__head small { opacity: .85; font-size: 12px; }
+.gl-bot__avatar { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .22); font-family: var(--gl-font-head); font-size: 18px; font-weight: 700; }
+body .gl-bot .gl-bot__head button { width: 32px; height: 32px; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: none; }
+.gl-bot__log { flex: 1; overflow: auto; padding: 14px; background: var(--gl-soft); }
+.gl-bot__msg { max-width: 88%; margin: 0 0 10px; padding: 10px 13px; border-radius: 16px 16px 16px 4px; background: var(--gl-surface); border: 1px solid var(--gl-line); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.gl-bot__msg p { margin: 0; }
+.gl-bot__msg--user { margin-left: auto; border-radius: 16px 16px 4px 16px; background: var(--gl-accent); border-color: var(--gl-accent); color: var(--gl-on-accent); }
+.gl-bot__msg.is-wait { opacity: .6; font-style: italic; }
+body .gl-bot a.gl-bot__link { display: inline-block; margin: 8px 6px 0 0; padding: 5px 12px; border: 1px solid var(--gl-accent); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--gl-accent-strong); text-decoration: none; }
+body .gl-bot a.gl-bot__link:hover { background: var(--gl-accent); color: var(--gl-on-accent); }
+body .gl-bot a.gl-bot__product { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 6px; border: 1px solid var(--gl-line); border-radius: 12px; color: var(--gl-text); text-decoration: none; }
+.gl-bot__product img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+.gl-bot__product b, .gl-bot__product small { display: block; font-size: 13px; }
+.gl-bot__product small { color: var(--gl-accent-strong); font-weight: 700; }
+.gl-bot__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+body .gl-bot button.gl-bot__chip { margin: 0; padding: 6px 13px; border: 1px solid var(--gl-accent); border-radius: 999px; background: var(--gl-surface); color: var(--gl-accent-strong); font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: none; }
+body .gl-bot button.gl-bot__chip:hover { background: var(--gl-accent); color: var(--gl-on-accent); }
+.gl-bot__form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--gl-line); background: var(--gl-surface); }
+.gl-bot__form input { flex: 1; min-width: 0; height: 40px; padding: 0 14px; border: 1px solid var(--gl-line); border-radius: 999px; background: var(--gl-soft); color: var(--gl-text); }
+.gl-bot__form .action { height: 40px; margin: 0; padding: 0 18px; }
+@media (max-width: 767px) {
+    .gl-bot { right: 12px; bottom: 12px; }
+    .gl-bot__panel { position: fixed; right: 8px; bottom: 8px; left: 8px; width: auto; max-width: none; height: min(560px, calc(100vh - 16px)); }
+    body a.gl-scan-fab, body a.gl-scan-fab:visited { bottom: 84px; }
+}
+
+/* Chỉnh sau khi xem thử */
+.gl-lanterns__a { right: 330px; width: 30px; }
+.gl-lanterns__b { right: 288px; width: 22px; }
+html body .products-grid .product-item-info .action.tocart.primary { background: transparent; color: var(--gl-accent-strong); border: 1.5px solid var(--gl-accent); box-shadow: none; text-shadow: none; }
+html body .products-grid .product-item-info .action.tocart.primary:hover { background: var(--gl-blush); }
+html body .products-grid .product-item-info .action.tocart.primary span { color: inherit; }
+html body .products-grid .product-item-info .action.gl-buynow { min-height: 42px; }
+.gl-footer { grid-template-columns: 1.5fr 1.15fr 1.1fr 1.1fr 1.5fr; }
+body .price-box .gl-off { white-space: nowrap; }
+html body .gl-channels a.gl-channel__button, html body .gl-channels a.gl-channel__button:visited, html body .gl-channels a.gl-channel__button:hover { color: #fff; text-decoration: none; }
+html body .gl-channels a.gl-channel__button:hover { filter: brightness(1.1); }
+.gl-invite { flex-direction: column; }
+html body .gl-invite input { width: 100%; box-sizing: border-box; }
+html body .gl-invite .action.primary { align-self: flex-start; white-space: nowrap; }
+html body .price-box .old-price .price-label, html body .price-box .special-price .price-label { display: none !important; }
+html body .price-box .old-price .price-container, html body .price-box .old-price .price-wrapper { display: inline; }
+html body .box-tocart .action.gl-buynow--page, html body .box-tocart .action.gl-buynow--page:hover {
+    background: var(--gl-accent); border: 1.5px solid var(--gl-accent); color: var(--gl-on-accent); box-shadow: none;
+}
+html body .box-tocart .action.gl-buynow--page:hover { background: var(--gl-accent-strong); border-color: var(--gl-accent-strong); }
+html body .box-tocart .action.tocart.primary { background: transparent; color: var(--gl-accent-strong); border: 1.5px solid var(--gl-accent); box-shadow: none; }
+html body .box-tocart .action.tocart.primary:hover { background: var(--gl-blush); }
+html body .box-tocart .actions button.action.gl-buynow--page { background: var(--gl-accent) !important; border: 1.5px solid var(--gl-accent) !important; color: var(--gl-on-accent) !important; }
+html body .box-tocart .actions button.action.gl-buynow--page:hover { background: var(--gl-accent-strong) !important; border-color: var(--gl-accent-strong) !important; }
+html body .gl-buynow-form button.action.gl-buynow, html body a.action.gl-buynow { background: var(--gl-accent) !important; border-color: var(--gl-accent) !important; color: var(--gl-on-accent) !important; }
+@media (max-width: 767px) {
+    .gl-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+    .gl-footer nav:nth-of-type(3) { grid-column: 1 / -1; }
+    .gl-footer li a { overflow-wrap: anywhere; }
+}
+/* Thanh Tết trên điện thoại: giữ lại mã lì xì dù ẩn dòng chữ đầu */
+html body .gl-tetbar p .gl-copywrap { display: inline-flex !important; }
+
+/* Lồng đèn màu nước (ảnh do chủ cửa hàng cung cấp), tách riêng từng đèn, nằm gọn trong hàng đầu trang */
+/* Lồng đèn nằm trong hàng đầu trang, ngay trước nút ngôn ngữ (cách mép phải cố định 150px);
+   ô tìm kiếm chừa sẵn chỗ để đèn không che nút nào. */
+body.gl-tet .header.content > .gl-lanterns { top: -4px; right: 0; left: auto; width: 100%; max-width: none; }
+.gl-lanterns__a { right: 158px; width: 118px; }
+@media (min-width: 1100px) {
+    body.gl-tet:not(.checkout-index-index) .header.content > .block-search { margin-right: 136px; }
+}
+.gl-lanterns__b { display: none; }
+.gl-lanterns__a img { display: block; width: 100%; height: auto; }

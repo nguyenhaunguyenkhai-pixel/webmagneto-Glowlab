@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.tet-notfound" before="-"
+                   template="GlowLab_Beauty::tet-notfound.phtml">
+                <arguments>
+                    <argument name="tet" xsi:type="object">GlowLab\Beauty\Model\Tet\Settings</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.notfound" after="glowlab.tet-notfound"
+                   template="GlowLab_Beauty::notfound.phtml">
+                <arguments>
+                    <argument name="tet" xsi:type="object">GlowLab\Beauty\Model\Tet\Settings</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.notfound.suggest" after="-"
+                   template="GlowLab_Beauty::suggest-grid.phtml">
+                <arguments>
+                    <argument name="featured" xsi:type="object">GlowLab\Beauty\ViewModel\Featured</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

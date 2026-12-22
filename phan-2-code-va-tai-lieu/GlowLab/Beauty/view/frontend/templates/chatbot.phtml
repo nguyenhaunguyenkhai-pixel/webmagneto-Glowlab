@@ -1,0 +1,46 @@
+<?php
+/**
+ * Built-in chatbot. It answers from the shop's own facts, so it needs no key.
+ * It stands aside when the AI assistant (which needs an API key) is switched on.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+if ($block->getData('settings')->isAvailable()) {
+    return;
+}
+$chips = $block->getData('brain')->chips();
+$config = [
+    'url' => $block->getUrl('glowlab/chatbot/reply'),
+    'chips' => $chips,
+    'text' => [
+        'greeting' => (string)__('Hello! I am the GlowLab assistant. Pick a topic or type your question.'),
+        'you' => (string)__('You'),
+        'bot' => (string)__('GlowLab assistant'),
+        'wait' => (string)__('Thinking…'),
+        'failed' => (string)__('Something went wrong. Please try again.'),
+    ],
+];
+$label = $escaper->escapeHtmlAttr((string)__('GlowLab assistant'));
+?>
+<div class="gl-bot" id="gl-bot" data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode(['GlowLab_Beauty/js/chatbot' => $config], JSON_UNESCAPED_UNICODE)) ?>'>
+    <button type="button" class="gl-bot__launch" data-role="launch" aria-expanded="false" aria-controls="gl-bot-panel"
+            aria-label="<?= $label ?>" title="<?= $label ?>">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><circle cx="8.5" cy="11" r=".9" fill="currentColor"/><circle cx="12" cy="11" r=".9" fill="currentColor"/><circle cx="15.5" cy="11" r=".9" fill="currentColor"/>
+        </svg>
+    </button>
+    <section class="gl-bot__panel" id="gl-bot-panel" role="dialog" aria-label="<?= $label ?>" hidden>
+        <header class="gl-bot__head">
+            <span class="gl-bot__avatar" aria-hidden="true">G</span>
+            <div><strong><?= $escaper->escapeHtml(__('GlowLab assistant')) ?></strong><small><?= $escaper->escapeHtml(__('Usually answers instantly')) ?></small></div>
+            <button type="button" data-role="close" aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&times;</button>
+        </header>
+        <div class="gl-bot__log" data-role="log" aria-live="polite"></div>
+        <form class="gl-bot__form" data-role="form" autocomplete="off">
+            <input type="text" maxlength="200" data-role="input" aria-label="<?= $escaper->escapeHtmlAttr(__('Your question')) ?>"
+                   placeholder="<?= $escaper->escapeHtmlAttr(__('Your question')) ?>">
+            <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Send')) ?></span></button>
+        </form>
+    </section>
+</div>

@@ -1,0 +1,28 @@
+<?php
+/**
+ * Empty cart: a calm picture, a way back to the shop and a few products to start with.
+ *
+ * @var \Magento\Checkout\Block\Cart $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<div class="cart-empty gl-empty">
+    <?= $block->getChildHtml('checkout_cart_empty_widget') ?>
+    <img class="gl-empty__art" src="<?= $escaper->escapeUrl($block->getViewFileUrl('GlowLab_Beauty::images/empty-podium.jpg')) ?>"
+         width="480" height="360" alt="">
+    <h2 class="gl-empty__title"><?= $escaper->escapeHtml(__('Your cart is waiting for something lovely')) ?></h2>
+    <p><?= $escaper->escapeHtml(__('You have no items in your shopping cart.')) ?></p>
+    <a class="gl-button" href="<?= $escaper->escapeUrl($block->getContinueShoppingUrl()) ?>"><?= $escaper->escapeHtml(__('Continue Shopping')) ?></a>
+    <?= $block->getChildHtml('shopping.cart.table.after') ?>
+</div>
+<?= $block->getLayout()->createBlock(\Magento\Framework\View\Element\Template::class)
+    ->setTemplate('GlowLab_Beauty::suggest-grid.phtml')
+    ->setData('featured', $block->getData('featured'))
+    ->toHtml() ?>
+<script type="text/x-magento-init">
+{
+    "*": {
+        "Magento_Checkout/js/empty-cart": {}
+    }
+}
+</script>

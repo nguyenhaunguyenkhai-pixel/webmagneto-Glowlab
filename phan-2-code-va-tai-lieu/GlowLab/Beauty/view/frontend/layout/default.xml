@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="GlowLab_Beauty::css/glowlab.css"/>
+    </head>
+    <body>
+        <referenceBlock name="header.links">
+            <block class="Magento\Framework\View\Element\Html\Link" name="glowlab.routine.link">
+                <arguments>
+                    <argument name="label" xsi:type="string" translate="true">Routine Finder</argument>
+                    <argument name="path" xsi:type="string">glowlab/routine</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceBlock name="minicart">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="minicart_content" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="promotion" xsi:type="array">
+                                    <item name="component" xsi:type="string">uiComponent</item>
+                                    <item name="displayArea" xsi:type="string">promotion</item>
+                                    <item name="children" xsi:type="array">
+                                        <item name="glowlab.milestone" xsi:type="array">
+                                            <item name="component" xsi:type="string">GlowLab_Beauty/js/milestone-bar</item>
+                                        </item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="after.body.start">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.public.notice" before="-"
+                   template="GlowLab_Beauty::public-notice.phtml" ifconfig="glowlab/public/notice"/>
+        </referenceContainer>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.qty" template="GlowLab_Beauty::qty.phtml"/>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.extras" template="GlowLab_Beauty::extras.phtml"/>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.assistant" template="GlowLab_Beauty::assistant.phtml">
+                <arguments>
+                    <argument name="settings" xsi:type="object">GlowLab\Beauty\Model\Assistant\Settings</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.chatbot" template="GlowLab_Beauty::chatbot.phtml">
+                <arguments>
+                    <argument name="settings" xsi:type="object">GlowLab\Beauty\Model\Assistant\Settings</argument>
+                    <argument name="brain" xsi:type="object">GlowLab\Beauty\Model\Chatbot\Brain</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.voucher" template="GlowLab_Beauty::voucher-popup.phtml">
+                <arguments>
+                    <argument name="tet" xsi:type="object">GlowLab\Beauty\Model\Tet\Settings</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.scan.button" template="GlowLab_Beauty::scan-button.phtml">
+                <arguments>
+                    <argument name="settings" xsi:type="object">GlowLab\Beauty\Model\Assistant\Settings</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

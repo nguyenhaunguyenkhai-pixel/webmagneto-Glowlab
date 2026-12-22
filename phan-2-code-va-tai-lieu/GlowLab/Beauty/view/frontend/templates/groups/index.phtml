@@ -1,0 +1,80 @@
+<?php
+/**
+ * Benefits by customer group: the visitor's group, all five groups and the sales calendar.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \GlowLab\Beauty\ViewModel\Groups $vm */
+$vm = $block->getData('groups');
+$current = $vm->code();
+$mine = $vm->current();
+$audience = $vm->audience();
+$order = ['NOT LOGGED IN', 'Member', 'VIP', 'Spa Partner', 'Student'];
+?>
+<section class="gl-groups">
+    <header class="gl-groups__head">
+        <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Member benefits')) ?></p>
+        <h1><?= $escaper->escapeHtml(__('Benefits by customer group')) ?></h1>
+        <p><?= $escaper->escapeHtml(__('Each customer group has its own prices and programs. Prices for your group are applied automatically when you are signed in.')) ?></p>
+    </header>
+
+    <div class="gl-groups__mine">
+        <p class="gl-groups__label"><?= $escaper->escapeHtml(__('Your group')) ?></p>
+        <h2><?= $escaper->escapeHtml(__($mine['name'])) ?></h2>
+        <ul>
+            <?php foreach ($mine['perks'] as $perk): ?>
+                <li><?= $escaper->escapeHtml(__($perk)) ?></li>
+            <?php endforeach; ?>
+        </ul>
+        <?php if ($vm->isGuest()): ?>
+            <p class="gl-groups__cta">
+                <a class="action primary" href="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>"><?= $escaper->escapeHtml(__('Create an account')) ?></a>
+                <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"><?= $escaper->escapeHtml(__('Sign in')) ?></a>
+            </p>
+        <?php endif; ?>
+    </div>
+
+    <div class="gl-groups__grid">
+        <?php foreach ($order as $code): $group = $vm->groups()[$code]; ?>
+            <article class="gl-groups__card<?= $code === $current ? ' is-current' : '' ?>">
+                <?php if ($code === $current): ?>
+                    <span class="gl-groups__you"><?= $escaper->escapeHtml(__('You are here')) ?></span>
+                <?php endif; ?>
+                <h3><?= $escaper->escapeHtml(__($group['name'])) ?></h3>
+                <p class="gl-groups__who"><?= $escaper->escapeHtml(__($group['who'])) ?></p>
+                <p class="gl-groups__join"><strong><?= $escaper->escapeHtml(__('How to join')) ?>:</strong> <?= $escaper->escapeHtml(__($group['join'])) ?></p>
+                <ul>
+                    <?php foreach ($group['perks'] as $perk): ?>
+                        <li><?= $escaper->escapeHtml(__($perk)) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </article>
+        <?php endforeach; ?>
+    </div>
+
+    <div class="gl-groups__sales">
+        <h2><?= $escaper->escapeHtml(__('Sales calendar')) ?></h2>
+        <p><?= $escaper->escapeHtml(__('VIP customers enter every sale 2 days before other members. Guests see regular prices: sign in to get the sale price.')) ?></p>
+        <ol>
+            <?php foreach ($vm->calendar() as $sale): ?>
+                <?php $mineWindow = $audience ? $sale[$audience] : null; $state = $mineWindow ? $vm->state($mineWindow) : null; ?>
+                <li class="gl-groups__sale<?= $state === 'running' ? ' is-on' : '' ?>">
+                    <h3><?= $escaper->escapeHtml(__($sale['title'])) ?>
+                        <?php if ($state === 'running'): ?>
+                            <span class="gl-groups__badge"><?= $escaper->escapeHtml(__('On now for you')) ?></span>
+                        <?php endif; ?>
+                    </h3>
+                    <p><strong>VIP</strong> −<?= (int)$sale['vip']['percent'] ?>% · <?= $escaper->escapeHtml($vm->day($sale['vip']['from'])) ?> – <?= $escaper->escapeHtml($vm->day($sale['vip']['to'])) ?></p>
+                    <p><strong><?= $escaper->escapeHtml(__('Members, students, spa partners')) ?></strong> −<?= (int)$sale['members']['percent'] ?>% · <?= $escaper->escapeHtml($vm->day($sale['members']['from'])) ?> – <?= $escaper->escapeHtml($vm->day($sale['members']['to'])) ?></p>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+    </div>
+
+    <aside class="gl-groups__note">
+        <p><?= $escaper->escapeHtml(__('Discounts do not add up: you always get the lowest of the regular sale price, your group price and the sale price for your group.')) ?></p>
+        <p><?= $escaper->escapeHtml(__('Silver and Gold are reward point tiers, not customer groups. Reaching Gold moves you into the VIP group.')) ?>
+            <a href="<?= $escaper->escapeUrl($block->getUrl('glowlab/points')) ?>"><?= $escaper->escapeHtml(__('Points and rewards')) ?></a></p>
+    </aside>
+</section>

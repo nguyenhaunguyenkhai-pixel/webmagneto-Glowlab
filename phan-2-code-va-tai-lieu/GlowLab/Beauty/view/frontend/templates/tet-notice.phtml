@@ -1,0 +1,31 @@
+<?php
+/**
+ * Banner at the top of the Tet delivery schedule page: the order deadline, with a countdown.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tet = $block->getData('tet');
+if ($block->getData("page")->identifier() !== $tet::SCHEDULE_PAGE) {
+    return;
+}
+$deadline = $tet->getLastOrderTimestamp();
+?>
+<section class="gl-tetnotice" aria-label="<?= $escaper->escapeHtmlAttr(__('Order before Tet')) ?>">
+    <div class="gl-tetnotice__text">
+        <p class="gl-tetnotice__title"><?= $escaper->escapeHtml(__('Happy New Year 2027')) ?></p>
+        <p class="gl-tetnotice__line"><?= $escaper->escapeHtml(__('Order by %1 to get it before Tet.', $tet->getDate('last_order'))) ?></p>
+    </div>
+    <?php if ($deadline > time()): ?>
+        <div class="gl-countdown gl-tetnotice__count"
+             data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode(['GlowLab_Beauty/js/countdown' => ['end' => $deadline]])) ?>'>
+            <span class="gl-countdown__label"><?= $escaper->escapeHtml(__('Time left to order before Tet')) ?></span>
+            <span class="gl-countdown__units">
+                <?php foreach (['d' => __('days'), 'h' => __('hours'), 'm' => __('min'), 's' => __('sec')] as $unit => $label): ?>
+                    <span><b data-unit="<?= $escaper->escapeHtmlAttr($unit) ?>">--</b><small><?= $escaper->escapeHtml($label) ?></small></span>
+                <?php endforeach; ?>
+            </span>
+        </div>
+    <?php endif; ?>
+    <a class="gl-tetnotice__cta" href="<?= $escaper->escapeUrl($block->getUrl('', ['_direct' => $tet::GIFT_CATEGORY . '.html'])) ?>"><?= $escaper->escapeHtml(__('Choose Tet gifts')) ?></a>
+</section>

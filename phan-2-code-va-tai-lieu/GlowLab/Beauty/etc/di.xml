@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Keep the key out of configuration dumps. -->
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="glowlab/assistant/api_key" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="glowlab_seed" xsi:type="object">GlowLab\Beauty\Console\Command\SeedCommand</item>
+                <item name="glowlab_images" xsi:type="object">GlowLab\Beauty\Console\Command\ImagesCommand</item>
+                <item name="glowlab_coursework" xsi:type="object">GlowLab\Beauty\Console\Command\CourseworkCommand</item>
+                <item name="glowlab_tet" xsi:type="object">GlowLab\Beauty\Console\Command\TetCommand</item>
+                <item name="glowlab_remind" xsi:type="object">GlowLab\Beauty\Console\Command\RemindCommand</item>
+                <item name="glowlab_abandoned_cart" xsi:type="object">GlowLab\Beauty\Console\Command\AbandonedCartCommand</item>
+                <item name="glowlab_vietnamize" xsi:type="object">GlowLab\Beauty\Console\Command\VietnamizeCommand</item>
+                <item name="glowlab_groups" xsi:type="object">GlowLab\Beauty\Console\Command\GroupsCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Directory\Model\Currency">
+        <plugin name="glowlab_vnd_precision" type="GlowLab\Beauty\Plugin\VndPrecision"/>
+    </type>
+    <type name="Magento\Framework\Locale\Format">
+        <plugin name="glowlab_vnd_precision_js" type="GlowLab\Beauty\Plugin\VndPrecision"/>
+    </type>
+    <type name="Magento\Checkout\Block\Checkout\LayoutProcessor">
+        <plugin name="glowlab_vietnam_address" type="GlowLab\Beauty\Plugin\VietnamAddress"/>
+    </type>
+    <type name="Magento\Paypal\Model\Bml">
+        <plugin name="glowlab_no_pay_later" type="GlowLab\Beauty\Plugin\NoPayLater"/>
+    </type>
+    <type name="Magento\SalesRule\Model\Utility">
+        <plugin name="glowlab_milestone_discount" type="GlowLab\Beauty\Plugin\MilestoneDiscount"/>
+    </type>
+    <type name="Magento\SalesRule\Model\Rule\Action\Discount\CartFixed">
+        <plugin name="glowlab_milestone_amount" type="GlowLab\Beauty\Plugin\MilestoneDiscount"/>
+    </type>
+    <type name="Magento\Checkout\CustomerData\Cart">
+        <plugin name="glowlab_milestone_minicart" type="GlowLab\Beauty\Plugin\MinicartMilestone"/>
+    </type>
+    <type name="Magento\Review\Block\Product\ReviewRenderer">
+        <plugin name="glowlab_always_stars" type="GlowLab\Beauty\Plugin\AlwaysShowStars"/>
+    </type>
+    <type name="Magento\Theme\Block\Html\Topmenu">
+        <plugin name="glowlab_menu_links" type="GlowLab\Beauty\Plugin\MenuLinks"/>
+    </type>
+</config>

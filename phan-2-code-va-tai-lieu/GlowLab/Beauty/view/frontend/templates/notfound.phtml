@@ -1,0 +1,19 @@
+<?php
+/**
+ * Page not found, outside Tet mode (Tet mode shows tet-notfound.phtml instead).
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+if ($block->getData('tet')->isActive()) {
+    return;
+}
+?>
+<div class="gl-empty">
+    <img class="gl-empty__art" src="<?= $escaper->escapeUrl($block->getViewFileUrl('GlowLab_Beauty::images/empty-podium.jpg')) ?>"
+         width="480" height="360" alt="">
+    <p class="gl-eyebrow">404</p>
+    <h1 class="gl-empty__title"><?= $escaper->escapeHtml(__('This page has stepped out')) ?></h1>
+    <p><?= $escaper->escapeHtml(__('The link may be old or mistyped. Try searching, or start again from the home page.')) ?></p>
+    <a class="gl-button" href="<?= $escaper->escapeUrl($block->getUrl('')) ?>"><?= $escaper->escapeHtml(__('Back to home')) ?></a>
+</div>

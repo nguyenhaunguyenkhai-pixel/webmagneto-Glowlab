@@ -1,0 +1,73 @@
+<?php
+/**
+ * Footer in four columns, in the manner of large brand sites: support, services, about, connect.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$contact = $block->getData('contact');
+$link = fn (string $path) => $escaper->escapeUrl($block->getUrl('', ['_direct' => $path]));
+$columns = [
+    [__('Support'), [
+        'faq' => __('Frequently asked questions'),
+        'contact' => __('Contact us'),
+        'sales/guest/form' => __('Order lookup'),
+        'shipping-policy' => __('Delivery policy'),
+        'return-policy' => __('Return policy'),
+        'warranty-policy' => __('Warranty policy'),
+    ]],
+    [__('Services'), [
+        'glowlab/routine' => __('Routine Finder'),
+        'glowlab/points' => __('Points and rewards'),
+        'glowlab/groups' => __('Benefits by customer group'),
+        'glowlab/events' => __('Events'),
+        'beauty-tips' => __('Beauty tips'),
+        'glowlab/reviews' => __('Reviews'),
+    ]],
+    [__('About GlowLab'), [
+        'glowlab/about' => __('About us'),
+        'authenticity' => __('Authenticity promise'),
+        'privacy-policy' => __('Privacy policy'),
+        'privacy-policy-cookie-restriction-mode' => __('Cookie policy'),
+    ]],
+];
+?>
+<div class="gl-footer">
+    <div class="gl-footer__intro">
+        <h3>GlowLab</h3>
+        <p><?= $escaper->escapeHtml(__('Cosmetics chosen step by step, by skin type.')) ?></p>
+        <address class="gl-footer__address">
+            <?= $escaper->escapeHtml(__('2nd floor, 18 Hoa Sen Street, Anh Duong Ward, Ho Chi Minh City')) ?><br>
+            <?= $escaper->escapeHtml(__('Every day, 8:00 to 20:00')) ?>
+        </address>
+        <p class="gl-footer__reach">
+            <a href="<?= $escaper->escapeUrl($contact->phoneLink()) ?>"><?= $escaper->escapeHtml($contact->phone()) ?></a>
+            · <a href="<?= $escaper->escapeUrl($contact->zaloUrl()) ?>" target="_blank" rel="noopener">Zalo</a>
+            · <a href="mailto:<?= $escaper->escapeHtmlAttr($contact->email()) ?>"><?= $escaper->escapeHtml($contact->email()) ?></a>
+        </p>
+    </div>
+    <?php foreach ($columns as [$title, $links]): ?>
+        <nav aria-label="<?= $escaper->escapeHtmlAttr($title) ?>">
+            <h3><?= $escaper->escapeHtml($title) ?></h3>
+            <ul>
+                <?php foreach ($links as $path => $label): ?>
+                    <li><a href="<?= $link($path) ?>"><?= $escaper->escapeHtml($label) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </nav>
+    <?php endforeach; ?>
+    <div class="gl-footer__connect">
+        <h3><?= $escaper->escapeHtml(__('Stay in touch')) ?></h3>
+        <p><?= $escaper->escapeHtml(__('Sign up for GlowLab news, offers and skin care tips. You can unsubscribe at any time.')) ?></p>
+        <?= $block->getChildHtml('subscribe') ?>
+        <ul class="gl-footer__social">
+            <?php foreach ($contact->social() as $name => $url): ?>
+                <li><a href="<?= $escaper->escapeUrl($url) ?>" target="_blank" rel="noopener"><?= $escaper->escapeHtml($name) ?></a></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</div>
+<div class="gl-footer__bottom">
+    <span>&copy; <?= (int)date('Y') ?> GlowLab</span>
+    <span><?= $escaper->escapeHtml(__('Delivery across Vietnam')) ?> · <?= $escaper->escapeHtml(__('Pay on delivery if you prefer')) ?></span>
+</div>

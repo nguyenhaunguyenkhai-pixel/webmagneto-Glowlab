@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="category.products.list">
+            <arguments>
+                <argument name="gl_hover" xsi:type="object">GlowLab\Beauty\ViewModel\HoverImage</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="Magento\Catalog\Block\Category\View" name="glowlab.tet.category" before="-"
+                   template="GlowLab_Beauty::tet-category.phtml">
+                <arguments>
+                    <argument name="tet" xsi:type="object">GlowLab\Beauty\Model\Tet\Settings</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.sale.prompt" after="glowlab.tet.category"
+                   template="GlowLab_Beauty::groups/sale-prompt.phtml">
+                <arguments>
+                    <argument name="groups" xsi:type="object">GlowLab\Beauty\ViewModel\Groups</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Framework\View\Element\Template" name="glowlab.skinfilter" before="category.products"
+                   template="GlowLab_Beauty::skin-filter.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">GlowLab\Beauty\ViewModel\SkinFilter</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

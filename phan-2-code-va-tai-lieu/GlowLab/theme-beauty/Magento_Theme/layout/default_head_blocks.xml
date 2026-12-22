@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="css/glowlab-theme.css"/>
+        <css src="css/glowlab-dot29.css"/>
+        <css src="css/glowlab-dot30.css"/>
+        <css src="css/glowlab-dot31.css"/>
+        <link rel="preconnect" src="https://fonts.gstatic.com" src_type="url"/>
+        <css src="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Dancing+Script:wght@600;700&amp;display=swap" src_type="url"/>
+    </head>
+</page>

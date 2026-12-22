@@ -1,0 +1,132 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+use GlowLab\Beauty\Model\Points\Policy;
+
+$data = $block->getData('view_model')->get();
+$tiers = ['member' => __('Member'), 'silver' => __('Silver'), 'gold' => __('Gold')];
+$daily = $data['daily'];
+$config = [
+    'checkinUrl' => $block->getUrl('glowlab/points/checkin'),
+    'spinUrl' => $block->getUrl('glowlab/points/spin'),
+    'wheel' => $data['wheel'],
+    'streakDays' => Policy::STREAK_DAYS,
+    'text' => [
+        'spin' => (string)__('Spin the wheel'),
+        'spun' => (string)__('Come back tomorrow'),
+        'checkin' => (string)__('Check in today'),
+        'checked' => (string)__('Checked in today'),
+        'error' => (string)__('Something went wrong. Please try again.'),
+        'copied' => (string)__('Link copied'),
+        'copy' => (string)__('Copy link'),
+        'points' => (string)__('points'),
+    ],
+];
+?>
+<section class="gl-points" data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode(['GlowLab_Beauty/js/points-games' => $config], JSON_UNESCAPED_UNICODE)) ?>'>
+    <div class="gl-points__card">
+        <p class="gl-points__balance"><b data-role="balance"><?= (int)$data['balance'] ?></b> <?= $escaper->escapeHtml(__('points')) ?></p>
+        <p class="gl-points__tier"><?= $escaper->escapeHtml(__('Tier')) ?>: <strong><?= $escaper->escapeHtml($tiers[$data['tier']]) ?></strong></p>
+        <p class="gl-points__next">
+            <?php if ($data['next']): ?>
+                <?= $escaper->escapeHtml(__('%1 more points earned to reach %2.', $data['next']['need'], $tiers[$data['next']['tier']])) ?>
+            <?php else: ?>
+                <?= $escaper->escapeHtml(__('You are at the top tier and have the VIP prices.')) ?>
+            <?php endif; ?>
+        </p>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('glowlab/points/redeem')) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <button type="submit" class="action primary"<?= $data['can_redeem'] ? '' : ' disabled' ?>>
+                <span><?= $escaper->escapeHtml(__('Redeem %1 points for a %2% coupon', Policy::REDEEM_COST, Policy::REDEEM_PERCENT)) ?></span>
+            </button>
+        </form>
+        <p class="gl-points__rule"><?= $escaper->escapeHtml(__('Earn 1 point for every 1,000 VND spent. Gold members get the VIP prices.')) ?></p>
+    </div>
+
+    <h2 id="games"><?= $escaper->escapeHtml(__('Daily rewards')) ?></h2>
+    <div class="gl-games">
+        <div class="gl-game gl-game--checkin">
+            <h3><?= $escaper->escapeHtml(__('Daily check-in')) ?></h3>
+            <p><?= $escaper->escapeHtml(__('+%1 points a day, and +%2 more when you check in %3 days in a row.', Policy::CHECKIN_POINTS, Policy::STREAK_BONUS, Policy::STREAK_DAYS)) ?></p>
+            <ol class="gl-streak" data-role="streak">
+                <?php for ($day = 1; $day <= Policy::STREAK_DAYS; $day++): ?>
+                    <li class="<?= $day <= $daily['cycle'] ? 'is-done' : '' ?><?= $day === Policy::STREAK_DAYS ? ' is-bonus' : '' ?>">
+                        <b><?= $day === Policy::STREAK_DAYS ? '+' . Policy::STREAK_BONUS : '+' . Policy::CHECKIN_POINTS ?></b>
+                        <span><?= $escaper->escapeHtml(__('Day %1', $day)) ?></span>
+                    </li>
+                <?php endfor; ?>
+            </ol>
+            <form data-role="checkin-form" method="post" action="<?= $escaper->escapeUrl($block->getUrl('glowlab/points/checkin')) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <button type="submit" class="action primary" data-role="checkin"<?= $daily['checked_in'] ? ' disabled' : '' ?>>
+                    <span><?= $escaper->escapeHtml($daily['checked_in'] ? __('Checked in today') : __('Check in today')) ?></span>
+                </button>
+            </form>
+            <p class="gl-game__note" data-role="checkin-note" role="status"></p>
+        </div>
+
+        <div class="gl-game gl-game--wheel">
+            <h3><?= $escaper->escapeHtml(__('Lucky wheel')) ?></h3>
+            <p><?= $escaper->escapeHtml(__('One free spin a day. Win up to %1 points.', max(Policy::WHEEL))) ?></p>
+            <div class="gl-wheel">
+                <span class="gl-wheel__pointer" aria-hidden="true"></span>
+                <div class="gl-wheel__disc" data-role="wheel">
+                    <?php foreach ($data['wheel'] as $index => $points): ?>
+                        <span class="gl-wheel__label" style="--i: <?= (int)$index ?>"><b><?= (int)$points ?></b></span>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <form data-role="spin-form" method="post" action="<?= $escaper->escapeUrl($block->getUrl('glowlab/points/spin')) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <button type="submit" class="action primary" data-role="spin"<?= $daily['spun'] ? ' disabled' : '' ?>>
+                    <span><?= $escaper->escapeHtml($daily['spun'] ? __('Come back tomorrow') : __('Spin the wheel')) ?></span>
+                </button>
+            </form>
+            <p class="gl-game__note" data-role="spin-note" role="status"></p>
+        </div>
+
+        <div class="gl-game gl-game--invite">
+            <h3><?= $escaper->escapeHtml(__('Invite a friend')) ?></h3>
+            <p><?= $escaper->escapeHtml(__('When a friend creates an account with your link, you get %1 points and they get %2.', Policy::REFERRER_BONUS, Policy::WELCOME_BONUS)) ?></p>
+            <div class="gl-invite">
+                <input type="text" readonly value="<?= $escaper->escapeHtmlAttr($data['invite']['link']) ?>" data-role="invite-link"
+                       aria-label="<?= $escaper->escapeHtmlAttr(__('Your invite link')) ?>">
+                <button type="button" class="action primary" data-role="invite-copy"><span><?= $escaper->escapeHtml(__('Copy link')) ?></span></button>
+            </div>
+            <p class="gl-game__note" data-role="invite-note" role="status"></p>
+            <p class="gl-invite__stats"><?= $escaper->escapeHtml(__('Friends joined: %1 · Points earned: %2', $data['invite']['friends'], $data['invite']['points'])) ?></p>
+        </div>
+    </div>
+
+    <h2><?= $escaper->escapeHtml(__('History')) ?></h2>
+    <?php if (!$data['history']): ?>
+        <p><?= $escaper->escapeHtml(__('No points yet. They are added when your order is invoiced.')) ?></p>
+    <?php else: ?>
+        <table class="data table">
+            <thead><tr><th><?= $escaper->escapeHtml(__('Date')) ?></th><th><?= $escaper->escapeHtml(__('Details')) ?></th><th><?= $escaper->escapeHtml(__('Points')) ?></th></tr></thead>
+            <tbody>
+            <?php foreach ($data['history'] as $row): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($block->formatDate($row['created_at'], \IntlDateFormatter::SHORT)) ?></td>
+                    <td><?php
+                        $kind = strtok((string)$row['reason'], ':');
+                        $text = match ($kind) {
+                            'invoice' => __('Order %1', $row['note']),
+                            'credit' => __('Refund for order %1', $row['note']),
+                            'checkin' => __('Daily check-in'),
+                            'streak' => __('Check-in streak bonus (%1 days)', $row['note']),
+                            'spin' => __('Lucky wheel'),
+                            'referral' => __('A friend joined with your link'),
+                            'welcome' => __('Welcome bonus'),
+                            default => __('Coupon %1', $row['note']),
+                        };
+                        ?><?= $escaper->escapeHtml($text) ?></td>
+                    <td><?= $row['points'] > 0 ? '+' : '' ?><?= (int)$row['points'] ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</section>

@@ -1,0 +1,27 @@
+<?php
+/**
+ * Category page: tells signed-in shoppers their sale price is applied, and guests that members get a lower price.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \GlowLab\Beauty\ViewModel\Groups $vm */
+$vm = $block->getData('groups');
+$running = $vm->running();
+$memberSale = $vm->isGuest() ? $vm->memberSale() : null;
+if (!$running && !$memberSale) {
+    return;
+}
+?>
+<div class="gl-sale-prompt">
+    <?php if ($running): $sale = reset($running); ?>
+        <p><strong><?= $escaper->escapeHtml(__($sale['title'])) ?></strong> ·
+            <?= $escaper->escapeHtml(__('Your %1% group price is already applied, until %2.', (int)$sale['window']['percent'], $vm->day($sale['window']['to']))) ?></p>
+    <?php else: ?>
+        <p><strong><?= $escaper->escapeHtml(__($memberSale['title'])) ?></strong> ·
+            <?= $escaper->escapeHtml(__('Members get %1% off until %2.', (int)$memberSale['members']['percent'], $vm->day($memberSale['members']['to']))) ?>
+            <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"><?= $escaper->escapeHtml(__('Sign in')) ?></a> ·
+            <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>"><?= $escaper->escapeHtml(__('Create an account')) ?></a></p>
+    <?php endif; ?>
+    <a class="gl-sale-prompt__more" href="<?= $escaper->escapeUrl($block->getUrl('glowlab/groups')) ?>"><?= $escaper->escapeHtml(__('Benefits by customer group')) ?></a>
+</div>

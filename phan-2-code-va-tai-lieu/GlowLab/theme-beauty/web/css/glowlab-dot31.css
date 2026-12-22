@@ -1,0 +1,53 @@
+/* Round 31: benefits by customer group, account group card, category sale prompt. */
+.gl-groups { max-width: 1120px; margin: 0 auto 72px; }
+.gl-groups__head { max-width: 720px; margin-bottom: 28px; }
+.gl-groups__head h1 { margin: 4px 0 10px; font-size: 38px; font-weight: 400; }
+.gl-groups__head p { color: var(--gl-muted); }
+.gl-groups__label { margin: 0 0 4px; color: var(--gl-muted); font-size: 1.3rem; letter-spacing: .06em; text-transform: uppercase; }
+.gl-groups__mine { margin-bottom: 36px; padding: 24px 28px; border-radius: 20px; background: var(--gl-soft); }
+.gl-groups__mine h2 { margin: 0 0 10px; font-size: 30px; font-weight: 400; }
+.gl-groups__mine ul, .gl-groups__card ul, .gl-account-group ul { margin: 0; padding-left: 18px; }
+.gl-groups__mine li, .gl-groups__card li, .gl-account-group li { margin-bottom: 6px; }
+.gl-groups__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 18px 0 0; }
+.gl-groups__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 44px; }
+.gl-groups__card { position: relative; padding: 22px 20px; border: 1px solid var(--gl-line); border-radius: 18px; background: var(--gl-surface); }
+.gl-groups__card h3 { margin: 0 0 8px; font-family: var(--gl-font-head); color: var(--gl-heading); font-size: 22px; font-weight: 400; }
+.gl-groups__card.is-current { border-color: var(--gl-accent); box-shadow: 0 10px 30px rgba(122, 52, 69, .12); }
+.gl-groups__who { color: var(--gl-muted); }
+.gl-groups__join { font-size: 1.35rem; }
+.gl-groups__you { position: absolute; top: -11px; right: 16px; padding: 2px 12px; border-radius: 999px; background: var(--gl-accent); color: var(--gl-on-accent); font-size: 1.2rem; font-weight: 600; }
+.gl-groups__sales h2 { margin: 0 0 6px; font-size: 30px; font-weight: 400; }
+.gl-groups__sales > p { color: var(--gl-muted); }
+.gl-groups__sales ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 0; padding: 0; list-style: none; }
+.gl-groups__sale { margin: 0; padding: 20px; border: 1px solid var(--gl-line); border-radius: 18px; background: var(--gl-surface); }
+.gl-groups__sale.is-on { border-color: var(--gl-accent); background: var(--gl-soft); }
+.gl-groups__sale h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--gl-font-head); color: var(--gl-heading); font-size: 21px; font-weight: 400; }
+.gl-groups__sale p { margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+.gl-groups__badge { padding: 2px 10px; border-radius: 999px; background: var(--gl-accent); color: var(--gl-on-accent); font-family: var(--gl-font-body); font-size: 1.2rem; font-weight: 600; }
+.gl-groups__note { margin-top: 36px; padding: 18px 22px; border-left: 3px solid var(--gl-accent); background: var(--gl-soft); color: var(--gl-muted); }
+.gl-groups__note p { margin: 0 0 6px; }
+.gl-account-group { margin-bottom: 28px; padding: 20px 24px; border: 1px solid var(--gl-line); border-radius: 16px; background: var(--gl-surface); }
+.gl-account-group .gl-groups__label strong { color: var(--gl-heading); text-transform: none; letter-spacing: 0; font-size: 1.6rem; }
+.gl-account-group__sale { margin: 10px 0; color: var(--gl-accent); font-weight: 600; }
+.gl-sale-prompt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; margin: 0 0 20px; padding: 12px 18px; border-radius: 14px; background: var(--gl-soft); }
+.gl-sale-prompt p { margin: 0; }
+.gl-sale-prompt__more { font-size: 1.3rem; }
+@media (max-width: 767px) {
+    .gl-groups__head h1 { font-size: 30px; }
+    .gl-groups__mine { padding: 20px; }
+}
+
+/* E-wallet: MoMo / VietQR code at checkout and on the success page. */
+.gl-wallet { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 22px; margin: 12px 0 18px; padding: 16px; border: 1px solid var(--gl-line); border-radius: 16px; background: var(--gl-soft); }
+.gl-wallet__qr { width: 200px; height: auto; border-radius: 12px; background: #FFE9F2; }
+.gl-wallet__text { flex: 1 1 220px; }
+.gl-wallet__text p { margin: 0 0 8px; }
+.gl-wallet__warn { color: var(--gl-accent); font-weight: 600; }
+.gl-wallet--success { max-width: 760px; margin: 0 0 28px; padding: 22px; }
+.gl-wallet--success .gl-wallet__qr { width: 240px; }
+.gl-wallet--success h2 { margin: 0 0 12px; font-size: 26px; font-weight: 400; }
+.gl-wallet--success dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 12px; }
+.gl-wallet--success dt { color: var(--gl-muted); }
+.gl-wallet--success dd { margin: 0; }
+.gl-wallet--success code { padding: 2px 8px; border-radius: 6px; background: var(--gl-surface); font-size: 1.5rem; letter-spacing: .04em; }
+@media (max-width: 767px) { .gl-wallet__qr, .gl-wallet--success .gl-wallet__qr { width: 100%; max-width: 260px; } }

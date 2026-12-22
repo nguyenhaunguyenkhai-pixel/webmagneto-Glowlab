@@ -1,0 +1,116 @@
+/* Đợt 30: hình ảnh tinh tế hơn: thẻ sản phẩm nhẹ, khoảng trắng, chữ, hiệu ứng nhẹ, trang trống. */
+
+:root { --gl-gold-soft: #C9A46A; --gl-photo-bg: #F4E6DC; }
+:root[data-theme="dark"] { --gl-photo-bg: #33262A; }
+
+/* ---- Chữ ---- */
+body .gl-heading h2, body .gl-banner h2 { font-weight: 400; font-size: 38px; letter-spacing: -.2px; line-height: 1.2; }
+body .page-title { font-weight: 400; letter-spacing: -.2px; }
+.gl-eyebrow { letter-spacing: 3.5px; font-size: 11.5px; }
+body .price { font-variant-numeric: lining-nums tabular-nums; letter-spacing: .1px; }
+body .price .gl-cur { font-size: .72em; font-weight: 600; vertical-align: .12em; }
+
+/* ---- Khoảng trắng giữa các khối trang chủ ---- */
+.gl-section { margin-bottom: 92px; }
+.gl-heading { margin-bottom: 36px; }
+
+/* ---- Thẻ sản phẩm ---- */
+html body .products-grid .product-item-info {
+    position: relative; padding: 0; border: 0; border-radius: 14px; background: transparent; box-shadow: none;
+    transition: box-shadow .35s ease, transform .35s ease;
+}
+html body .products-grid .product-item-info:hover,
+html body .products-grid .product-item-info.active { transform: none; box-shadow: none; border: 0; background: transparent; }
+/* Khi rê chuột, Luma bật khung nổi chứa nút mua: làm khung ấy thành nền trơn bo tròn, bóng rất nhẹ. */
+@media (min-width: 1024px) {
+    html body .products-grid .product-item-info:hover,
+    html body .products-grid .product-item-info.active {
+        margin: -12px; padding: 12px; border-radius: 20px; background: var(--gl-surface);
+        box-shadow: 0 24px 48px -28px rgba(90, 36, 52, .38), 0 0 0 1px var(--gl-line);
+    }
+    html body .products-grid .product-item-info:hover .product-item-inner,
+    html body .products-grid .product-item-info.active .product-item-inner {
+        margin: 0 -12px -12px; padding: 0 12px 14px; border: 0; border-radius: 0 0 20px 20px; background: var(--gl-surface);
+        box-shadow: 0 24px 40px -28px rgba(90, 36, 52, .38), 1px 0 0 var(--gl-line), -1px 0 0 var(--gl-line), 0 1px 0 var(--gl-line);
+    }
+}
+body .products-grid .product-item-photo {
+    position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--gl-photo-bg);
+}
+/* Khung xương nhấp nháy khi ảnh chưa tải xong (ảnh JPG phủ kín lên trên khi tải xong). */
+body .products-grid .product-item-photo .product-image-wrapper {
+    background: linear-gradient(100deg, var(--gl-photo-bg) 30%, var(--gl-soft) 50%, var(--gl-photo-bg) 70%) 0 0 / 300% 100%;
+    animation: gl-shimmer 1.6s linear infinite;
+}
+@keyframes gl-shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+body .products-grid .product-image-photo { transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .45s ease; }
+body .products-grid .gl-hover-img {
+    position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+    transition: opacity .45s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+@media (hover: hover) {
+    body .products-grid .product-item-info:hover .product-image-photo { transform: scale(1.04); }
+    body .products-grid .product-item-info:hover .gl-hover-img { opacity: 1; transform: scale(1.04); }
+    body .products-grid .product-item-info:hover .product-item-photo { box-shadow: 0 18px 36px -22px rgba(90, 36, 52, .45); }
+}
+body .products-grid .product-item-details { padding: 14px 4px 4px; }
+body .products-grid .product-item-name { font-family: var(--gl-font-head); font-weight: 400; font-size: 17px; }
+body .products-grid .product-item-name a { color: var(--gl-text); }
+body .products-grid .product-item-name a:hover { color: var(--gl-heading); text-decoration: none; }
+
+/* Nhãn giảm giá: nhãn nhỏ ở góc trên trái của ảnh. */
+html body .products-grid .price-box { position: static; }
+html body .products-grid .price-box .gl-off {
+    position: absolute; z-index: 3; top: 12px; left: 12px; padding: 3px 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, .92); color: var(--gl-accent-strong); font-size: 11px; font-weight: 700; letter-spacing: .3px;
+    box-shadow: 0 4px 12px -6px rgba(90, 36, 52, .35);
+}
+html[data-theme="dark"] body .products-grid .price-box .gl-off { background: rgba(42, 31, 34, .92); }
+
+/* ---- Hiện dần khi cuộn tới (chỉ khi JavaScript chạy; tắt khi máy bật giảm chuyển động) ---- */
+.gl-reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.gl-reveal.is-in { opacity: 1; transform: none; }
+
+/* ---- Ảnh bay vào giỏ ---- */
+.gl-fly {
+    position: fixed; z-index: 10000; margin: 0; border-radius: 12px; object-fit: cover; pointer-events: none;
+    transform-origin: 50% 50%; transition: transform .7s cubic-bezier(.55, 0, .3, 1), opacity .7s ease;
+    box-shadow: 0 12px 30px -10px rgba(90, 36, 52, .5);
+}
+.gl-bump { animation: gl-bump .45s ease; }
+@keyframes gl-bump { 30% { transform: scale(1.25); } 60% { transform: scale(.92); } }
+
+/* ---- Trang trống: giỏ hàng trống, không tìm thấy trang ---- */
+.gl-empty { max-width: 560px; margin: 8px auto 40px; text-align: center; }
+.gl-empty__art { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto 22px; border-radius: 22px; }
+body .gl-empty__title { margin: 0 0 10px; font-family: var(--gl-font-head); font-weight: 400; font-size: 32px; color: var(--gl-heading); }
+.gl-empty p { color: var(--gl-muted); }
+.gl-empty .gl-button { margin-top: 10px; }
+.gl-empty-suggest { max-width: 1080px; margin: 0 auto 64px; text-align: center; }
+body .gl-empty-suggest h2 { margin: 0 0 26px; font-family: var(--gl-font-head); font-weight: 400; font-size: 30px; color: var(--gl-heading); }
+.gl-empty-suggest__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.gl-empty-suggest__list li { margin: 0; }
+body .gl-empty-suggest__list a { display: block; color: var(--gl-text); text-decoration: none; }
+.gl-empty-suggest__list img { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--gl-photo-bg); transition: transform .6s ease; }
+@media (hover: hover) { .gl-empty-suggest__list a:hover img { transform: scale(1.03); } }
+.gl-empty-suggest__name { display: block; margin-top: 12px; font-family: var(--gl-font-head); font-size: 16px; }
+.gl-empty-suggest__price { display: block; margin-top: 4px; font-weight: 700; color: var(--gl-accent); }
+/* Trang 404: ẩn nội dung tiếng Anh mặc định của Magento, giữ phần của GlowLab. */
+body.cms-noroute-index .page-title-wrapper,
+body.cms-noroute-index .column.main > dl,
+body.cms-noroute-index .column.main > p { display: none; }
+
+@media (max-width: 767px) {
+    .gl-section { margin-bottom: 52px; }
+    .gl-heading { margin-bottom: 24px; }
+    body .gl-heading h2, body .gl-banner h2 { font-size: 28px; }
+    body .products-grid .product-item-name { font-size: 15px; }
+    html body .products-grid .price-box .gl-off { top: 8px; left: 8px; font-size: 10px; padding: 2px 7px; }
+    .gl-empty-suggest__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    body .gl-empty__title { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gl-reveal { opacity: 1; transform: none; transition: none; }
+    body .products-grid .product-item-photo .product-image-wrapper { animation: none; }
+    body .products-grid .product-image-photo, body .products-grid .gl-hover-img { transition: none; }
+}

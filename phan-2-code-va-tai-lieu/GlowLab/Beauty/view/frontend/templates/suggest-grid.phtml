@@ -1,0 +1,30 @@
+<?php
+/**
+ * A few featured products under an empty page (empty cart, page not found).
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \GlowLab\Beauty\ViewModel\Featured $featured
+ */
+$featured = $block->getData('featured');
+$products = $featured ? $featured->getProducts() : [];
+if (!$products) {
+    return;
+}
+?>
+<section class="gl-empty-suggest" aria-labelledby="gl-empty-suggest-title">
+    <p class="gl-eyebrow"><?= $escaper->escapeHtml(__('Loved by our customers')) ?></p>
+    <h2 id="gl-empty-suggest-title"><?= $escaper->escapeHtml(__('You might like')) ?></h2>
+    <ul class="gl-empty-suggest__list">
+        <?php foreach ($products as $product): ?>
+            <li>
+                <a href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                    <img src="<?= $escaper->escapeUrl($featured->getImageUrl($product)) ?>" alt="" width="240" height="240" loading="lazy">
+                    <span class="gl-empty-suggest__name"><?= $escaper->escapeHtml($product->getName()) ?></span>
+                    <span class="gl-empty-suggest__price"><?= $escaper->escapeHtml($product->getTypeId() === 'configurable'
+                        ? __('From %1', $featured->getPrice($product)) : $featured->getPrice($product)) ?></span>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>

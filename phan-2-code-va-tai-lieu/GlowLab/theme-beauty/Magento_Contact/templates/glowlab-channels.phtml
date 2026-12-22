@@ -1,0 +1,58 @@
+<?php
+/**
+ * Ways to reach the shop, in front of the contact form. The buttons open Zalo, the phone and the e-mail app.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$contact = $block->getData('contact');
+$svg = static fn (string $paths): string => '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths . '</svg>';
+$cards = [
+    [
+        'icon' => $svg('<path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 9h5l-5 5h6"/>'),
+        'title' => 'Zalo',
+        'text' => $contact->zaloName(),
+        'label' => __('Chat on Zalo'),
+        'href' => $contact->zaloUrl(),
+        'external' => true,
+        'class' => 'gl-channel--zalo',
+    ],
+    [
+        'icon' => $svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+        'title' => __('Phone'),
+        'text' => $contact->phone() . ' · ' . __('Every day, 8:00 to 20:00'),
+        'label' => __('Call now'),
+        'href' => $contact->phoneLink(),
+        'external' => false,
+        'class' => '',
+    ],
+    [
+        'icon' => $svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+        'title' => 'Email',
+        'text' => $contact->email(),
+        'label' => __('Send an e-mail'),
+        'href' => 'mailto:' . $contact->email(),
+        'external' => false,
+        'class' => '',
+    ],
+];
+?>
+<section class="gl-channels" aria-label="<?= $escaper->escapeHtmlAttr(__('Contact us')) ?>">
+    <p class="gl-channels__intro"><?= $escaper->escapeHtml(__('Choose the way that suits you. We usually reply within a few hours.')) ?></p>
+    <ul class="gl-channels__list">
+        <?php foreach ($cards as $card): ?>
+            <li class="gl-channel <?= $escaper->escapeHtmlAttr($card['class']) ?>">
+                <span class="gl-channel__icon"><?= /* @noEscape */ $card['icon'] ?></span>
+                <strong><?= $escaper->escapeHtml($card['title']) ?></strong>
+                <span class="gl-channel__text"><?= $escaper->escapeHtml($card['text']) ?></span>
+                <a class="gl-channel__button" href="<?= $escaper->escapeUrl($card['href']) ?>"
+                   <?= $card['external'] ? 'target="_blank" rel="noopener"' : '' ?>><?= $escaper->escapeHtml($card['label']) ?></a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <p class="gl-channels__address">
+        <?= $escaper->escapeHtml(__('2nd floor, 18 Hoa Sen Street, Anh Duong Ward, Ho Chi Minh City')) ?>
+        · <a href="<?= $escaper->escapeUrl($block->getUrl('', ['_direct' => 'faq'])) ?>"><?= $escaper->escapeHtml(__('Frequently asked questions')) ?></a>
+    </p>
+    <h2 class="gl-channels__form"><?= $escaper->escapeHtml(__('Or send us a message')) ?></h2>
+</section>

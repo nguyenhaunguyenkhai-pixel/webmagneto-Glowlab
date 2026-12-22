@@ -1,0 +1,25 @@
+<?php
+/**
+ * Account dashboard: the customer's group and what it gives.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \GlowLab\Beauty\ViewModel\Groups $vm */
+$vm = $block->getData('groups');
+$mine = $vm->current();
+?>
+<div class="gl-account-group">
+    <p class="gl-groups__label"><?= $escaper->escapeHtml(__('Your group')) ?>: <strong><?= $escaper->escapeHtml(__($mine['name'])) ?></strong></p>
+    <ul>
+        <?php foreach ($mine['perks'] as $perk): ?>
+            <li><?= $escaper->escapeHtml(__($perk)) ?></li>
+        <?php endforeach; ?>
+    </ul>
+    <?php foreach ($vm->running() as $sale): ?>
+        <p class="gl-account-group__sale">
+            <?= $escaper->escapeHtml(__('%1 is on for you: %2% off until %3.', __($sale['title']), (int)$sale['window']['percent'], $vm->day($sale['window']['to']))) ?>
+        </p>
+    <?php endforeach; ?>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('glowlab/groups')) ?>"><?= $escaper->escapeHtml(__('See benefits for every group')) ?></a>
+</div>

@@ -1,0 +1,28 @@
+<?php
+/**
+ * Order success page: how to pay an e-wallet order.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \GlowLab\Beauty\ViewModel\WalletPayment $vm */
+$vm = $block->getData('wallet');
+$order = $vm->order();
+if (!$order) {
+    return;
+}
+?>
+<section class="gl-wallet gl-wallet--success">
+    <img class="gl-wallet__qr" src="<?= $escaper->escapeUrl($vm->qrUrl()) ?>" alt="<?= $escaper->escapeHtmlAttr(__('MoMo payment QR code')) ?>" width="240" height="251">
+    <div class="gl-wallet__text">
+        <h2><?= $escaper->escapeHtml(__('Scan to pay order %1', $order->getIncrementId())) ?></h2>
+        <dl>
+            <dt><?= $escaper->escapeHtml(__('Amount')) ?></dt>
+            <dd><strong><?= $escaper->escapeHtml($vm->amount($order)) ?></strong></dd>
+            <dt><?= $escaper->escapeHtml(__('Transfer note')) ?></dt>
+            <dd><code data-no-copy><?= $escaper->escapeHtml($vm->note($order)) ?></code></dd>
+        </dl>
+        <p><?= $escaper->escapeHtml(__('Enter this exact amount and note. We confirm your order once the payment arrives.')) ?></p>
+        <p class="gl-wallet__warn"><?= $escaper->escapeHtml(__('GlowLab is a university course project. Please do not send real money.')) ?></p>
+    </div>
+</section>
